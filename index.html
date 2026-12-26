@@ -126,6 +126,11 @@
     .marquee-wrap:hover .marquee-content { animation-play-state: paused; }
     @keyframes marquee { 0% { transform: translateX(0); } 100% { transform: translateX(-100%); } }
 
+    .teacher-marquee-wrap { overflow: hidden; width: 100%; position: relative; }
+    .teacher-marquee-track { display: flex; gap: 1.5rem; width: max-content; animation: teacherScrollLeft 28s linear infinite; }
+    .teacher-marquee-wrap:hover .teacher-marquee-track { animation-play-state: paused; }
+    @keyframes teacherScrollLeft { 0% { transform: translateX(0); } 100% { transform: translateX(-50%); } }
+
     .header-curved {
       background: var(--navbar-bg);
       border-bottom-left-radius: 2rem;
@@ -205,7 +210,8 @@
 
         <nav class="hidden lg:flex items-center gap-5 text-sm font-semibold" style="color: var(--primary);">
           <a href="#beranda" onclick="showPage('beranda', 'beranda')" class="hover:text-emerald-600 transition">Beranda</a>
-          <a href="#profil" onclick="showPage('profil')" class="hover:text-emerald-600 transition">Profil</a>
+          <a href="#profil" onclick="showPage('profil')" class="hover:text-emerald-600 transition">Profil Madrasah</a>
+          <a href="#profil-guru" onclick="showPage('guru')" class="hover:text-emerald-600 transition">Profil Guru</a>
           <a href="#program" onclick="showPage('program')" class="hover:text-emerald-600 transition">Program</a>
           <a href="#kesiswaan" onclick="showPage('kesiswaan')" class="hover:text-emerald-600 transition">Kesiswaan</a>
           <a href="#berita" onclick="showPage('beranda', 'berita')" class="hover:text-emerald-600 transition">Berita</a>
@@ -229,6 +235,7 @@
       <div id="mobile-nav" class="hidden lg:hidden pb-4 pt-2 border-t border-emerald-900/10 space-y-1 text-sm font-semibold" style="color: var(--primary);">
         <a href="#beranda" onclick="showPage('beranda', 'beranda'); toggleMobileNav()" class="block px-3 py-2 rounded-lg hover:bg-emerald-50">Beranda</a>
         <a href="#profil" onclick="showPage('profil'); toggleMobileNav()" class="block px-3 py-2 rounded-lg hover:bg-emerald-50">Profil Madrasah</a>
+        <a href="#profil-guru" onclick="showPage('guru'); toggleMobileNav()" class="block px-3 py-2 rounded-lg hover:bg-emerald-50">Profil Guru</a>
         <a href="#program" onclick="showPage('program'); toggleMobileNav()" class="block px-3 py-2 rounded-lg hover:bg-emerald-50">Program Unggulan</a>
         <a href="#kesiswaan" onclick="showPage('kesiswaan'); toggleMobileNav()" class="block px-3 py-2 rounded-lg hover:bg-emerald-50">Kesiswaan</a>
         <a href="#berita" onclick="showPage('beranda', 'berita'); toggleMobileNav()" class="block px-3 py-2 rounded-lg hover:bg-emerald-50">Berita</a>
@@ -349,7 +356,7 @@
           <h2 class="font-heading text-3xl sm:text-4xl font-bold">Penerimaan Peserta Didik Baru</h2>
           <p id="home-ppdb-schedule" class="text-emerald-50/90 text-sm sm:text-base leading-relaxed"></p>
           <div class="flex flex-wrap gap-3 pt-2">
-            <a id="home-ppdb-reg-btn" href="#" target="_blank" class="btn-gold px-7 py-3 text-sm inline-flex items-center gap-2">Daftar Sekarang</a>
+            <a id="home-ppdb-reg-btn" href="#" target="_blank" onclick="return handlePPDBRegisterClick(event)" class="btn-gold px-7 py-3 text-sm inline-flex items-center gap-2">Daftar Sekarang</a>
             <button onclick="showPage('ppdb')" class="px-7 py-3 rounded-full text-sm font-semibold border border-white/60 hover:bg-white hover:text-emerald-900 transition">Informasi PPDB Lengkap</button>
           </div>
         </div>
@@ -365,9 +372,25 @@
       <div id="gallery-masonry" class="masonry"></div>
     </section>
 
+    <!-- Profil Guru & Tenaga Pendidik (Beranda, Running ke Kiri) -->
+    <section id="guru" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between mb-8 gap-4">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-widest" style="color: var(--accent);">Tenaga Pendidik</span>
+          <h2 class="font-heading text-3xl font-bold mt-1" style="color: var(--primary);">Profil Guru</h2>
+        </div>
+        <button onclick="showPage('guru')" class="text-xs sm:text-sm font-bold inline-flex items-center gap-1.5" style="color: var(--primary);">
+          Lihat Profil Guru <i data-lucide="arrow-right" class="w-4 h-4"></i>
+        </button>
+      </div>
+      <div class="teacher-marquee-wrap">
+        <div id="home-teachers-grid" class="teacher-marquee-track py-2"></div>
+      </div>
+    </section>
+
     <section id="kontak" class="py-16" style="background: rgba(6,78,59,0.04);">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
-        <div class="grid md:grid-cols-2 gap-6">
+        <div class="grid md:grid-cols-3 gap-6">
           <div class="card-modern p-6 flex flex-col sm:flex-row items-center gap-5">
             <div class="social-3d social-3d-fb w-16 h-16 text-white shrink-0">
               <svg viewBox="0 0 64 64" class="w-11 h-11"><path fill="#ffffff" d="M38.5 54V35.2h6.3l.9-7.3h-7.2v-4.7c0-2.1.6-3.6 3.6-3.6h3.9v-6.5c-.7-.1-3-.3-5.7-.3-5.7 0-9.6 3.5-9.6 9.9v5.2H21v7.3h6.2V54h11.3z"/></svg>
@@ -386,10 +409,20 @@
               <a id="social-ig-link" href="#" target="_blank" class="btn-primary px-5 py-2 text-xs inline-flex items-center gap-1.5 mt-2">Kunjungi Instagram</a>
             </div>
           </div>
+          <div class="card-modern p-6 flex flex-col sm:flex-row items-center gap-5">
+            <div class="icon-badge icon-3d-emerald w-16 h-16 rounded-2xl text-white shrink-0" style="background: linear-gradient(135deg, #059669, #10b981);">
+              <i data-lucide="phone-call" class="w-8 h-8 relative z-10"></i>
+            </div>
+            <div class="flex-1 text-center sm:text-left">
+              <div class="text-[11px] font-bold uppercase tracking-wider" style="color: var(--accent);">Nomor Layanan / WA</div>
+              <h3 class="font-bold text-lg" id="contact-phone-text" style="color: var(--primary);">0812-0000-0000</h3>
+              <a id="contact-phone-link" href="#" target="_blank" class="btn-gold px-5 py-2 text-xs inline-flex items-center gap-1.5 mt-2">Hubungi Sekarang</a>
+            </div>
+          </div>
         </div>
 
         <div class="grid lg:grid-cols-12 gap-8">
-          <div class="lg:col-span-6 card-modern overflow-hidden flex flex-col">
+        <div class="lg:col-span-6 card-modern overflow-hidden flex flex-col">
             <div class="p-5 flex items-center justify-between border-b border-emerald-900/10">
               <div>
                 <h3 class="font-bold text-lg" style="color: var(--primary);">Lokasi Madrasah</h3>
@@ -414,55 +447,132 @@
     </section>
   </main>
 
-  <section id="page-profil" class="hidden max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 space-y-10">
-    <div class="flex items-center justify-between">
-      <h1 class="font-heading text-3xl sm:text-4xl font-bold" style="color: var(--primary);">Profil Madrasah</h1>
-      <button onclick="showPage('beranda')" class="text-sm font-semibold underline" style="color: var(--secondary);">← Kembali ke Beranda</button>
+  <section id="page-guru" class="hidden max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 space-y-8">
+    <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b border-emerald-900/10 pb-5">
+      <div>
+        <span class="text-xs font-bold uppercase tracking-widest" style="color: var(--accent);">Daftar Guru & Tenaga Pendidik</span>
+        <h1 class="font-heading text-3xl sm:text-4xl font-bold mt-1" style="color: var(--primary);">Profil Guru</h1>
+        <p id="teachers-count" class="text-xs sm:text-sm mt-1" style="color: var(--muted);">Memuat daftar guru...</p>
+      </div>
+      <button onclick="showPage('beranda')" class="btn-primary px-5 py-2.5 text-xs sm:text-sm inline-flex items-center gap-2 self-start sm:self-auto">
+        ← Kembali ke Beranda
+      </button>
     </div>
-    <div class="grid md:grid-cols-2 gap-6">
-      <div class="card-modern p-6 space-y-2"><h2 class="font-bold text-xl" style="color: var(--primary);">Sejarah Madrasah</h2><p id="prof-history" class="text-sm leading-relaxed" style="color: var(--muted);"></p></div>
-      <div class="card-modern p-6 space-y-2"><h2 class="font-bold text-xl" style="color: var(--primary);">Visi & Misi</h2><p id="prof-visimisi" class="text-sm leading-relaxed whitespace-pre-line" style="color: var(--muted);"></p></div>
-      <div class="card-modern p-6 space-y-2"><h2 class="font-bold text-xl" style="color: var(--primary);">Identitas Madrasah</h2><p id="prof-identity" class="text-sm leading-relaxed whitespace-pre-line" style="color: var(--muted);"></p></div>
-      <div class="card-modern p-6 space-y-2"><h2 class="font-bold text-xl" style="color: var(--primary);">Sarana & Prasarana</h2><p id="prof-facilities" class="text-sm leading-relaxed whitespace-pre-line" style="color: var(--muted);"></p></div>
-    </div>
+    <div id="teachers-grid" class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6"></div>
   </section>
 
   <section id="page-program" class="hidden max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 space-y-8">
-    <div class="flex items-center justify-between">
-      <h1 class="font-heading text-3xl sm:text-4xl font-bold" style="color: var(--primary);">Program Unggulan</h1>
-      <button onclick="showPage('beranda')" class="text-sm font-semibold underline" style="color: var(--secondary);">← Kembali</button>
+    <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b border-emerald-900/10 pb-5">
+      <div>
+        <span class="text-xs font-bold uppercase tracking-widest" style="color: var(--accent);">Kurikulum & Pembinaan</span>
+        <h1 class="font-heading text-3xl sm:text-4xl font-bold mt-1" style="color: var(--primary);">Program Unggulan</h1>
+      </div>
+      <button onclick="showPage('beranda')" class="btn-primary px-5 py-2.5 text-xs sm:text-sm inline-flex items-center gap-2 self-start sm:self-auto">
+        ← Kembali ke Beranda
+      </button>
     </div>
-    <div id="programs-page-grid" class="grid sm:grid-cols-2 gap-6"></div>
+    <div id="programs-page-grid" class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6"></div>
   </section>
 
   <section id="page-kesiswaan" class="hidden max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 space-y-8">
-    <div class="flex items-center justify-between">
-      <h1 class="font-heading text-3xl sm:text-4xl font-bold" style="color: var(--primary);">Kesiswaan & Ekstrakurikuler</h1>
-      <button onclick="showPage('beranda')" class="text-sm font-semibold underline" style="color: var(--secondary);">← Kembali</button>
+    <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b border-emerald-900/10 pb-5">
+      <div>
+        <span class="text-xs font-bold uppercase tracking-widest" style="color: var(--accent);">Pembinaan Karakter</span>
+        <h1 class="font-heading text-3xl sm:text-4xl font-bold mt-1" style="color: var(--primary);">Kesiswaan</h1>
+      </div>
+      <button onclick="showPage('beranda')" class="btn-primary px-5 py-2.5 text-xs sm:text-sm inline-flex items-center gap-2 self-start sm:self-auto">
+        ← Kembali ke Beranda
+      </button>
     </div>
-    <div class="card-modern p-8 space-y-3">
-      <h2 class="font-bold text-xl" style="color: var(--primary);">Pembinaan Karakter, OSIM & Ekstrakurikuler</h2>
-      <p id="kesiswaan-desc" class="text-sm leading-relaxed whitespace-pre-line" style="color: var(--muted);"></p>
+    <div class="card-modern p-6 sm:p-8 space-y-3">
+      <h2 class="font-bold text-xl" style="color: var(--primary);">Kegiatan & Organisasi Siswa</h2>
+      <p id="kesiswaan-desc" class="text-sm sm:text-base leading-relaxed whitespace-pre-line" style="color: var(--muted);"></p>
     </div>
   </section>
 
   <section id="page-ppdb" class="hidden max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 space-y-8">
-    <div class="flex items-center justify-between">
-      <h1 class="font-heading text-3xl sm:text-4xl font-bold" style="color: var(--primary);">Informasi PPDB / PSB Online</h1>
-      <button onclick="showPage('beranda')" class="text-sm font-semibold underline" style="color: var(--secondary);">← Kembali</button>
-    </div>
-    <div class="grid lg:grid-cols-12 gap-8">
-      <div class="lg:col-span-5">
-        <img id="ppdb-page-poster" src="" alt="Poster PPDB" class="w-full rounded-3xl shadow-xl border-4 cursor-pointer" style="border-color: var(--accent);" onclick="openLightbox(this.src, 'Poster PPDB')" />
+    <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b border-emerald-900/10 pb-5">
+      <div>
+        <span class="text-xs font-bold uppercase tracking-widest" style="color: var(--accent);">Penerimaan Peserta Didik Baru</span>
+        <h1 class="font-heading text-3xl sm:text-4xl font-bold mt-1" style="color: var(--primary);">Informasi PPDB / PSB</h1>
       </div>
-      <div class="lg:col-span-7 card-modern p-6 sm:p-8 space-y-5">
-        <div><h2 class="font-bold text-lg" style="color: var(--primary);">Jadwal Pendaftaran</h2><p id="ppdb-page-schedule" class="text-sm" style="color: var(--muted);"></p></div>
-        <div><h2 class="font-bold text-lg" style="color: var(--primary);">Persyaratan</h2><p id="ppdb-page-req" class="text-sm whitespace-pre-line" style="color: var(--muted);"></p></div>
-        <div><h2 class="font-bold text-lg" style="color: var(--primary);">Alur Pendaftaran</h2><p id="ppdb-page-flow" class="text-sm whitespace-pre-line" style="color: var(--muted);"></p></div>
-        <a id="ppdb-page-btn" href="#" target="_blank" class="btn-gold px-8 py-3 text-sm inline-flex items-center gap-2">Daftar Sekarang</a>
+      <button onclick="showPage('beranda')" class="btn-primary px-5 py-2.5 text-xs sm:text-sm inline-flex items-center gap-2 self-start sm:self-auto">
+        ← Kembali ke Beranda
+      </button>
+    </div>
+    <div class="grid lg:grid-cols-12 gap-8 items-start">
+      <div class="lg:col-span-5">
+        <div class="card-modern overflow-hidden">
+          <img id="ppdb-page-poster" src="" alt="Poster PPDB" class="w-full aspect-[3/4] object-cover" />
+        </div>
+      </div>
+      <div class="lg:col-span-7 space-y-6">
+        <div class="card-modern p-6 space-y-2">
+          <h2 class="font-bold text-xl" style="color: var(--primary);">Jadwal Pendaftaran</h2>
+          <p id="ppdb-page-schedule" class="text-sm leading-relaxed whitespace-pre-line" style="color: var(--muted);"></p>
+        </div>
+        <div class="card-modern p-6 space-y-2">
+          <h2 class="font-bold text-xl" style="color: var(--primary);">Persyaratan Berkas</h2>
+          <p id="ppdb-page-req" class="text-sm leading-relaxed whitespace-pre-line" style="color: var(--muted);"></p>
+        </div>
+        <div class="card-modern p-6 space-y-2">
+          <h2 class="font-bold text-xl" style="color: var(--primary);">Alur Pendaftaran</h2>
+          <p id="ppdb-page-flow" class="text-sm leading-relaxed whitespace-pre-line" style="color: var(--muted);"></p>
+        </div>
+        <a id="ppdb-page-btn" href="#" target="_blank" onclick="return handlePPDBRegisterClick(event)" class="btn-gold px-7 py-3 text-sm inline-flex items-center gap-2">Daftar PPDB Sekarang</a>
       </div>
     </div>
   </section>
+  <section id="page-profil" class="hidden max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 space-y-8">
+    <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b border-emerald-900/10 pb-5">
+      <div>
+        <span class="text-xs font-bold uppercase tracking-widest" style="color: var(--accent);">Informasi Resmi</span>
+        <h1 class="font-heading text-3xl sm:text-4xl font-bold mt-1" style="color: var(--primary);">Profil Madrasah</h1>
+        <p class="text-xs sm:text-sm mt-1" style="color: var(--muted);">Pilih salah satu topik di bawah untuk melihat detailnya.</p>
+      </div>
+      <button onclick="showPage('beranda')" class="btn-primary px-5 py-2.5 text-xs sm:text-sm inline-flex items-center gap-2 self-start sm:self-auto">
+        ← Kembali ke Beranda
+      </button>
+    </div>
+
+    <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
+      <button type="button" onclick="selectProfileTopic('history')" id="prof-tab-history" class="card-modern p-5 text-left space-y-2 border-2 transition">
+        <div class="text-xs font-bold uppercase tracking-wider" style="color: var(--accent);">01</div>
+        <div class="font-bold text-base" style="color: var(--primary);">Sejarah Madrasah</div>
+        <div class="text-xs" style="color: var(--muted);">Klik untuk membuka</div>
+      </button>
+      <button type="button" onclick="selectProfileTopic('visimisi')" id="prof-tab-visimisi" class="card-modern p-5 text-left space-y-2 border-2 transition">
+        <div class="text-xs font-bold uppercase tracking-wider" style="color: var(--accent);">02</div>
+        <div class="font-bold text-base" style="color: var(--primary);">Visi &amp; Misi</div>
+        <div class="text-xs" style="color: var(--muted);">Klik untuk membuka</div>
+      </button>
+      <button type="button" onclick="selectProfileTopic('identity')" id="prof-tab-identity" class="card-modern p-5 text-left space-y-2 border-2 transition">
+        <div class="text-xs font-bold uppercase tracking-wider" style="color: var(--accent);">03</div>
+        <div class="font-bold text-base" style="color: var(--primary);">Identitas Madrasah</div>
+        <div class="text-xs" style="color: var(--muted);">Klik untuk membuka</div>
+      </button>
+      <button type="button" onclick="selectProfileTopic('facilities')" id="prof-tab-facilities" class="card-modern p-5 text-left space-y-2 border-2 transition">
+        <div class="text-xs font-bold uppercase tracking-wider" style="color: var(--accent);">04</div>
+        <div class="font-bold text-base" style="color: var(--primary);">Sarana &amp; Prasarana</div>
+        <div class="text-xs" style="color: var(--muted);">Klik untuk membuka</div>
+      </button>
+    </div>
+
+    <div id="prof-detail-panel" class="hidden card-modern p-6 sm:p-8 space-y-3">
+      <div class="flex items-center justify-between gap-4 border-b border-emerald-900/10 pb-3">
+        <h2 id="prof-detail-title" class="font-bold text-xl sm:text-2xl" style="color: var(--primary);"></h2>
+        <button type="button" onclick="selectProfileTopic(null)" class="text-xs font-bold px-3 py-1.5 rounded-lg border hover:bg-emerald-50" style="color: var(--primary); border-color: var(--primary);">Tutup</button>
+      </div>
+      <p id="prof-detail-body" class="text-sm sm:text-base leading-relaxed whitespace-pre-line" style="color: var(--muted);"></p>
+      <div class="hidden">
+        <span id="prof-history"></span>
+        <span id="prof-visimisi"></span>
+        <span id="prof-identity"></span>
+        <span id="prof-facilities"></span>
+      </div>
+    </div>
+  </section>
+
 
   <footer class="text-white pt-14 pb-8 mt-8" style="background: var(--footer-bg);">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid md:grid-cols-3 gap-10 pb-10 border-b border-white/15">
@@ -475,6 +585,7 @@
         <h4 class="font-bold mb-3" style="color: var(--accent);">Tautan Cepat</h4>
         <a href="#beranda" onclick="showPage('beranda')" class="block hover:text-amber-300">Beranda</a>
         <a href="#profil" onclick="showPage('profil')" class="block hover:text-amber-300">Profil Madrasah</a>
+        <a href="#profil-guru" onclick="showPage('guru')" class="block hover:text-amber-300">Profil Guru</a>
         <a href="#ppdb" onclick="showPage('ppdb')" class="block hover:text-amber-300">PPDB / PSB Online</a>
         <button onclick="openAdmin()" class="block hover:text-amber-300">Login Dashboard Admin</button>
       </div>
@@ -515,6 +626,23 @@
     </div>
   </div>
 
+  <div id="ppdb-modal" class="fixed inset-0 z-[125] hidden items-center justify-center bg-black/75 p-4" onclick="closePPDBModal()">
+    <form onsubmit="submitPPDBRegistration(event)" class="bg-white text-gray-900 rounded-3xl max-w-lg w-full p-6 sm:p-8 space-y-4 shadow-2xl" onclick="event.stopPropagation()">
+      <div class="flex items-center justify-between">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-wider text-emerald-700">Formulir Online</span>
+          <h3 class="font-heading text-2xl font-bold text-emerald-950">Daftar PPDB / PSB</h3>
+        </div>
+        <button type="button" onclick="closePPDBModal()" class="p-1.5 rounded-full hover:bg-gray-100"><i data-lucide="x" class="w-5 h-5"></i></button>
+      </div>
+      <input id="ppdb-name" required class="adm-input" placeholder="Nama Lengkap Calon Siswa" />
+      <input id="ppdb-school" required class="adm-input" placeholder="Asal SD / MI" />
+      <input id="ppdb-wa" required class="adm-input" placeholder="Nomor WhatsApp Orang Tua / Wali" />
+      <textarea id="ppdb-note" rows="2" class="adm-input" placeholder="Catatan tambahan (opsional)"></textarea>
+      <button type="submit" class="btn-gold w-full py-3 text-sm">Kirim Pendaftaran</button>
+    </form>
+  </div>
+
   <div id="admin-modal" class="fixed inset-0 z-[130] hidden items-center justify-center bg-black/80 backdrop-blur-sm p-2 sm:p-5">
     <div class="bg-slate-50 text-slate-900 rounded-3xl w-full max-w-6xl max-h-[94vh] flex flex-col overflow-hidden shadow-2xl">
       <div class="flex items-center justify-between px-6 py-4 text-white" style="background: var(--primary);">
@@ -529,9 +657,14 @@
       <div id="adm-login" class="p-10 flex items-center justify-center">
         <div class="bg-white p-8 rounded-2xl shadow-lg w-full max-w-sm space-y-4 border">
           <h3 class="font-bold text-xl text-center" style="color: var(--primary);">Login Administrator</h3>
-          <p class="text-xs text-center text-gray-500">Login lokal awal: <code>admin</code> / <code>admin123</code></p>
+          <p class="text-xs text-center text-gray-500">Login lokal awal: <code>admin</code> / <code>password123</code></p>
           <input id="adm-user" class="adm-input" placeholder="Username / Email" />
-          <input id="adm-pass" type="password" class="adm-input" placeholder="Password" />
+          <div class="relative">
+            <input id="adm-pass" type="password" class="adm-input pr-11" placeholder="Password" />
+            <button type="button" onclick="toggleAdminPass()" title="Tampilkan / Sembunyikan Password" class="absolute right-2.5 top-1/2 -translate-y-1/2 p-1.5 rounded-lg text-slate-600 hover:bg-slate-100">
+              <i id="adm-pass-eye" data-lucide="eye" class="w-4 h-4"></i>
+            </button>
+          </div>
           <button onclick="admLogin()" class="btn-primary w-full py-2.5 text-sm">Masuk</button>
         </div>
       </div>
@@ -539,14 +672,17 @@
         <aside class="md:w-56 bg-white border-b md:border-b-0 md:border-r p-3 flex md:flex-col gap-1 overflow-x-auto text-xs font-semibold">
           <button onclick="admTab('dashboard')" class="adm-nav text-left px-3 py-2.5 rounded-xl whitespace-nowrap">📊 Dashboard & Statistik</button>
           <button onclick="admTab('identity')" class="adm-nav text-left px-3 py-2.5 rounded-xl whitespace-nowrap">🏫 Identitas & Top Bar</button>
+          <button onclick="admTab('profile')" class="adm-nav text-left px-3 py-2.5 rounded-xl whitespace-nowrap">📜 Profil Madrasah</button>
           <button onclick="admTab('headmaster')" class="adm-nav text-left px-3 py-2.5 rounded-xl whitespace-nowrap">👤 Kepala Madrasah</button>
           <button onclick="admTab('hero')" class="adm-nav text-left px-3 py-2.5 rounded-xl whitespace-nowrap">🖼️ Banner & Keunggulan</button>
           <button onclick="admTab('news')" class="adm-nav text-left px-3 py-2.5 rounded-xl whitespace-nowrap">📰 Berita</button>
           <button onclick="admTab('ppdb')" class="adm-nav text-left px-3 py-2.5 rounded-xl whitespace-nowrap">🎓 PPDB & Poster</button>
           <button onclick="admTab('gallery')" class="adm-nav text-left px-3 py-2.5 rounded-xl whitespace-nowrap">📸 Galeri Kegiatan</button>
+          <button onclick="admTab('teachers')" class="adm-nav text-left px-3 py-2.5 rounded-xl whitespace-nowrap">👩‍🏫 Profil Guru</button>
           <button onclick="admTab('theme')" class="adm-nav text-left px-3 py-2.5 rounded-xl whitespace-nowrap">🎨 Tema & Font</button>
           <button onclick="admTab('integrations')" class="adm-nav text-left px-3 py-2.5 rounded-xl whitespace-nowrap">🌐 Maps, Sosmed & SB</button>
           <button onclick="admTab('messages')" class="adm-nav text-left px-3 py-2.5 rounded-xl whitespace-nowrap">✉️ Pesan Masuk</button>
+          <button onclick="admTab('ppdb_regs')" class="adm-nav text-left px-3 py-2.5 rounded-xl whitespace-nowrap">📝 Pendaftar PPDB</button>
         </aside>
         <div id="adm-content" class="flex-1 overflow-y-auto p-6 space-y-6"></div>
       </div>
@@ -562,6 +698,12 @@
     const THEME_PRESETS = {
       greenGold: { name: "Green Gold Premium", primary: "#064e3b", secondary: "#10b981", accent: "#d4af37", bg: "#f8faf8", surface: "#ffffff", text: "#0f1f1a", muted: "#4b635b", navbarBg: "#ffffff", btnBg: "#d4af37", btnText: "#064e3b", footerBg: "#053b2c" },
       emerald: { name: "Green Emerald", primary: "#047857", secondary: "#34d399", accent: "#fbbf24", bg: "#f0fdf4", surface: "#ffffff", text: "#064e3b", muted: "#4b5563", navbarBg: "#ffffff", btnBg: "#fbbf24", btnText: "#064e3b", footerBg: "#064e3b" },
+      greenModern: { name: "Green Modern", primary: "#14532d", secondary: "#22c55e", accent: "#eab308", bg: "#f7fee7", surface: "#ffffff", text: "#14532d", muted: "#4d7c0f", navbarBg: "#ffffff", btnBg: "#eab308", btnText: "#14532d", footerBg: "#052e16" },
+      bluePro: { name: "Blue Professional", primary: "#1e3a8a", secondary: "#3b82f6", accent: "#f59e0b", bg: "#eff6ff", surface: "#ffffff", text: "#0f172a", muted: "#475569", navbarBg: "#ffffff", btnBg: "#f59e0b", btnText: "#0f172a", footerBg: "#172554" },
+      navyLuxury: { name: "Navy Luxury", primary: "#0f172a", secondary: "#334155", accent: "#eab308", bg: "#f8fafc", surface: "#ffffff", text: "#0f172a", muted: "#475569", navbarBg: "#ffffff", btnBg: "#eab308", btnText: "#0f172a", footerBg: "#020617" },
+      maroonElegant: { name: "Maroon Elegant", primary: "#7f1d1d", secondary: "#dc2626", accent: "#fbbf24", bg: "#fef2f2", surface: "#ffffff", text: "#450a0a", muted: "#7f1d1d", navbarBg: "#ffffff", btnBg: "#fbbf24", btnText: "#450a0a", footerBg: "#450a0a" },
+      purpleModern: { name: "Purple Modern", primary: "#4c1d95", secondary: "#8b5cf6", accent: "#facc15", bg: "#f5f3ff", surface: "#ffffff", text: "#2e1065", muted: "#5b21b6", navbarBg: "#ffffff", btnBg: "#facc15", btnText: "#2e1065", footerBg: "#2e1065" },
+      whiteMinimalist: { name: "White Minimalist", primary: "#064e3b", secondary: "#059669", accent: "#d4af37", bg: "#ffffff", surface: "#f8fafc", text: "#111827", muted: "#6b7280", navbarBg: "#ffffff", btnBg: "#064e3b", btnText: "#ffffff", footerBg: "#111827" },
       darkMode: { name: "Dark Mode", primary: "#064e3b", secondary: "#10b981", accent: "#d4af37", bg: "#0b1411", surface: "#13221d", text: "#f1f5f9", muted: "#94a3b8", navbarBg: "#0f1d18", btnBg: "#d4af37", btnText: "#064e3b", footerBg: "#050a08" }
     };
     const FONT_OPTIONS = ["Poppins", "Inter", "Roboto", "Montserrat", "Nunito", "Open Sans", "Lato", "Playfair Display"];
@@ -630,7 +772,12 @@
         { category: "Pramuka", caption: "Kegiatan Pramuka", image: svgPlaceholder("Kegiatan Pramuka") },
         { category: "Keagamaan", caption: "Kegiatan keagamaan", image: svgPlaceholder("Kegiatan Keagamaan") }
       ],
+      teachers: [
+        { name: "Ustadz / Guru Mapel", role: "Guru Tahfidz & Al-Qur'an", photo: svgPlaceholder("Foto Guru", "#064e3b", "#0d9488") },
+        { name: "Guru TIK", role: "Informatika & Literasi Digital", photo: svgPlaceholder("Foto Guru", "#0f172a", "#059669") }
+      ],
       messages: [],
+      ppdbRegistrations: [],
       stats: { totalVisits: 0, todayVisits: 0, uniqueVisitors: 0, lastDate: "" }
     };
 
@@ -639,12 +786,27 @@
     let slideIdx = 0;
     let posterIdx = 0;
     let galFilter = "Semua";
+    let activeProfileTopic = null;
     let admLogged = false;
 
     function loadData() {
       try {
         const s = localStorage.getItem(STORE_KEY);
-        if (s) return { ...DEFAULT_DATA, ...JSON.parse(s) };
+        if (s) {
+          const parsed = JSON.parse(s);
+          return {
+            ...DEFAULT_DATA,
+            ...parsed,
+            adminAuth: { ...DEFAULT_DATA.adminAuth, ...(parsed.adminAuth || {}) },
+            supabase: { ...DEFAULT_DATA.supabase, ...(parsed.supabase || {}) },
+            site: { ...DEFAULT_DATA.site, ...(parsed.site || {}) },
+            theme: { ...DEFAULT_DATA.theme, ...(parsed.theme || {}) },
+            headmaster: { ...DEFAULT_DATA.headmaster, ...(parsed.headmaster || {}) },
+            profile: { ...DEFAULT_DATA.profile, ...(parsed.profile || {}) },
+            ppdb: { ...DEFAULT_DATA.ppdb, ...(parsed.ppdb || {}) },
+            stats: { ...DEFAULT_DATA.stats, ...(parsed.stats || {}) }
+          };
+        }
       } catch (e) {}
       return JSON.parse(JSON.stringify(DEFAULT_DATA));
     }
@@ -661,6 +823,13 @@
       box.appendChild(el);
       setTimeout(() => el.remove(), 3200);
     }
+    function readFile(input, cb) {
+      const file = input?.files?.[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => cb(String(reader.result || ""));
+      reader.readAsDataURL(file);
+    }
     function getActivePPDBPoster() {
       const list = db.ppdb?.posters || [];
       return list.length ? list[posterIdx % list.length] : svgPlaceholder("Poster PPDB");
@@ -676,7 +845,8 @@
       r.setProperty("--bg", t.bg); r.setProperty("--surface", t.surface); r.setProperty("--text", t.text); r.setProperty("--muted", t.muted);
       r.setProperty("--navbar-bg", t.navbarBg); r.setProperty("--btn-bg", t.btnBg); r.setProperty("--btn-text", t.btnText); r.setProperty("--footer-bg", t.footerBg);
       r.setProperty("--font-heading", `'${t.fontHeading}', serif`); r.setProperty("--font-body", `'${t.fontBody}', system-ui, sans-serif`); r.setProperty("--font-nav", `'${t.fontNav}', system-ui, sans-serif`);
-      document.getElementById("hero-wave-path").setAttribute("fill", t.bg);
+      const wave = document.getElementById("hero-wave-path");
+      if (wave) wave.setAttribute("fill", t.bg);
       document.body.classList.toggle("anim-on", t.anim !== false);
     }
     function recordVisitor() {
@@ -773,30 +943,80 @@
       const cats = ["Semua", ...new Set(db.gallery.map(g => g.category))];
       document.getElementById("gallery-filters").innerHTML = cats.map(c => `<button onclick="galFilter='${c}'; renderAll();" class="px-4 py-1.5 rounded-full text-xs font-semibold transition ${galFilter === c ? 'btn-primary' : 'card-modern'}">${c}</button>`).join("");
       const gList = galFilter === "Semua" ? db.gallery : db.gallery.filter(g => g.category === galFilter);
-      document.getElementById("gallery-masonry").innerHTML = gList.map(g => `<div class="masonry-item card-modern overflow-hidden cursor-pointer" onclick="openLightbox('${g.image}', '${g.caption}')"><img src="${g.image}" class="w-full object-cover" /><div class="p-3 flex justify-between items-center text-xs"><span class="font-semibold" style="color: var(--primary);">${g.caption}</span><span class="font-bold" style="color: var(--accent);">${g.category}</span></div></div>`).join("");
+      document.getElementById("gallery-masonry").innerHTML = gList.map(g => `<div class="masonry-item card-modern overflow-hidden cursor-pointer" onclick="openLightbox('${encodeURIComponent(g.image)}', decodeURIComponent('${encodeURIComponent(g.caption)}'))"><img src="${g.image}" class="w-full object-cover" /><div class="p-3 flex justify-between items-center text-xs"><span class="font-semibold" style="color: var(--primary);">${g.caption}</span><span class="font-bold" style="color: var(--accent);">${g.category}</span></div></div>`).join("");
 
       document.getElementById("prof-history").textContent = db.profile.history;
       document.getElementById("prof-visimisi").textContent = db.profile.visimisi;
       document.getElementById("prof-identity").textContent = db.profile.identity;
       document.getElementById("prof-facilities").textContent = db.profile.facilities;
+      if (activeProfileTopic) selectProfileTopic(activeProfileTopic);
       document.getElementById("kesiswaan-desc").textContent = db.profile.kesiswaan;
 
       document.getElementById("social-fb-name").textContent = db.site.name;
-      document.getElementById("social-fb-link").href = db.site.fbUrl;
-      document.getElementById("social-ig-name").textContent = db.site.igHandle;
-      document.getElementById("social-ig-link").href = db.site.igUrl;
+      document.getElementById("social-fb-link").href = db.site.fbUrl || "#";
+      document.getElementById("social-ig-name").textContent = db.site.igHandle || "@mtsdu_duri";
+      document.getElementById("social-ig-link").href = db.site.igUrl || "#";
+      const rawPhone = (db.site.phone || "").trim();
+      const digitsPhone = rawPhone.replace(/\D/g, "");
+      const waPhone = digitsPhone.startsWith("0") ? "62" + digitsPhone.slice(1) : digitsPhone;
+      const phoneTextEl = document.getElementById("contact-phone-text");
+      const phoneLinkEl = document.getElementById("contact-phone-link");
+      if (phoneTextEl) phoneTextEl.textContent = rawPhone || "-";
+      if (phoneLinkEl) phoneLinkEl.href = waPhone ? `https://wa.me/${waPhone}` : (digitsPhone ? `tel:${digitsPhone}` : "#");
       document.getElementById("map-address").textContent = db.site.address;
-      const q = encodeURIComponent(db.site.mapsQuery || db.site.address);
-      document.getElementById("gmap-iframe").src = `https://maps.google.com/maps?q=${q}&t=&z=15&ie=UTF8&iwloc=&output=embed`;
-      document.getElementById("map-external-btn").href = `https://www.google.com/maps/search/?api=1&query=${q}`;
+      document.getElementById("map-external-btn").href = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(db.site.mapsQuery || db.site.address)}`;
+      document.getElementById("gmap-iframe").src = `https://www.google.com/maps?q=${encodeURIComponent(db.site.mapsQuery || db.site.address)}&output=embed`;
+
+      const teachers = db.teachers || [];
+      const countEl = document.getElementById("teachers-count");
+      if (countEl) countEl.textContent = `Total ${teachers.length} guru & tenaga pendidik terdaftar.`;
+      const teachersGrid = document.getElementById("teachers-grid");
+      if (teachersGrid) {
+        teachersGrid.innerHTML = teachers.length
+          ? teachers.map(t => `<div class="card-modern overflow-hidden text-center"><img src="${t.photo}" alt="${t.name}" class="w-full h-56 object-cover cursor-pointer" onclick="openLightbox('${encodeURIComponent(t.photo)}', decodeURIComponent('${encodeURIComponent(t.name + ' — ' + t.role)}'))" /><div class="p-4 space-y-1"><h3 class="font-bold text-base" style="color: var(--primary);">${t.name}</h3><p class="text-xs font-medium" style="color: var(--muted);">${t.role}</p></div></div>`).join("")
+          : `<div class="col-span-full card-modern p-8 text-center text-sm" style="color: var(--muted);">Belum ada data profil guru. Tambahkan melalui Dashboard Admin.</div>`;
+      }
+      const homeTeachers = document.getElementById("home-teachers-grid");
+      if (homeTeachers) {
+        const marqueeItems = teachers.length ? [...teachers, ...teachers] : [];
+        homeTeachers.innerHTML = marqueeItems.length
+          ? marqueeItems.map(t => `<div class="card-modern overflow-hidden text-center w-64 shrink-0"><img src="${t.photo}" alt="${t.name}" class="w-full h-52 object-cover cursor-pointer" onclick="openLightbox('${encodeURIComponent(t.photo)}', decodeURIComponent('${encodeURIComponent(t.name + ' — ' + t.role)}'))" /><div class="p-4 space-y-1"><h3 class="font-bold text-sm" style="color: var(--primary);">${t.name}</h3><p class="text-xs font-medium" style="color: var(--muted);">${t.role}</p></div></div>`).join("")
+          : `<div class="card-modern p-6 text-center text-sm w-full" style="color: var(--muted);">Belum ada data profil guru.</div>`;
+      }
 
       if (window.lucide) lucide.createIcons();
     }
 
+    function selectProfileTopic(topic) {
+      activeProfileTopic = topic;
+      const map = {
+        history: { title: "Sejarah Madrasah", text: db.profile.history || "" },
+        visimisi: { title: "Visi & Misi", text: db.profile.visimisi || "" },
+        identity: { title: "Identitas Madrasah", text: db.profile.identity || "" },
+        facilities: { title: "Sarana & Prasarana", text: db.profile.facilities || "" }
+      };
+      ["history", "visimisi", "identity", "facilities"].forEach(k => {
+        const btn = document.getElementById("prof-tab-" + k);
+        if (!btn) return;
+        const isActive = k === topic;
+        btn.style.borderColor = isActive ? "var(--accent)" : "rgba(6, 78, 59, 0.12)";
+        btn.style.background = isActive ? "rgba(16, 185, 129, 0.08)" : "var(--surface)";
+      });
+      const panel = document.getElementById("prof-detail-panel");
+      if (!topic || !map[topic]) {
+        panel?.classList.add("hidden");
+        return;
+      }
+      document.getElementById("prof-detail-title").textContent = map[topic].title;
+      document.getElementById("prof-detail-body").textContent = map[topic].text;
+      panel?.classList.remove("hidden");
+    }
+
     function showPage(page, sectionId = null) {
-      ["beranda", "profil", "program", "kesiswaan", "ppdb"].forEach(p => {
+      ["beranda", "profil", "guru", "program", "kesiswaan", "ppdb"].forEach(p => {
         document.getElementById("page-" + p).classList.toggle("hidden", p !== page);
       });
+      if (page === "profil") selectProfileTopic(null);
       if (sectionId) {
         requestAnimationFrame(() => {
           const target = document.getElementById(sectionId);
@@ -808,7 +1028,7 @@
       window.scrollTo({ top: 0, behavior: "smooth" });
     }
     function toggleMobileNav() { document.getElementById("mobile-nav").classList.toggle("hidden"); }
-    function openLightbox(src, cap) { document.getElementById("lb-img").src = src; document.getElementById("lb-cap").textContent = cap || ""; const el = document.getElementById("lightbox"); el.classList.remove("hidden"); el.classList.add("flex"); }
+    function openLightbox(src, cap) { document.getElementById("lb-img").src = decodeURIComponent(src || ""); document.getElementById("lb-cap").textContent = decodeURIComponent(cap || ""); const el = document.getElementById("lightbox"); el.classList.remove("hidden"); el.classList.add("flex"); }
     function closeLightbox() { const el = document.getElementById("lightbox"); el.classList.add("hidden"); el.classList.remove("flex"); }
     function openNewsDetail(id) {
       const n = db.news.find(x => x.id === id); if (!n) return;
@@ -820,38 +1040,164 @@
     }
     function openAllNewsModal() { document.getElementById("berita").scrollIntoView({ behavior: "smooth" }); }
     function handleGlobalSearch(q) {
-      const box = document.getElementById("search-results-box"); const list = document.getElementById("search-results-list");
-      q = q.trim().toLowerCase(); if (!q) { box.classList.add("hidden"); return; }
-      const hits = db.news.filter(n => n.title.toLowerCase().includes(q) || n.content.toLowerCase().includes(q));
-      list.innerHTML = hits.length ? hits.map(h => `<div class="cursor-pointer hover:underline font-semibold" onclick="openNewsDetail(${h.id})">📰 ${h.title}</div>`).join("") : `<div class="text-gray-500">Tidak ditemukan hasil untuk "${q}".</div>`;
+      const box = document.getElementById("search-results-box");
+      const list = document.getElementById("search-results-list");
+      const query = String(q || "").trim().toLowerCase();
+      if (!query) { box.classList.add("hidden"); return; }
+      const hits = db.news.filter(n => n.title.toLowerCase().includes(query) || n.content.toLowerCase().includes(query) || n.category.toLowerCase().includes(query));
+      list.innerHTML = hits.length
+        ? hits.map(n => `<button onclick="openNewsDetail(${n.id})" class="block w-full text-left p-2.5 rounded-xl hover:bg-emerald-50"><span class="font-bold text-emerald-900">${n.title}</span> <span class="text-xs text-gray-500">(${n.date})</span></button>`).join("")
+        : `<p class="text-gray-500">Tidak ada berita yang cocok dengan "${q}".</p>`;
       box.classList.remove("hidden");
     }
     function submitContactMsg(e) {
       e.preventDefault();
-      db.messages.unshift({ name: document.getElementById("c-name").value.trim(), email: document.getElementById("c-email").value.trim(), subject: document.getElementById("c-subject").value.trim(), body: document.getElementById("c-body").value.trim(), date: new Date().toLocaleString("id-ID") });
-      saveData(); e.target.reset(); toast("Pesan berhasil dikirim!");
+      const name = document.getElementById("c-name").value.trim();
+      const email = document.getElementById("c-email").value.trim();
+      const subject = document.getElementById("c-subject").value.trim();
+      const body = document.getElementById("c-body").value.trim();
+      if (!name || !email || !subject || !body) { toast("Lengkapi semua kolom pesan.", true); return; }
+      db.messages.unshift({ name, email, subject, body, date: new Date().toISOString().slice(0, 10) });
+      saveData();
+      e.target.reset();
+      toast("Pesan berhasil dikirim ke admin madrasah!");
     }
-    function readFile(input, cb) { const f = input.files?.[0]; if (!f) return; const r = new FileReader(); r.onload = ev => cb(ev.target.result); r.readAsDataURL(f); }
+    function handlePPDBRegisterClick(e) {
+      const url = (db.ppdb?.registerUrl || "").trim();
+      if (!url || url === "#") {
+        if (e) e.preventDefault();
+        openPPDBModal();
+        return false;
+      }
+      return true;
+    }
+    function openPPDBModal() {
+      const m = document.getElementById("ppdb-modal");
+      if (!m) return;
+      m.classList.remove("hidden");
+      m.classList.add("flex");
+      if (window.lucide) lucide.createIcons();
+    }
+    function closePPDBModal() {
+      const m = document.getElementById("ppdb-modal");
+      if (!m) return;
+      m.classList.add("hidden");
+      m.classList.remove("flex");
+    }
+    async function submitPPDBRegistration(e) {
+      e.preventDefault();
+      const entry = {
+        name: document.getElementById("ppdb-name").value.trim(),
+        school: document.getElementById("ppdb-school").value.trim(),
+        wa: document.getElementById("ppdb-wa").value.trim(),
+        note: document.getElementById("ppdb-note").value.trim(),
+        year: db.ppdb?.year || "",
+        date: new Date().toISOString().slice(0, 10)
+      };
+      if (!entry.name || !entry.school || !entry.wa) { toast("Lengkapi data pendaftaran.", true); return; }
+      db.ppdbRegistrations = db.ppdbRegistrations || [];
+      db.ppdbRegistrations.unshift(entry);
+      saveData();
+      if (db.supabase?.url && db.supabase?.anonKey && window.supabase?.createClient) {
+        try {
+          const sb = window.supabase.createClient(db.supabase.url, db.supabase.anonKey);
+          await sb.from("ppdb_registrations").insert([{ full_name: entry.name, origin_school: entry.school, wa_phone: entry.wa, notes: entry.note, academic_year: entry.year }]);
+        } catch (err) {}
+      }
+      e.target.reset();
+      closePPDBModal();
+      toast("Pendaftaran PPDB berhasil dikirim!");
+    }
 
-    function openAdmin() { const m = document.getElementById("admin-modal"); m.classList.remove("hidden"); m.classList.add("flex"); updateAdmUI(); }
-    function admLogin() {
-      if (document.getElementById("adm-user").value.trim() === db.adminAuth.username && document.getElementById("adm-pass").value.trim() === db.adminAuth.password) {
-        admLogged = true; updateAdmUI(); toast("Selamat datang di Dashboard Admin");
-      } else toast("Username atau password salah!", true);
+    function openAdmin() {
+      const modal = document.getElementById("admin-modal");
+      modal.classList.remove("hidden");
+      modal.classList.add("flex");
+      syncAdminView();
     }
-    function admLogout() { admLogged = false; updateAdmUI(); }
-    function updateAdmUI() {
+    function syncAdminView() {
       document.getElementById("adm-login").classList.toggle("hidden", admLogged);
       document.getElementById("adm-workspace").classList.toggle("hidden", !admLogged);
       document.getElementById("adm-logout-btn").classList.toggle("hidden", !admLogged);
       if (admLogged) admTab("dashboard");
     }
+    function admLogin() {
+      const u = document.getElementById("adm-user").value.trim();
+      const p = document.getElementById("adm-pass").value.trim();
+      if (u === db.adminAuth.username && p === db.adminAuth.password) {
+        admLogged = true;
+        syncAdminView();
+        toast("Berhasil masuk ke Dashboard Admin.");
+      } else {
+        toast("Username atau password salah.", true);
+      }
+    }
+    function admLogout() {
+      admLogged = false;
+      syncAdminView();
+      toast("Anda telah keluar.");
+    }
+    function toggleAdminPass() {
+      const inp = document.getElementById("adm-pass");
+      const icon = document.getElementById("adm-pass-eye");
+      if (!inp) return;
+      const isHidden = inp.type === "password";
+      inp.type = isHidden ? "text" : "password";
+      if (icon) icon.setAttribute("data-lucide", isHidden ? "eye-off" : "eye");
+      if (window.lucide) lucide.createIcons();
+    }
+
     function admTab(tab) {
+      const tabs = ["dashboard", "identity", "profile", "headmaster", "hero", "news", "ppdb", "gallery", "teachers", "theme", "integrations", "messages", "ppdb_regs"];
+      document.querySelectorAll("#admin-modal .adm-nav").forEach((btn, idx) => {
+        const active = tabs[idx] === tab;
+        btn.classList.toggle("bg-emerald-900", active);
+        btn.classList.toggle("text-white", active);
+      });
       const el = document.getElementById("adm-content");
+
       if (tab === "dashboard") {
         el.innerHTML = `<h3 class="font-bold text-xl">Statistik Pengunjung</h3><div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-4"><div class="bg-white p-5 rounded-2xl border"><div class="text-xs text-gray-500">Total</div><div class="text-3xl font-bold text-emerald-800">${db.stats.totalVisits}</div></div><div class="bg-white p-5 rounded-2xl border"><div class="text-xs text-gray-500">Hari Ini</div><div class="text-3xl font-bold text-amber-600">${db.stats.todayVisits}</div></div><div class="bg-white p-5 rounded-2xl border"><div class="text-xs text-gray-500">Unik</div><div class="text-3xl font-bold text-emerald-700">${db.stats.uniqueVisitors}</div></div><div class="bg-white p-5 rounded-2xl border"><div class="text-xs text-gray-500">Pesan</div><div class="text-3xl font-bold text-slate-800">${db.messages.length}</div></div></div>`;
       } else if (tab === "identity") {
-        el.innerHTML = `<h3 class="font-bold text-xl">Identitas Madrasah</h3><div class="grid sm:grid-cols-2 gap-4 bg-white p-5 rounded-2xl border"><div><label class="text-xs font-semibold">Nama</label><input id="ad-name" class="adm-input" value="${db.site.name}"></div><div><label class="text-xs font-semibold">Slogan</label><input id="ad-slogan" class="adm-input" value="${db.site.slogan}"></div><div class="sm:col-span-2"><label class="text-xs font-semibold">Pengumuman</label><input id="ad-ann" class="adm-input" value="${db.site.announcement}"></div></div><button onclick="db.site.name=document.getElementById('ad-name').value; db.site.slogan=document.getElementById('ad-slogan').value; db.site.announcement=document.getElementById('ad-ann').value; saveData(); renderAll(); toast('Disimpan!');" class="btn-primary px-6 py-2.5 text-sm">Simpan</button>`;
+        const favPreview = db.site.favicon || db.site.logo;
+        el.innerHTML = `
+          <h3 class="font-bold text-xl">Identitas Madrasah</h3>
+          <div class="grid sm:grid-cols-2 gap-4 bg-white p-5 rounded-2xl border">
+            <div><label class="text-xs font-semibold">Nama</label><input id="ad-name" class="adm-input" value="${db.site.name}"></div>
+            <div><label class="text-xs font-semibold">Slogan</label><input id="ad-slogan" class="adm-input" value="${db.site.slogan}"></div>
+            <div class="sm:col-span-2"><label class="text-xs font-semibold">Pengumuman</label><input id="ad-ann" class="adm-input" value="${db.site.announcement}"></div>
+            <div class="p-4 rounded-xl border bg-slate-50 space-y-2">
+              <label class="text-xs font-semibold block">Logo Resmi Madrasah</label>
+              <div class="flex items-center gap-3">
+                <img id="ad-logo-prev" src="${db.site.logo}" class="w-12 h-12 rounded-xl object-contain bg-white border p-1" />
+                <input type="file" accept="image/*" onchange="readFile(this, src => { db.site.logo = src; document.getElementById('ad-logo-prev').src = src; if(!db.site.favicon){ document.getElementById('ad-fav-prev').src = src; } })" class="adm-input" />
+              </div>
+            </div>
+            <div class="p-4 rounded-xl border bg-slate-50 space-y-2">
+              <div class="flex items-center justify-between">
+                <label class="text-xs font-semibold">Favicon Website</label>
+                <button type="button" onclick="db.site.favicon=''; applyFavicon(); document.getElementById('ad-fav-prev').src=db.site.logo; toast('Favicon direset ke logo resmi');" class="text-[11px] font-bold text-emerald-700 hover:underline">Reset</button>
+              </div>
+              <div class="flex items-center gap-3">
+                <img id="ad-fav-prev" src="${favPreview}" class="w-10 h-10 rounded-lg object-contain bg-white border p-1" />
+                <input type="file" accept="image/png,image/x-icon,image/svg+xml,image/webp,image/*" onchange="readFile(this, src => { db.site.favicon = src; document.getElementById('ad-fav-prev').src = src; applyFavicon(); toast('Favicon dimuat, klik Simpan.'); })" class="adm-input" />
+              </div>
+            </div>
+          </div>
+          <button onclick="db.site.name=document.getElementById('ad-name').value.trim(); db.site.slogan=document.getElementById('ad-slogan').value.trim(); db.site.announcement=document.getElementById('ad-ann').value.trim(); applyFavicon(); saveData(); renderAll(); toast('Identitas & Favicon disimpan!');" class="btn-primary px-6 py-2.5 text-sm">Simpan</button>`;
+      } else if (tab === "profile") {
+        el.innerHTML = `
+          <h3 class="font-bold text-xl">Profil Madrasah</h3>
+          <div class="bg-white p-5 rounded-2xl border space-y-4">
+            <div><label class="text-xs font-semibold">Sejarah Madrasah</label><textarea id="ad-pr-history" rows="4" class="adm-input">${db.profile.history || ""}</textarea></div>
+            <div><label class="text-xs font-semibold">Visi & Misi</label><textarea id="ad-pr-visimisi" rows="4" class="adm-input">${db.profile.visimisi || ""}</textarea></div>
+            <div class="grid sm:grid-cols-2 gap-4">
+              <div><label class="text-xs font-semibold">Identitas Madrasah</label><textarea id="ad-pr-identity" rows="3" class="adm-input">${db.profile.identity || ""}</textarea></div>
+              <div><label class="text-xs font-semibold">Sarana & Prasarana</label><textarea id="ad-pr-facilities" rows="3" class="adm-input">${db.profile.facilities || ""}</textarea></div>
+            </div>
+            <div><label class="text-xs font-semibold">Kesiswaan</label><textarea id="ad-pr-kesiswaan" rows="3" class="adm-input">${db.profile.kesiswaan || ""}</textarea></div>
+            <button onclick="db.profile.history=document.getElementById('ad-pr-history').value.trim(); db.profile.visimisi=document.getElementById('ad-pr-visimisi').value.trim(); db.profile.identity=document.getElementById('ad-pr-identity').value.trim(); db.profile.facilities=document.getElementById('ad-pr-facilities').value.trim(); db.profile.kesiswaan=document.getElementById('ad-pr-kesiswaan').value.trim(); saveData(); renderAll(); toast('Profil Madrasah disimpan!');" class="btn-primary px-6 py-2.5 text-sm">Simpan</button>
+          </div>`;
       } else if (tab === "headmaster") {
         el.innerHTML = `
           <h3 class="font-bold text-xl">Kepala Madrasah</h3>
@@ -929,7 +1275,21 @@
             </div>
           </div>
           <div class="grid sm:grid-cols-3 gap-4">
-            ${db.gallery.map((g,i)=>`<div class="bg-white rounded-xl border overflow-hidden"><img src="${g.image}" class="w-full h-32 object-cover"><div class="p-3 space-y-2"><div class="text-xs font-bold">${g.caption} <span class="text-emerald-700">(${g.category})</span></div><button onclick="db.gallery.splice(${i},1); saveData(); renderAll(); admTab('gallery'); toast('Foto dihapus');" class="text-xs px-2.5 py-1 rounded bg-red-600 text-white">Hapus</button></div></div>`).join("")}
+            ${db.gallery.map((g,i)=>`<div class="bg-white rounded-xl border overflow-hidden"><img src="${g.image}" class="w-full h-32 object-cover"><div class="p-3 space-y-2"><div class="text-xs font-bold">${g.caption} <span class="text-emerald-700">(${g.category})</span></div><div class="flex items-center gap-2"><label class="text-xs px-2.5 py-1 rounded bg-emerald-700 text-white cursor-pointer font-semibold">Upload<input type="file" accept="image/*" class="hidden" onchange="readFile(this,src=>{db.gallery[${i}].image=src;saveData();renderAll();admTab('gallery');toast('Foto kegiatan diperbarui!');})" /></label><button onclick="db.gallery.splice(${i},1); saveData(); renderAll(); admTab('gallery'); toast('Foto dihapus');" class="text-xs px-2.5 py-1 rounded bg-red-600 text-white font-semibold">Hapus</button></div></div></div>`).join("")}
+          </div>`;
+      } else if (tab === "teachers") {
+        el.innerHTML = `
+          <h3 class="font-bold text-xl">Profil Guru & Tenaga Pendidik</h3>
+          <div class="bg-white p-5 rounded-2xl border space-y-3">
+            <div class="grid sm:grid-cols-3 gap-3">
+              <input id="ad-tc-name" class="adm-input" placeholder="Nama Guru & Gelar">
+              <input id="ad-tc-role" class="adm-input" placeholder="Jabatan / Mata Pelajaran">
+              <input id="ad-tc-file" type="file" accept="image/*" class="adm-input" />
+            </div>
+            <button onclick="const n=document.getElementById('ad-tc-name').value.trim(); const r=document.getElementById('ad-tc-role').value.trim()||'Tenaga Pendidik'; if(!n){toast('Nama guru wajib diisi',true);return;} const addT=(img)=>{db.teachers.unshift({name:n,role:r,photo:img||svgPlaceholder('Foto Guru')}); saveData(); renderAll(); admTab('teachers'); toast('Profil guru ditambahkan!');}; const inp=document.getElementById('ad-tc-file'); if(inp.files?.[0]) readFile(inp,addT); else addT('');" class="btn-primary px-5 py-2 text-sm">Tambah & Simpan</button>
+          </div>
+          <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
+            ${(db.teachers||[]).map((t,i)=>`<div class="bg-white rounded-xl border overflow-hidden"><img src="${t.photo}" class="w-full h-40 object-cover"><div class="p-3 space-y-2"><div class="text-sm font-bold">${t.name}</div><div class="text-xs text-gray-500">${t.role}</div><div class="flex items-center gap-2"><label class="text-xs px-2.5 py-1 rounded bg-emerald-700 text-white cursor-pointer font-semibold">Upload Foto<input type="file" accept="image/*" class="hidden" onchange="readFile(this,src=>{db.teachers[${i}].photo=src;saveData();renderAll();admTab('teachers');toast('Foto guru diperbarui!');})" /></label><button onclick="db.teachers.splice(${i},1); saveData(); renderAll(); admTab('teachers'); toast('Profil guru dihapus');" class="text-xs px-2.5 py-1 rounded bg-red-600 text-white font-semibold">Hapus</button></div></div></div>`).join("")}
           </div>`;
       } else if (tab === "theme") {
         el.innerHTML = `
@@ -941,31 +1301,48 @@
             <div class="grid sm:grid-cols-3 gap-4">
               <div><label class="text-xs font-semibold">Warna Utama</label><input id="ad-t-pri" type="color" class="adm-input h-10 p-1" value="${db.theme.primary}"></div>
               <div><label class="text-xs font-semibold">Warna Aksen</label><input id="ad-t-acc" type="color" class="adm-input h-10 p-1" value="${db.theme.accent}"></div>
+              <div><label class="text-xs font-semibold">Font Judul</label><select id="ad-t-fh" class="adm-input">${FONT_OPTIONS.map(f=>`<option ${db.theme.fontHeading===f?'selected':''}>${f}</option>`).join("")}</select></div>
               <div><label class="text-xs font-semibold">Font Isi</label><select id="ad-t-font" class="adm-input">${FONT_OPTIONS.map(f=>`<option ${db.theme.fontBody===f?'selected':''}>${f}</option>`).join("")}</select></div>
+              <div><label class="text-xs font-semibold">Font Navbar</label><select id="ad-t-fn" class="adm-input">${FONT_OPTIONS.map(f=>`<option ${db.theme.fontNav===f?'selected':''}>${f}</option>`).join("")}</select></div>
             </div>
             <div class="flex flex-wrap gap-3">
-              <button onclick="db.theme.primary=document.getElementById('ad-t-pri').value; db.theme.accent=document.getElementById('ad-t-acc').value; db.theme.fontBody=document.getElementById('ad-t-font').value; applyTheme(db.theme); toast('Live preview diperbarui');" class="btn-gold px-5 py-2 text-sm">Live Preview</button>
+              <button onclick="db.theme.primary=document.getElementById('ad-t-pri').value; db.theme.accent=document.getElementById('ad-t-acc').value; db.theme.fontHeading=document.getElementById('ad-t-fh').value; db.theme.fontBody=document.getElementById('ad-t-font').value; db.theme.fontNav=document.getElementById('ad-t-fn').value; applyTheme(db.theme); toast('Live preview diperbarui');" class="btn-gold px-5 py-2 text-sm">Live Preview</button>
               <button onclick="saveData(); renderAll(); toast('Tema disimpan!');" class="btn-primary px-5 py-2 text-sm">Simpan Tema</button>
               <button onclick="db.theme={...THEME_PRESETS.greenGold,fontHeading:'Playfair Display',fontBody:'Poppins',fontNav:'Poppins',anim:true}; saveData(); applyTheme(db.theme); admTab('theme'); toast('Tema direset');" class="px-4 py-2 rounded-xl border text-xs font-semibold">Reset</button>
             </div>
           </div>`;
       } else if (tab === "integrations") {
         el.innerHTML = `
-          <h3 class="font-bold text-xl">Maps, Sosmed & Kontak</h3>
+          <h3 class="font-bold text-xl">Maps, Sosmed, Supabase & Akun Admin</h3>
           <div class="bg-white p-5 rounded-2xl border space-y-4">
             <div class="grid sm:grid-cols-2 gap-4">
               <div><label class="text-xs font-semibold">Alamat</label><input id="ad-s-addr" class="adm-input" value="${db.site.address}"></div>
               <div><label class="text-xs font-semibold">Telepon / WA</label><input id="ad-s-phone" class="adm-input" value="${db.site.phone}"></div>
               <div><label class="text-xs font-semibold">URL Facebook</label><input id="ad-s-fb" class="adm-input" value="${db.site.fbUrl}"></div>
               <div><label class="text-xs font-semibold">Handle Instagram</label><input id="ad-s-ig" class="adm-input" value="${db.site.igHandle}"></div>
+              <div><label class="text-xs font-semibold">Supabase URL</label><input id="ad-sb-url" class="adm-input" value="${db.supabase?.url || ''}" placeholder="https://xxxx.supabase.co"></div>
+              <div><label class="text-xs font-semibold">Supabase Anon Key</label><input id="ad-sb-key" class="adm-input" value="${db.supabase?.anonKey || ''}" placeholder="eyJ..."></div>
+              <div><label class="text-xs font-semibold">Username Admin</label><input id="ad-adm-user" class="adm-input" value="${db.adminAuth.username}"></div>
+              <div><label class="text-xs font-semibold">Password Admin</label><input id="ad-adm-pass" type="password" class="adm-input" value="${db.adminAuth.password}"></div>
             </div>
-            <button onclick="db.site.address=document.getElementById('ad-s-addr').value.trim(); db.site.mapsQuery=db.site.address; db.site.phone=document.getElementById('ad-s-phone').value.trim(); db.site.fbUrl=document.getElementById('ad-s-fb').value.trim(); db.site.igHandle=document.getElementById('ad-s-ig').value.trim(); saveData(); renderAll(); toast('Integrasi disimpan!');" class="btn-primary px-6 py-2.5 text-sm">Simpan</button>
+            <div class="flex flex-wrap gap-3">
+              <button onclick="db.site.address=document.getElementById('ad-s-addr').value.trim(); db.site.mapsQuery=db.site.address; db.site.phone=document.getElementById('ad-s-phone').value.trim(); db.site.fbUrl=document.getElementById('ad-s-fb').value.trim(); db.site.igHandle=document.getElementById('ad-s-ig').value.trim(); db.supabase={url:document.getElementById('ad-sb-url').value.trim(),anonKey:document.getElementById('ad-sb-key').value.trim()}; const u=document.getElementById('ad-adm-user').value.trim(); const p=document.getElementById('ad-adm-pass').value.trim(); if(u&&p){db.adminAuth.username=u;db.adminAuth.password=p;} saveData(); renderAll(); toast('Integrasi & akun admin disimpan!');" class="btn-primary px-6 py-2.5 text-sm">Simpan</button>
+              <button onclick="const csv='Metric,Value\\nTotal Visits,'+(db.stats.totalVisits||0)+'\\nToday Visits,'+(db.stats.todayVisits||0)+'\\nUnique Visitors,'+(db.stats.uniqueVisitors||0); const a=document.createElement('a'); a.href='data:text/csv;charset=utf-8,'+encodeURIComponent(csv); a.download='statistik-mtsdu.csv'; a.click(); toast('CSV statistik diunduh');" class="px-4 py-2 rounded-xl border text-xs font-bold hover:bg-emerald-50">Ekspor CSV Statistik</button>
+              <button onclick="const a=document.createElement('a'); a.href='data:application/json;charset=utf-8,'+encodeURIComponent(JSON.stringify(db)); a.download='backup-mtsdu.json'; a.click(); toast('Backup JSON diunduh');" class="px-4 py-2 rounded-xl border text-xs font-bold hover:bg-emerald-50">Backup JSON</button>
+            </div>
           </div>`;
       } else if (tab === "messages") {
         el.innerHTML = `
           <h3 class="font-bold text-xl">Pesan Masuk (${db.messages.length})</h3>
           <div class="space-y-3">
             ${db.messages.length ? db.messages.map((m,i)=>`<div class="bg-white p-4 rounded-xl border space-y-1"><div class="flex justify-between text-xs text-gray-500"><strong>${m.name} (${m.email})</strong><span>${m.date}</span></div><div class="font-bold text-sm">${m.subject}</div><p class="text-sm text-gray-700">${m.body}</p><button onclick="db.messages.splice(${i},1); saveData(); admTab('messages'); toast('Pesan dihapus');" class="text-xs text-red-600 font-semibold pt-1">Hapus</button></div>`).join("") : `<div class="bg-white p-6 rounded-xl border text-sm text-gray-500">Belum ada pesan masuk.</div>`}
+          </div>`;
+      } else if (tab === "ppdb_regs") {
+        const regs = db.ppdbRegistrations || [];
+        el.innerHTML = `
+          <h3 class="font-bold text-xl">Pendaftar PPDB (${regs.length})</h3>
+          <div class="space-y-3">
+            ${regs.length ? regs.map((r,i)=>`<div class="bg-white p-4 rounded-xl border space-y-1"><div class="flex justify-between text-xs text-gray-500"><strong>${r.name}</strong><span>${r.date} • ${r.year || '-'}</span></div><div class="text-xs text-emerald-800 font-semibold">Asal Sekolah: ${r.school} • WA: ${r.wa}</div>${r.note ? `<p class="text-sm text-gray-700">${r.note}</p>` : ''}<button onclick="db.ppdbRegistrations.splice(${i},1); saveData(); admTab('ppdb_regs'); toast('Data pendaftar dihapus');" class="text-xs text-red-600 font-semibold pt-1">Hapus</button></div>`).join("") : `<div class="bg-white p-6 rounded-xl border text-sm text-gray-500">Belum ada pendaftar PPDB.</div>`}
           </div>`;
       }
     }
