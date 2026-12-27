@@ -6,7 +6,6 @@
   <title>MTs Terpadu Duri Darul Ulum — Ilmu, Akhlak, Prestasi</title>
   <meta name="description" content="Website Resmi MTs Terpadu Duri Darul Ulum. Mencetak generasi berilmu, berakhlak mulia, dan berprestasi." />
   <link id="site-favicon" rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%23064e3b'/%3E%3Ctext x='50%25' y='55%25' dominant-baseline='middle' text-anchor='middle' fill='%23d4af37' font-size='44' font-family='sans-serif' font-weight='bold'%3EDU%3C/text%3E%3C/svg%3E" />
-
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="https://unpkg.com/lucide@latest"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -14,7 +13,6 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Lato:wght@400;700&family=Montserrat:wght@500;600;700;800&family=Nunito:wght@400;600;700&family=Open+Sans:wght@400;600;700&family=Playfair+Display:wght@600;700&family=Poppins:wght@400;500;600;700;800&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet" />
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script src="https://cdn.jsdelivr.net/npm/appwrite@16.0.2"></script>
-
   <style>
     :root {
       --primary: #064e3b;
@@ -54,7 +52,6 @@
       transition: background-color 0.35s ease, color 0.35s ease;
     }
 
-    /* Motif batik berlapis (kawung, diamond, parang) untuk latar, panel, dan bingkai */
     .batik-pattern {
       background-image:
         radial-gradient(circle at 24px 24px, rgba(6, 78, 59, 0.085) 2.2px, transparent 2.8px),
@@ -75,9 +72,7 @@
       background-size: 72px 72px, 72px 72px, 28px 28px, 28px 28px;
     }
 
-    .batik-card-bg {
-      position: relative;
-    }
+    .batik-card-bg { position: relative; }
     .batik-card-bg::after {
       content: "";
       position: absolute;
@@ -91,10 +86,7 @@
       background-size: 64px 64px, 26px 26px, 26px 26px;
       z-index: 0;
     }
-    .batik-card-bg > * {
-      position: relative;
-      z-index: 1;
-    }
+    .batik-card-bg > * { position: relative; z-index: 1; }
 
     h1, h2, h3, .font-heading { font-family: var(--font-heading); }
     h1 { font-size: calc(1.75rem * var(--font-scale)); }
@@ -102,7 +94,6 @@
     h3 { font-size: calc(1.125rem * var(--font-scale)); }
     nav, .font-nav { font-family: var(--font-nav); font-size: calc(0.875rem * var(--font-scale)); }
 
-    /* Pastikan perubahan ukuran font di Admin juga memengaruhi teks di halaman publik */
     #page-beranda p,
     #page-beranda li,
     #page-beranda a:not(.btn-gold):not(.btn-primary),
@@ -115,6 +106,9 @@
     footer a {
       font-size: calc(1em * var(--font-scale));
     }
+
+    .card-modern {
+      background-color: var(--surface);
       background-image:
         radial-gradient(circle at 18px 18px, rgba(212, 175, 55, 0.075) 1.4px, transparent 2px),
         repeating-linear-gradient(45deg, rgba(6, 78, 59, 0.022) 0 1px, transparent 1px 15px),
@@ -229,91 +223,29 @@
     }
     #loading-screen.hide { opacity: 0; visibility: hidden; transform: scale(1.04); }
 
-    .loader-3d-stage {
-      position: relative;
-      width: 112px;
-      height: 112px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      perspective: 900px;
-    }
+    .loader-3d-stage { position: relative; width: 112px; height: 112px; display: flex; align-items: center; justify-content: center; perspective: 900px; }
     .loader-orbit {
-      position: absolute;
-      inset: 0;
-      border-radius: 2.25rem;
+      position: absolute; inset: 0; border-radius: 2.25rem;
       border: 2px solid rgba(212, 175, 55, 0.42);
       box-shadow: 0 0 28px rgba(212, 175, 55, 0.22);
       animation: loaderOrbitSpin 3.2s linear infinite;
     }
     .loader-orbit::after {
-      content: "";
-      position: absolute;
-      top: -5px;
-      left: 50%;
-      width: 10px;
-      height: 10px;
-      margin-left: -5px;
-      border-radius: 9999px;
-      background: #fde68a;
-      box-shadow: 0 0 14px #f59e0b;
+      content: ""; position: absolute; top: -5px; left: 50%; width: 10px; height: 10px; margin-left: -5px;
+      border-radius: 9999px; background: #fde68a; box-shadow: 0 0 14px #f59e0b;
     }
     .loader-cube-3d {
-      position: relative;
-      width: 82px;
-      height: 82px;
-      border-radius: 1.65rem;
-      background: linear-gradient(145deg, #fef08a 0%, var(--accent) 45%, #9a720e 100%);
-      color: var(--primary);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      box-shadow:
-        0 10px 0 #6e5007,
-        0 22px 36px -10px rgba(0, 0, 0, 0.55),
-        0 0 32px rgba(212, 175, 55, 0.35),
-        inset 0 2px 0 rgba(255, 255, 255, 0.75);
-      transform-style: preserve-3d;
-      animation: loaderFloat3D 2.4s ease-in-out infinite;
-      overflow: hidden;
+      position: relative; width: 82px; height: 82px; border-radius: 1.65rem;
+      background: transparent;
+      color: var(--primary); display: flex; align-items: center; justify-content: center;
+      transform-style: preserve-3d; animation: loaderFloat3D 2.4s ease-in-out infinite;
     }
-    .loader-cube-3d img {
-      width: 64px;
-      height: 64px;
-      object-fit: contain;
-      border-radius: 1.15rem;
-      background: rgba(255, 255, 255, 0.92);
-      padding: 6px;
-    }
-    .loader-bar-track {
-      width: 190px;
-      height: 5px;
-      border-radius: 9999px;
-      background: rgba(255, 255, 255, 0.16);
-      overflow: hidden;
-      border: 1px solid rgba(255, 255, 255, 0.14);
-    }
-    .loader-bar-fill {
-      height: 100%;
-      width: 45%;
-      border-radius: 9999px;
-      background: linear-gradient(90deg, #fde68a, var(--accent), #34d399);
-      animation: loaderBarSlide 1.35s ease-in-out infinite;
-    }
-    @keyframes loaderOrbitSpin {
-      0% { transform: rotate(0deg) scale(1); }
-      50% { transform: rotate(180deg) scale(1.05); }
-      100% { transform: rotate(360deg) scale(1); }
-    }
-    @keyframes loaderFloat3D {
-      0%, 100% { transform: translateY(0px) rotateX(8deg) rotateY(-8deg); }
-      50% { transform: translateY(-7px) rotateX(-6deg) rotateY(10deg); }
-    }
-    @keyframes loaderBarSlide {
-      0% { transform: translateX(-110%); width: 55%; }
-      50% { transform: translateX(70%); width: 70%; }
-      100% { transform: translateX(220%); width: 55%; }
-    }
+    .loader-cube-3d img { width: 76px; height: 76px; object-fit: contain; filter: drop-shadow(0 8px 18px rgba(0,0,0,0.45)); }
+    .loader-bar-track { width: 190px; height: 5px; border-radius: 9999px; background: rgba(255, 255, 255, 0.16); overflow: hidden; border: 1px solid rgba(255, 255, 255, 0.14); }
+    .loader-bar-fill { height: 100%; width: 45%; border-radius: 9999px; background: linear-gradient(90deg, #fde68a, var(--accent), #34d399); animation: loaderBarSlide 1.35s ease-in-out infinite; }
+    @keyframes loaderOrbitSpin { 0% { transform: rotate(0deg) scale(1); } 50% { transform: rotate(180deg) scale(1.05); } 100% { transform: rotate(360deg) scale(1); } }
+    @keyframes loaderFloat3D { 0%, 100% { transform: translateY(0px) rotateX(8deg) rotateY(-8deg); } 50% { transform: translateY(-7px) rotateX(-6deg) rotateY(10deg); } }
+    @keyframes loaderBarSlide { 0% { transform: translateX(-110%); width: 55%; } 50% { transform: translateX(70%); width: 70%; } 100% { transform: translateX(220%); width: 55%; } }
 
     .masonry { column-count: 1; column-gap: 1.25rem; }
     @media (min-width: 640px) { .masonry { column-count: 2; } }
@@ -321,43 +253,21 @@
     .masonry-item { break-inside: avoid; margin-bottom: 1.25rem; }
 
     .adm-input {
-      width: 100%;
-      padding: 0.65rem 0.9rem;
-      border-radius: 0.75rem;
-      border: 1px solid rgba(100,116,139,0.28);
-      background: rgba(255,255,255,0.96);
-      color: #0f172a;
-      font-size: 0.875rem;
-      outline: none;
+      width: 100%; padding: 0.65rem 0.9rem; border-radius: 0.75rem;
+      border: 1px solid rgba(100,116,139,0.28); background: rgba(255,255,255,0.96);
+      color: #0f172a; font-size: 0.875rem; outline: none;
     }
     .adm-input:focus { border-color: var(--secondary); box-shadow: 0 0 0 3px rgba(16,185,129,0.18); }
 
     .no-scrollbar::-webkit-scrollbar { display: none; }
     .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
 
-    /* Perbaikan kenyamanan mode HP (mobile-first) tanpa mengubah tata letak desktop */
     @media (max-width: 639px) {
-      body {
-        font-size: 14px;
-        line-height: 1.6;
-      }
-      .header-curved {
-        border-bottom-left-radius: 1.25rem;
-        border-bottom-right-radius: 1.25rem;
-      }
-      .card-modern {
-        border-radius: 1rem;
-        box-shadow: 0 5px 0 rgba(6, 78, 59, 0.12), var(--shadow-card);
-      }
-      .loader-3d-stage {
-        width: 96px;
-        height: 96px;
-      }
-      .loader-cube-3d {
-        width: 72px;
-        height: 72px;
-        border-radius: 1.35rem;
-      }
+      body { font-size: 14px; line-height: 1.6; }
+      .header-curved { border-bottom-left-radius: 1.25rem; border-bottom-right-radius: 1.25rem; }
+      .card-modern { border-radius: 1rem; box-shadow: 0 5px 0 rgba(6, 78, 59, 0.12), var(--shadow-card); }
+      .loader-3d-stage { width: 96px; height: 96px; }
+      .loader-cube-3d { width: 72px; height: 72px; border-radius: 1.35rem; }
     }
   </style>
 </head>
@@ -372,13 +282,24 @@
     </div>
     <p class="text-amber-300 text-[11px] font-bold tracking-[0.28em] uppercase mb-1">Ilmu • Akhlak • Prestasi</p>
     <p class="font-heading text-white text-lg sm:text-xl font-bold tracking-wide mb-4">MTs Terpadu Duri Darul Ulum</p>
-    <div class="loader-bar-track">
-      <div class="loader-bar-fill"></div>
-    </div>
+    <div class="loader-bar-track"><div class="loader-bar-fill"></div></div>
     <p class="text-emerald-100/70 text-[11px] mt-3 tracking-wider">Menyiapkan portal madrasah...</p>
   </div>
   <script>
     (function () {
+      try {
+        var raw = localStorage.getItem("mts_darul_ulum_data_v1");
+        if (raw) {
+          var parsed = JSON.parse(raw);
+          var savedLogo = parsed && parsed.site && parsed.site.logo;
+          if (savedLogo) {
+            var ll = document.getElementById("loader-logo");
+            if (ll) { ll.src = savedLogo; ll.style.display = "block"; }
+            var lf = document.getElementById("loader-fallback");
+            if (lf) lf.style.display = "none";
+          }
+        }
+      } catch (e) {}
       var kill = function () {
         var el = document.getElementById("loading-screen");
         if (!el) return;
@@ -426,7 +347,7 @@
     <div class="header-curved batik-pattern max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="flex flex-wrap lg:flex-nowrap items-center justify-between min-h-[5rem] py-2 gap-x-3 gap-y-2">
         <a href="#beranda" onclick="showPage('beranda')" class="flex items-center gap-2.5 shrink-0">
-          <img id="hdr-logo" src="" alt="Logo MTs Terpadu Duri Darul Ulum" class="w-11 h-11 rounded-xl object-contain bg-emerald-50 p-1 border" style="border-color: var(--accent);" />
+          <img id="hdr-logo" src="" alt="Logo MTs Terpadu Duri Darul Ulum" class="w-11 h-11 object-contain" />
           <div class="leading-tight hidden sm:block">
             <div id="hdr-name" class="font-heading font-bold text-sm lg:text-base whitespace-nowrap" style="color: var(--primary);">MTs Terpadu Duri Darul Ulum</div>
             <div id="hdr-slogan" class="text-[10px] font-semibold tracking-wider uppercase" style="color: var(--accent);">Ilmu, Akhlak, Prestasi</div>
@@ -503,24 +424,50 @@
     </section>
 
     <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-10">
-      <div class="card-modern overflow-hidden grid lg:grid-cols-12">
-        <div class="lg:col-span-4 batik-overlay relative p-5 sm:p-6 flex flex-col items-center justify-center overflow-hidden" style="background: radial-gradient(circle at 50% 18%, rgba(254, 240, 138, 0.22), transparent 52%), linear-gradient(160deg, #032d22 0%, var(--primary) 52%, #0b6e52 100%);">
-          <div class="relative p-1.5 rounded-[1.45rem] bg-gradient-to-br from-amber-200/80 via-amber-400/50 to-emerald-950/60 shadow-2xl">
-            <img id="hm-photo" src="" alt="Kepala Madrasah" class="w-44 h-52 sm:w-56 sm:h-64 object-cover object-top rounded-2xl border-4 shadow-xl" style="border-color: var(--accent);" />
+      <div class="grid lg:grid-cols-12 gap-6 items-stretch">
+        <!-- Kepala Madrasah di Kiri -->
+        <div class="lg:col-span-7 card-modern overflow-hidden grid sm:grid-cols-12">
+          <div class="sm:col-span-5 batik-overlay relative p-5 flex flex-col items-center justify-center overflow-hidden" style="background: radial-gradient(circle at 50% 18%, rgba(254, 240, 138, 0.22), transparent 52%), linear-gradient(160deg, #032d22 0%, var(--primary) 52%, #0b6e52 100%);">
+            <div class="relative p-1.5 rounded-[1.45rem] bg-gradient-to-br from-amber-200/80 via-amber-400/50 to-emerald-950/60 shadow-2xl">
+              <img id="hm-photo" src="" alt="Kepala Madrasah" class="w-36 h-44 sm:w-44 sm:h-52 object-cover object-top rounded-2xl border-4 shadow-xl" style="border-color: var(--accent);" />
+            </div>
+            <div class="text-center text-white mt-3 px-3 py-1.5 rounded-2xl bg-black/20 backdrop-blur-sm border border-amber-300/25">
+              <h3 id="hm-name" class="font-bold text-sm sm:text-base break-words"></h3>
+              <p id="hm-role" class="text-[11px] font-semibold" style="color: var(--accent);"></p>
+            </div>
           </div>
-          <div class="text-center text-white mt-3.5 px-3 py-2 rounded-2xl bg-black/20 backdrop-blur-sm border border-amber-300/25">
-            <h3 id="hm-name" class="font-bold text-base sm:text-lg break-words"></h3>
-            <p id="hm-role" class="text-xs font-semibold" style="color: var(--accent);"></p>
+          <div class="sm:col-span-7 p-5 sm:p-7 flex flex-col justify-center space-y-3">
+            <span class="text-[11px] font-bold uppercase tracking-widest" style="color: var(--accent);">Sambutan Kepala Madrasah</span>
+            <h2 class="font-heading text-xl sm:text-2xl font-bold leading-snug" style="color: var(--primary);">Assalamu'alaikum Warahmatullahi Wabarakatuh</h2>
+            <p id="hm-message" class="text-xs sm:text-sm leading-relaxed whitespace-pre-line line-clamp-5" style="color: var(--muted);"></p>
+            <div class="pt-1">
+              <button type="button" onclick="openHeadmasterModal()" class="btn-primary px-5 py-2 text-xs sm:text-sm inline-flex items-center gap-2 cursor-pointer">
+                Baca Selengkapnya <i data-lucide="arrow-right" class="w-4 h-4"></i>
+              </button>
+            </div>
           </div>
         </div>
-        <div class="lg:col-span-8 p-5 sm:p-10 flex flex-col justify-center space-y-3.5 sm:space-y-4">
-          <span class="text-[11px] sm:text-xs font-bold uppercase tracking-widest" style="color: var(--accent);">Sambutan Kepala Madrasah</span>
-          <h2 class="font-heading text-xl sm:text-3xl font-bold leading-snug" style="color: var(--primary);">Assalamu'alaikum Warahmatullahi Wabarakatuh</h2>
-          <p id="hm-message" class="text-xs sm:text-base leading-relaxed whitespace-pre-line line-clamp-5" style="color: var(--muted);"></p>
-          <div class="pt-1">
-            <button onclick="openHeadmasterModal()" class="btn-primary px-5 sm:px-6 py-2.5 text-xs sm:text-sm inline-flex items-center gap-2">
-              Baca Selengkapnya <i data-lucide="arrow-right" class="w-4 h-4"></i>
-            </button>
+
+        <!-- PPDB di Sebelah Kanan Kepala Madrasah -->
+        <div class="lg:col-span-5 batik-overlay rounded-3xl p-5 sm:p-6 text-white flex flex-col justify-between gap-4 shadow-xl" style="background: linear-gradient(135deg, var(--primary), #085d46);">
+          <div class="flex flex-col sm:flex-row items-center sm:items-start gap-4">
+            <div class="shrink-0 rounded-2xl overflow-hidden border-2 shadow-lg bg-white/10 cursor-pointer" style="border-color: var(--accent);" onclick="openLightbox(getActivePPDBPoster(), 'Poster PPDB MTs Terpadu Duri Darul Ulum')">
+              <img id="home-ppdb-poster" src="" alt="Poster PPDB" class="w-36 h-44 sm:w-44 sm:h-52 object-cover" />
+            </div>
+            <div class="space-y-2 min-w-0 flex-1 text-center sm:text-left">
+              <div class="flex flex-wrap items-center justify-center sm:justify-start gap-2">
+                <span class="inline-block px-3 py-0.5 rounded-full text-[11px] font-bold" style="background: var(--accent); color: var(--primary);">
+                  PPDB <span id="home-ppdb-year"></span>
+                </span>
+                <span id="home-ppdb-status-badge" class="inline-block px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-emerald-400/20 text-emerald-100 border border-emerald-200/40">Aktif</span>
+              </div>
+              <h2 class="font-heading text-xl sm:text-2xl font-bold leading-tight">Penerimaan Peserta Didik Baru</h2>
+              <p id="home-ppdb-schedule" class="text-emerald-50/90 text-xs sm:text-sm leading-relaxed line-clamp-4"></p>
+            </div>
+          </div>
+          <div class="flex flex-wrap justify-center sm:justify-start gap-2.5 pt-1">
+            <a id="home-ppdb-reg-btn" href="#" target="_blank" onclick="return handlePPDBRegisterClick(event)" class="btn-gold px-5 py-2.5 text-xs sm:text-sm inline-flex items-center gap-2">Daftar Sekarang</a>
+            <button type="button" onclick="showPage('ppdb')" class="px-5 py-2.5 rounded-full text-xs sm:text-sm font-semibold border border-white/60 hover:bg-white hover:text-emerald-900 transition cursor-pointer">Info Lengkap</button>
           </div>
         </div>
       </div>
@@ -546,38 +493,22 @@
           Lihat Semua <i data-lucide="newspaper" class="w-4 h-4"></i>
         </button>
       </div>
-      <div class="grid lg:grid-cols-12 gap-8">
+      <div class="grid lg:grid-cols-12 gap-8 items-start">
         <div id="news-latest-grid" class="lg:col-span-8"></div>
-        <aside class="lg:col-span-4 space-y-4">
-          <div class="card-modern p-5">
-            <h3 class="font-bold text-base mb-4 flex items-center gap-2" style="color: var(--primary);">
-              <i data-lucide="flame" class="w-5 h-5" style="color: var(--accent);"></i> Berita Terpopuler
-            </h3>
-            <div id="news-popular-list" class="space-y-3"></div>
+        <aside class="lg:col-span-4">
+          <div class="card-modern p-5 lg:h-[396px] flex flex-col">
+            <div class="flex items-center justify-between gap-2 mb-3 shrink-0">
+              <h3 class="font-bold text-base flex items-center gap-2" style="color: var(--primary);">
+                <i data-lucide="flame" class="w-5 h-5" style="color: var(--accent);"></i> Berita Terpopuler
+              </h3>
+              <div class="flex items-center gap-1">
+                <button type="button" onclick="scrollPopularNews(-140)" title="Scroll ke atas" class="w-7 h-7 rounded-lg border text-xs font-bold hover:bg-emerald-50">↑</button>
+                <button type="button" onclick="scrollPopularNews(140)" title="Scroll ke bawah" class="w-7 h-7 rounded-lg border text-xs font-bold hover:bg-emerald-50">↓</button>
+              </div>
+            </div>
+            <div id="news-popular-list" class="space-y-2.5 overflow-y-auto pr-1 flex-1"></div>
           </div>
         </aside>
-      </div>
-    </section>
-
-    <section class="batik-overlay py-10 sm:py-12 text-white" style="background: linear-gradient(135deg, var(--primary), #085d46);">
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid lg:grid-cols-12 gap-10 items-center">
-        <div class="lg:col-span-5">
-          <div class="relative rounded-3xl overflow-hidden border-4 shadow-2xl bg-white/10 cursor-pointer" style="border-color: var(--accent);" onclick="openLightbox(getActivePPDBPoster(), 'Poster PPDB MTs Terpadu Duri Darul Ulum')">
-            <img id="home-ppdb-poster" src="" alt="Poster PPDB" class="w-full aspect-[3/4] object-cover" />
-            <div class="absolute bottom-3 left-0 right-0 flex justify-center gap-2" id="ppdb-poster-dots"></div>
-          </div>
-        </div>
-        <div class="lg:col-span-7 space-y-5">
-          <span class="inline-block px-4 py-1 rounded-full text-xs font-bold" style="background: var(--accent); color: var(--primary);">
-            PPDB / PSB Online <span id="home-ppdb-year"></span>
-          </span>
-          <h2 class="font-heading text-3xl sm:text-4xl font-bold">Penerimaan Peserta Didik Baru</h2>
-          <p id="home-ppdb-schedule" class="text-emerald-50/90 text-sm sm:text-base leading-relaxed"></p>
-          <div class="flex flex-wrap gap-3 pt-2">
-            <a id="home-ppdb-reg-btn" href="#" target="_blank" onclick="return handlePPDBRegisterClick(event)" class="btn-gold px-7 py-3 text-sm inline-flex items-center gap-2">Daftar Sekarang</a>
-            <button onclick="showPage('ppdb')" class="px-7 py-3 rounded-full text-sm font-semibold border border-white/60 hover:bg-white hover:text-emerald-900 transition">Informasi PPDB Lengkap</button>
-          </div>
-        </div>
       </div>
     </section>
 
@@ -590,7 +521,6 @@
       <div id="gallery-masonry" class="masonry"></div>
     </section>
 
-    <!-- Profil Guru & Tenaga Pendidik (Beranda, Running ke Kiri) -->
     <section id="guru" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-9 sm:py-10">
       <div class="flex flex-col sm:flex-row sm:items-end justify-between mb-6 gap-4">
         <div>
@@ -887,6 +817,7 @@
       <button type="submit" class="btn-gold w-full py-3 text-sm">Kirim Pendaftaran</button>
     </form>
   </div>
+
   <div id="admin-modal" class="fixed inset-0 z-[130] hidden items-center justify-center bg-black/80 p-2 sm:p-5">
     <div class="bg-slate-50 text-slate-900 rounded-3xl w-full max-w-6xl max-h-[94vh] flex flex-col overflow-hidden shadow-2xl">
       <div class="flex items-center justify-between px-6 py-4 text-white" style="background: var(--primary);">
@@ -936,7 +867,7 @@
           <button type="button" data-adm-tab="ppdb_regs" onclick="admTab('ppdb_regs')" class="adm-nav text-left px-3 py-2.5 rounded-xl whitespace-nowrap">📝 Pendaftar PPDB</button>
         </aside>
         <div id="adm-content" class="flex-1 overflow-y-auto p-6 space-y-6"></div>
-    </div>
+      </div>
     </div>
   </div>
 
@@ -951,44 +882,29 @@
       return "data:image/svg+xml;charset=utf-8," + encodeURIComponent(s);
     }
 
-    // Ikon 3D premium bergaya glossy glass-clay dengan rim highlight & bayangan berlapis
     function icon3dSvg(name, sizeClass = "w-7 h-7") {
       const defs = `
         <defs>
-          <linearGradient id="gBlue" x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0%" stop-color="#60a5fa"/><stop offset="55%" stop-color="#2563eb"/><stop offset="100%" stop-color="#1e3a8a"/>
-          </linearGradient>
-          <linearGradient id="gEmerald" x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0%" stop-color="#34d399"/><stop offset="55%" stop-color="#059669"/><stop offset="100%" stop-color="#064e3b"/>
-          </linearGradient>
-          <linearGradient id="gGold" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0%" stop-color="#fef08a"/><stop offset="50%" stop-color="#f59e0b"/><stop offset="100%" stop-color="#b45309"/>
-          </linearGradient>
-          <linearGradient id="gRed" x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0%" stop-color="#fb7185"/><stop offset="55%" stop-color="#e11d48"/><stop offset="100%" stop-color="#881337"/>
-          </linearGradient>
-          <linearGradient id="gSky" x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0%" stop-color="#38bdf8"/><stop offset="55%" stop-color="#0284c7"/><stop offset="100%" stop-color="#0c4a6e"/>
-          </linearGradient>
-          <linearGradient id="gWood" x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0%" stop-color="#d97706"/><stop offset="55%" stop-color="#92400e"/><stop offset="100%" stop-color="#451a03"/>
-          </linearGradient>
-          <filter id="s3d" x="-20%" y="-20%" width="140%" height="145%">
-            <feDropShadow dx="0" dy="3" stdDeviation="2.2" flood-color="#0f172a" flood-opacity="0.22"/>
-          </filter>
+          <linearGradient id="gBlue" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#60a5fa"/><stop offset="55%" stop-color="#2563eb"/><stop offset="100%" stop-color="#1e3a8a"/></linearGradient>
+          <linearGradient id="gEmerald" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#34d399"/><stop offset="55%" stop-color="#059669"/><stop offset="100%" stop-color="#064e3b"/></linearGradient>
+          <linearGradient id="gGold" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#fef08a"/><stop offset="50%" stop-color="#f59e0b"/><stop offset="100%" stop-color="#b45309"/></linearGradient>
+          <linearGradient id="gRed" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#fb7185"/><stop offset="55%" stop-color="#e11d48"/><stop offset="100%" stop-color="#881337"/></linearGradient>
+          <linearGradient id="gSky" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#38bdf8"/><stop offset="55%" stop-color="#0284c7"/><stop offset="100%" stop-color="#0c4a6e"/></linearGradient>
+          <linearGradient id="gWood" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#d97706"/><stop offset="55%" stop-color="#92400e"/><stop offset="100%" stop-color="#451a03"/></linearGradient>
+          <filter id="s3d" x="-20%" y="-20%" width="140%" height="145%"><feDropShadow dx="0" dy="3" stdDeviation="2.2" flood-color="#0f172a" flood-opacity="0.22"/></filter>
         </defs>
       `;
       const map = {
-        ppdb: `<svg viewBox="0 0 40 40" class="w-5 h-5 shrink-0" aria-hidden="true">${defs}<rect x="2.5" y="3" width="35" height="34" rx="11" fill="url(#gBlue)" stroke="#bfdbfe" stroke-width="1.2"/><path d="M8 11c6-3 18-3 24 0" fill="none" stroke="#ffffff" stroke-opacity="0.45" stroke-width="2" stroke-linecap="round"/><polygon points="20,10.5 30,15 20,19.5 10,15" fill="#ffffff" filter="url(#s3d)"/><path d="M14 17.5v4.5c0 2 2.7 3.5 6 3.5s6-1.5 6-3.5v-4.5l-6 2.8-6-2.8z" fill="url(#gGold)"/><circle cx="30.5" cy="28.5" r="5.2" fill="url(#gEmerald)" stroke="#ffffff" stroke-width="1.6"/></svg>`,
-        admin: `<svg viewBox="0 0 40 40" class="w-5 h-5 shrink-0" aria-hidden="true">${defs}<rect x="2.5" y="3" width="35" height="34" rx="11" fill="url(#gEmerald)" stroke="#a7f3d0" stroke-width="1.2"/><path d="M20 8.5l9.5 4v7.2c0 6-4 11.3-9.5 13.2-5.5-1.9-9.5-7.2-9.5-13.2v-7.2L20 8.5z" fill="#ffffff" fill-opacity="0.96" filter="url(#s3d)"/><path d="M20 11.5l6.8 2.8v5c0 4.2-2.8 7.9-6.8 9.2-4-1.3-6.8-5-6.8-9.2v-5L20 11.5z" fill="url(#gEmerald)"/><path d="M16.2 20.2l2.6 2.7 5.2-5.6" fill="none" stroke="url(#gGold)" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg>`,
-        "graduation-cap": `<svg viewBox="0 0 48 48" class="${sizeClass}" aria-hidden="true">${defs}<rect x="3" y="4" width="42" height="40" rx="13" fill="url(#gBlue)" stroke="#dbeafe" stroke-width="1.4"/><ellipse cx="24" cy="10" rx="14" ry="3.5" fill="#ffffff" opacity="0.35"/><polygon points="24,13 37,19 24,25 11,19" fill="#ffffff" filter="url(#s3d)"/><path d="M16 22.8v5.8c0 2.6 3.6 4.6 8 4.6s8-2 8-4.6v-5.8l-8 3.8-8-3.8z" fill="url(#gGold)"/><circle cx="37" cy="35" r="5.5" fill="url(#gEmerald)" stroke="#ffffff" stroke-width="1.8"/></svg>`,
-        "heart-handshake": `<svg viewBox="0 0 48 48" class="${sizeClass}" aria-hidden="true">${defs}<rect x="3" y="4" width="42" height="40" rx="13" fill="url(#gRed)" stroke="#fecdd3" stroke-width="1.4"/><ellipse cx="24" cy="10" rx="14" ry="3.5" fill="#ffffff" opacity="0.35"/><path d="M24 35s-11-6.8-11-14.2a6.4 6.4 0 0 1 11-4.4 6.4 6.4 0 0 1 11 4.4C35 28.2 24 35 24 35z" fill="#ffffff" filter="url(#s3d)"/><path d="M19.5 22.5l3.3 3.4 6-6.2" fill="none" stroke="url(#gRed)" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg>`,
-        trophy: `<svg viewBox="0 0 48 48" class="${sizeClass}" aria-hidden="true">${defs}<rect x="3" y="4" width="42" height="40" rx="13" fill="url(#gGold)" stroke="#fef9c3" stroke-width="1.4"/><ellipse cx="24" cy="10" rx="14" ry="3.5" fill="#ffffff" opacity="0.45"/><path d="M15.5 14.5h17v7.5a8.5 8.5 0 0 1-17 0v-7.5z" fill="#ffffff" filter="url(#s3d)"/><rect x="21" y="29.5" width="6" height="4.2" rx="1.2" fill="#78350f"/><rect x="16.5" y="33.7" width="15" height="3.2" rx="1.6" fill="#451a03"/><circle cx="36" cy="16.5" r="4.3" fill="url(#gBlue)" stroke="#ffffff" stroke-width="1.6"/></svg>`,
-        trees: `<svg viewBox="0 0 48 48" class="${sizeClass}" aria-hidden="true">${defs}<rect x="3" y="4" width="42" height="40" rx="13" fill="url(#gEmerald)" stroke="#d1fae5" stroke-width="1.4"/><ellipse cx="24" cy="10" rx="14" ry="3.5" fill="#ffffff" opacity="0.35"/><rect x="21.8" y="28.5" width="4.4" height="7.5" rx="1.6" fill="url(#gWood)"/><path d="M24 12.5l9.8 10.8h-5.2l4.4 6.5H15l4.4-6.5h-5.2L24 12.5z" fill="#ffffff" filter="url(#s3d)"/><circle cx="35.5" cy="15.5" r="4" fill="url(#gGold)" stroke="#ffffff" stroke-width="1.5"/></svg>`,
-        "book-open": `<svg viewBox="0 0 48 48" class="${sizeClass}" aria-hidden="true">${defs}<rect x="3" y="4" width="42" height="40" rx="13" fill="url(#gEmerald)" stroke="#d1fae5" stroke-width="1.4"/><ellipse cx="24" cy="10" rx="14" ry="3.5" fill="#ffffff" opacity="0.35"/><path d="M12.5 16.5c4.3 0 8.5 1.6 11.5 4.3 3-2.7 7.2-4.3 11.5-4.3v16c-4.3 0-8.5 1.6-11.5 4.3-3-2.7-7.2-4.3-11.5-4.3v-16z" fill="#ffffff" filter="url(#s3d)"/><path d="M24 20.8v16" stroke="#059669" stroke-width="2"/><circle cx="35.5" cy="15.5" r="4.6" fill="url(#gGold)" stroke="#ffffff" stroke-width="1.6"/></svg>`,
-        laptop: `<svg viewBox="0 0 48 48" class="${sizeClass}" aria-hidden="true">${defs}<rect x="3" y="4" width="42" height="40" rx="13" fill="url(#gBlue)" stroke="#dbeafe" stroke-width="1.4"/><ellipse cx="24" cy="10" rx="14" ry="3.5" fill="#ffffff" opacity="0.35"/><path d="M13.5 34.5L34 14" stroke="url(#gWood)" stroke-width="4.8" stroke-linecap="round" filter="url(#s3d)"/><path d="M34.5 34.5L14 14" stroke="#f59e0b" stroke-width="4.6" stroke-linecap="round" filter="url(#s3d)"/><circle cx="34.5" cy="13.5" r="4.8" fill="url(#gRed)" stroke="#ffffff" stroke-width="1.8"/><circle cx="13.5" cy="13.5" r="4.8" fill="url(#gSky)" stroke="#ffffff" stroke-width="1.8"/><circle cx="36.5" cy="34.5" r="3.4" fill="url(#gGold)" stroke="#ffffff" stroke-width="1.3"/></svg>`,
-        award: `<svg viewBox="0 0 48 48" class="${sizeClass}" aria-hidden="true">${defs}<rect x="3" y="4" width="42" height="40" rx="13" fill="url(#gGold)" stroke="#fef9c3" stroke-width="1.4"/><ellipse cx="24" cy="10" rx="14" ry="3.5" fill="#ffffff" opacity="0.45"/><path d="M24 11.5c-2.1 4-2.5 7.4-1.7 10.8-4-1.6-7.6-1.1-10.6 1.4 3.2 1.8 6 2.7 8.7 2.7-2.4 2.3-3.9 5.5-4.3 10h15.8c-.4-4.5-1.9-7.7-4.3-10 2.7 0 5.5-.9 8.7-2.7-3-2.5-6.6-3-10.6-1.4.8-3.4.4-6.8-1.7-10.8z" fill="#ffffff" filter="url(#s3d)"/><path d="M24 14.5c-1.3 2.8-1.5 5.3-.9 7.9-2.9-1-5.5-.7-7.8 1.1 2.3 1.2 4.4 1.9 6.3 1.9-1.6 1.7-2.6 4-2.9 7.2h10.6c-.3-3.2-1.3-5.5-2.9-7.2 1.9 0 4-.7 6.3-1.9-2.3-1.8-4.9-2.1-7.8-1.1.6-2.6.4-5.1-.9-7.9z" fill="url(#gWood)"/><circle cx="36.5" cy="15.5" r="4" fill="url(#gEmerald)" stroke="#ffffff" stroke-width="1.5"/></svg>`,
-        users: `<svg viewBox="0 0 48 48" class="${sizeClass}" aria-hidden="true">${defs}<rect x="3" y="4" width="42" height="40" rx="13" fill="url(#gSky)" stroke="#e0f2fe" stroke-width="1.4"/><ellipse cx="24" cy="10" rx="14" ry="3.5" fill="#ffffff" opacity="0.35"/><circle cx="24" cy="24" r="10.2" fill="#ffffff" filter="url(#s3d)"/><path d="M16.2 18c4.8 3.7 10.8 3.7 15.6 0M16.2 30c4.8-3.7 10.8-3.7 15.6 0M24 13.8v20.4M13.8 24h20.4" stroke="#0284c7" stroke-width="1.9" stroke-linecap="round"/><circle cx="36" cy="15.5" r="4.5" fill="url(#gGold)" stroke="#ffffff" stroke-width="1.6"/></svg>`
+        ppdb: `<svg viewBox="0 0 40 40" class="w-5 h-5 shrink-0" aria-hidden="true">${defs}<rect x="2.5" y="3" width="35" height="34" rx="11" fill="url(#gBlue)" stroke="#bfdbfe" stroke-width="1.2"/><polygon points="20,10.5 30,15 20,19.5 10,15" fill="#ffffff" filter="url(#s3d)"/><path d="M14 17.5v4.5c0 2 2.7 3.5 6 3.5s6-1.5 6-3.5v-4.5l-6 2.8-6-2.8z" fill="url(#gGold)"/></svg>`,
+        admin: `<svg viewBox="0 0 40 40" class="w-5 h-5 shrink-0" aria-hidden="true">${defs}<rect x="2.5" y="3" width="35" height="34" rx="11" fill="url(#gEmerald)" stroke="#a7f3d0" stroke-width="1.2"/><path d="M20 8.5l9.5 4v7.2c0 6-4 11.3-9.5 13.2-5.5-1.9-9.5-7.2-9.5-13.2v-7.2L20 8.5z" fill="#ffffff" fill-opacity="0.96" filter="url(#s3d)"/><path d="M16.2 20.2l2.6 2.7 5.2-5.6" fill="none" stroke="url(#gGold)" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg>`,
+        "graduation-cap": `<svg viewBox="0 0 48 48" class="${sizeClass}" aria-hidden="true">${defs}<rect x="3" y="4" width="42" height="40" rx="13" fill="url(#gBlue)" stroke="#dbeafe" stroke-width="1.4"/><polygon points="24,13 37,19 24,25 11,19" fill="#ffffff" filter="url(#s3d)"/><path d="M16 22.8v5.8c0 2.6 3.6 4.6 8 4.6s8-2 8-4.6v-5.8l-8 3.8-8-3.8z" fill="url(#gGold)"/></svg>`,
+        "heart-handshake": `<svg viewBox="0 0 48 48" class="${sizeClass}" aria-hidden="true">${defs}<rect x="3" y="4" width="42" height="40" rx="13" fill="url(#gRed)" stroke="#fecdd3" stroke-width="1.4"/><path d="M24 35s-11-6.8-11-14.2a6.4 6.4 0 0 1 11-4.4 6.4 6.4 0 0 1 11 4.4C35 28.2 24 35 24 35z" fill="#ffffff" filter="url(#s3d)"/></svg>`,
+        trophy: `<svg viewBox="0 0 48 48" class="${sizeClass}" aria-hidden="true">${defs}<rect x="3" y="4" width="42" height="40" rx="13" fill="url(#gGold)" stroke="#fef9c3" stroke-width="1.4"/><path d="M15.5 14.5h17v7.5a8.5 8.5 0 0 1-17 0v-7.5z" fill="#ffffff" filter="url(#s3d)"/><rect x="16.5" y="33.7" width="15" height="3.2" rx="1.6" fill="#451a03"/></svg>`,
+        trees: `<svg viewBox="0 0 48 48" class="${sizeClass}" aria-hidden="true">${defs}<rect x="3" y="4" width="42" height="40" rx="13" fill="url(#gEmerald)" stroke="#d1fae5" stroke-width="1.4"/><rect x="21.8" y="28.5" width="4.4" height="7.5" rx="1.6" fill="url(#gWood)"/><path d="M24 12.5l9.8 10.8h-5.2l4.4 6.5H15l4.4-6.5h-5.2L24 12.5z" fill="#ffffff" filter="url(#s3d)"/></svg>`,
+        "book-open": `<svg viewBox="0 0 48 48" class="${sizeClass}" aria-hidden="true">${defs}<rect x="3" y="4" width="42" height="40" rx="13" fill="url(#gEmerald)" stroke="#d1fae5" stroke-width="1.4"/><path d="M12.5 16.5c4.3 0 8.5 1.6 11.5 4.3 3-2.7 7.2-4.3 11.5-4.3v16c-4.3 0-8.5 1.6-11.5 4.3-3-2.7-7.2-4.3-11.5-4.3v-16z" fill="#ffffff" filter="url(#s3d)"/></svg>`,
+        laptop: `<svg viewBox="0 0 48 48" class="${sizeClass}" aria-hidden="true">${defs}<rect x="3" y="4" width="42" height="40" rx="13" fill="url(#gBlue)" stroke="#dbeafe" stroke-width="1.4"/><path d="M13.5 34.5L34 14" stroke="url(#gWood)" stroke-width="4.8" stroke-linecap="round"/><path d="M34.5 34.5L14 14" stroke="#f59e0b" stroke-width="4.6" stroke-linecap="round"/></svg>`,
+        award: `<svg viewBox="0 0 48 48" class="${sizeClass}" aria-hidden="true">${defs}<rect x="3" y="4" width="42" height="40" rx="13" fill="url(#gGold)" stroke="#fef9c3" stroke-width="1.4"/><circle cx="24" cy="24" r="10" fill="#ffffff" filter="url(#s3d)"/></svg>`,
+        users: `<svg viewBox="0 0 48 48" class="${sizeClass}" aria-hidden="true">${defs}<rect x="3" y="4" width="42" height="40" rx="13" fill="url(#gSky)" stroke="#e0f2fe" stroke-width="1.4"/><circle cx="24" cy="24" r="10.2" fill="#ffffff" filter="url(#s3d)"/></svg>`
       };
       return map[name] || map["book-open"];
     }
@@ -1103,12 +1019,13 @@
     };
 
     const STORE_KEY = "mts_darul_ulum_data_v1";
-
     let db = loadData();
     let slideIdx = 0;
     let galFilter = "Semua";
-    let newsPage = 0;
     let newsHeroIdx = 0;
+    let isAdminLoggedIn = false;
+    let activeAdmTab = "dashboard";
+
     function toast(msg, isError = false) {
       const box = document.getElementById("toast-box");
       if (!box) return;
@@ -1143,8 +1060,7 @@
           db.stats.lastDate = todayKey;
         }
         const visitFlagKey = "mts_du_visited_" + todayKey;
-        const alreadyCounted = sessionStorage.getItem(visitFlagKey);
-        if (!alreadyCounted) {
+        if (!sessionStorage.getItem(visitFlagKey)) {
           db.stats.totalVisits = (Number(db.stats.totalVisits) || 0) + 1;
           db.stats.todayVisits = (Number(db.stats.todayVisits) || 0) + 1;
           const uidKey = "mts_du_uid";
@@ -1179,10 +1095,10 @@
         if (faviconEl) faviconEl.href = faviconSrc;
 
         const ppdbIcon = document.getElementById("hdr-ppdb-icon");
-        if (ppdbIcon && typeof icon3dSvg === "function") ppdbIcon.innerHTML = icon3dSvg("ppdb");
+        if (ppdbIcon) ppdbIcon.innerHTML = icon3dSvg("ppdb");
 
         const adminIcon = document.getElementById("hdr-admin-icon");
-        if (adminIcon && typeof icon3dSvg === "function") adminIcon.innerHTML = icon3dSvg("admin");
+        if (adminIcon) adminIcon.innerHTML = icon3dSvg("admin");
       } catch (e) {
         console.warn("syncBrandingAssets error:", e);
       }
@@ -1195,20 +1111,12 @@
         const clockEl = document.getElementById("live-clock");
         if (dateEl) {
           dateEl.textContent = new Intl.DateTimeFormat("id-ID", {
-            timeZone: "Asia/Jakarta",
-            weekday: "short",
-            day: "2-digit",
-            month: "short",
-            year: "numeric"
+            timeZone: "Asia/Jakarta", weekday: "short", day: "2-digit", month: "short", year: "numeric"
           }).format(now);
         }
         if (clockEl) {
           clockEl.textContent = new Intl.DateTimeFormat("id-ID", {
-            timeZone: "Asia/Jakarta",
-            hour: "2-digit",
-            minute: "2-digit",
-            second: "2-digit",
-            hour12: false
+            timeZone: "Asia/Jakarta", hour: "2-digit", minute: "2-digit", second: "2-digit", hour12: false
           }).format(now);
         }
       } catch (e) {
@@ -1257,8 +1165,7 @@
       root.style.setProperty("--font-nav", `'${t.fontNav || t.fontBody || "Poppins"}', system-ui, sans-serif`);
       const baseSize = Number(t.fontSizeBase) || 15;
       root.style.setProperty("--font-size-base", `${baseSize}px`);
-      const scale = Math.max(0.75, Math.min(1.5, baseSize / 15));
-      root.style.setProperty("--font-scale", String(scale));
+      root.style.setProperty("--font-scale", String(Math.max(0.75, Math.min(1.5, baseSize / 15))));
       root.style.fontSize = `${baseSize}px`;
       document.body.style.fontSize = `${baseSize}px`;
       document.body.classList.add("batik-pattern");
@@ -1271,23 +1178,23 @@
         if (el) el.classList.toggle("hidden", p !== page);
       });
       if (sectionId) {
-        setTimeout(() => {
-          document.getElementById(sectionId)?.scrollIntoView({ behavior: "smooth" });
-        }, 50);
+        setTimeout(() => document.getElementById(sectionId)?.scrollIntoView({ behavior: "smooth" }), 50);
       } else {
         window.scrollTo({ top: 0, behavior: "smooth" });
       }
       if (window.lucide) lucide.createIcons();
     }
 
-    let isAdminLoggedIn = false;
-    let activeAdmTab = "dashboard";
+    function getSupabaseClient() {
+      const { url, anonKey } = db?.supabase || {};
+      if (!url || !anonKey || !window.supabase?.createClient) return null;
+      return window.supabase.createClient(url, anonKey);
+    }
 
     function updateSupabaseAdminBadge() {
       const badge = document.getElementById("adm-sb-badge");
       if (!badge) return;
-      const client = getSupabaseClient();
-      if (client) {
+      if (getSupabaseClient()) {
         badge.textContent = "Supabase Terhubung";
         badge.className = "text-[11px] font-bold mt-0.5 text-emerald-800 truncate";
       } else {
@@ -1324,27 +1231,52 @@
       input.type = input.type === "password" ? "text" : "password";
     }
 
-    function admLogin() {
-      const user = document.getElementById("adm-user")?.value?.trim() || "";
-      const pass = document.getElementById("adm-pass")?.value || "";
-      const statusEl = document.getElementById("adm-login-status");
-      const auth = db?.adminAuth || DEFAULT_DATA.adminAuth;
-      if (user === auth.username && pass === auth.password) {
-        isAdminLoggedIn = true;
-        if (statusEl) statusEl.textContent = "";
-        openAdmin();
-        toast("Berhasil masuk ke Dashboard Admin.");
-      } else if (statusEl) {
-        statusEl.textContent = "Username atau password tidak sesuai.";
-      }
-    }
-
     function admLogout() {
       isAdminLoggedIn = false;
       const passEl = document.getElementById("adm-pass");
       if (passEl) passEl.value = "";
       openAdmin();
       toast("Anda telah keluar dari Dashboard Admin.");
+    }
+
+    function pushSecurityLog(status, detail, type = "info") {
+      db.securityLogs = Array.isArray(db.securityLogs) ? db.securityLogs : [];
+      db.securityLogs.unshift({ time: new Date().toLocaleString("id-ID"), status, detail, type });
+      if (db.securityLogs.length > 50) db.securityLogs.length = 50;
+    }
+
+    function admLogin() {
+      const user = document.getElementById("adm-user")?.value?.trim() || "";
+      const pass = document.getElementById("adm-pass")?.value || "";
+      const statusEl = document.getElementById("adm-login-status");
+      const auth = db?.adminAuth || DEFAULT_DATA.adminAuth;
+      db.securityState = db.securityState || { failedAttempts: 0, lockedUntil: 0 };
+
+      if (db.securityState.lockedUntil && Date.now() < db.securityState.lockedUntil) {
+        const sisa = Math.ceil((db.securityState.lockedUntil - Date.now()) / 1000);
+        if (statusEl) statusEl.textContent = `Terlalu banyak percobaan gagal. Coba lagi dalam ${sisa} detik.`;
+        return;
+      }
+
+      if (user === auth.username && pass === auth.password) {
+        db.securityState = { failedAttempts: 0, lockedUntil: 0 };
+        pushSecurityLog("LOGIN_OK", `Login admin berhasil (${user}).`);
+        saveData();
+        isAdminLoggedIn = true;
+        if (statusEl) statusEl.textContent = "";
+        openAdmin();
+        toast("Berhasil masuk ke Dashboard Admin.");
+      } else {
+        db.securityState.failedAttempts = (Number(db.securityState.failedAttempts) || 0) + 1;
+        if (db.securityState.failedAttempts >= 5) {
+          db.securityState.lockedUntil = Date.now() + 60 * 1000;
+          pushSecurityLog("LOCKED", `Akun dikunci 60 detik setelah 5x gagal login (${user || "kosong"}).`, "warn");
+        } else {
+          pushSecurityLog("LOGIN_FAIL", `Gagal login admin (${user || "kosong"}) ke-${db.securityState.failedAttempts}.`, "warn");
+        }
+        saveData();
+        if (statusEl) statusEl.textContent = "Username atau password tidak sesuai.";
+      }
     }
 
     function admTab(tab) {
@@ -1401,7 +1333,18 @@
                 <input type="file" accept="image/*" onchange="handleAdmImageUpload(event, 'adm-site-logo', 'branding')" class="mt-2 text-xs" />
                 <button type="button" onclick="resetLogoAdm()" class="mt-2 px-3 py-1.5 rounded-lg border text-xs font-semibold hover:bg-slate-50">Reset Logo Bawaan</button>
               </div>
-              <div class="flex justify-center"><img src="${s.logo || madrasahLogoSvg()}" class="w-24 h-24 object-contain rounded-2xl border p-2 bg-emerald-50" /></div>
+              <div class="flex justify-center"><img src="${s.logo || madrasahLogoSvg()}" class="w-24 h-24 object-contain" /></div>
+            </div>
+            <div class="grid sm:grid-cols-2 gap-4 items-center pt-3 border-t">
+              <div>
+                <label class="text-xs font-semibold">Favicon Browser (URL atau Upload)</label>
+                <input id="adm-site-favicon" class="adm-input mt-1" value="${s.favicon || s.logo || madrasahLogoSvg()}" />
+                <input type="file" accept="image/*,.ico" onchange="handleAdmImageUpload(event, 'adm-site-favicon', 'branding')" class="mt-2 text-xs" />
+              </div>
+              <div class="flex flex-col items-center gap-1">
+                <img src="${s.favicon || s.logo || madrasahLogoSvg()}" class="w-12 h-12 object-contain" />
+                <span class="text-[10px] text-slate-500">Preview Favicon</span>
+              </div>
             </div>
             <button type="submit" class="btn-primary px-6 py-2.5 text-xs">Simpan Identitas</button>
           </form>
@@ -1502,12 +1445,19 @@
       if (tab === "ppdb") {
         content.innerHTML = `
           <form onsubmit="savePPDBAdm(event)" class="bg-white rounded-2xl p-6 border space-y-4">
-            <h3 class="font-bold text-lg" style="color: var(--primary);">Pengaturan PPDB & Poster</h3>
+            <div class="flex flex-wrap items-center justify-between gap-3">
+              <h3 class="font-bold text-lg" style="color: var(--primary);">Pengaturan PPDB & Poster</h3>
+              <label class="inline-flex items-center gap-2 text-xs font-bold px-3.5 py-2 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-900 cursor-pointer">
+                <input id="adm-ppdb-active" type="checkbox" ${ppdb.active !== false ? "checked" : ""} />
+                Status PPDB Aktif (Dibuka)
+              </label>
+            </div>
             <div class="grid sm:grid-cols-2 gap-4">
               <div><label class="text-xs font-semibold">Tahun Ajaran</label><input id="adm-ppdb-year" class="adm-input mt-1" value="${ppdb.year || ""}" /></div>
               <div><label class="text-xs font-semibold">Link Pendaftaran Eksternal (opsional)</label><input id="adm-ppdb-url" class="adm-input mt-1" value="${ppdb.registerUrl || "#"}" /></div>
             </div>
             <div><label class="text-xs font-semibold">Jadwal</label><textarea id="adm-ppdb-sched" rows="2" class="adm-input mt-1">${ppdb.schedule || ""}</textarea></div>
+            <div><label class="text-xs font-semibold">Pesan Saat Ditutup</label><input id="adm-ppdb-closed" class="adm-input mt-1" value="${ppdb.closedMessage || "Pendaftaran PPDB sedang ditutup."}" /></div>
             <div><label class="text-xs font-semibold">Persyaratan</label><textarea id="adm-ppdb-req" rows="2" class="adm-input mt-1">${ppdb.requirements || ""}</textarea></div>
             <div><label class="text-xs font-semibold">Alur</label><textarea id="adm-ppdb-flow" rows="2" class="adm-input mt-1">${ppdb.flow || ""}</textarea></div>
             <div>
@@ -1592,22 +1542,10 @@
               <div><label class="font-semibold">Warna Aksen</label><input id="adm-t-accent" type="color" class="w-full h-10 mt-1 rounded" value="${theme.accent || "#d4af37"}" /></div>
             </div>
             <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-3 text-xs pt-2 border-t">
-              <div>
-                <label class="font-semibold">Font Judul</label>
-                <select id="adm-f-heading" class="adm-input mt-1">${fontOpts(theme.fontHeading || "Playfair Display")}</select>
-              </div>
-              <div>
-                <label class="font-semibold">Font Isi (Body)</label>
-                <select id="adm-f-body" class="adm-input mt-1">${fontOpts(theme.fontBody || "Poppins")}</select>
-              </div>
-              <div>
-                <label class="font-semibold">Font Navigasi</label>
-                <select id="adm-f-nav" class="adm-input mt-1">${fontOpts(theme.fontNav || "Poppins")}</select>
-              </div>
-              <div>
-                <label class="font-semibold">Ukuran Font Dasar (px)</label>
-                <input id="adm-f-size" type="number" min="12" max="20" class="adm-input mt-1" value="${theme.fontSizeBase || 15}" />
-              </div>
+              <div><label class="font-semibold">Font Judul</label><select id="adm-f-heading" class="adm-input mt-1">${fontOpts(theme.fontHeading || "Playfair Display")}</select></div>
+              <div><label class="font-semibold">Font Isi (Body)</label><select id="adm-f-body" class="adm-input mt-1">${fontOpts(theme.fontBody || "Poppins")}</select></div>
+              <div><label class="font-semibold">Font Navigasi</label><select id="adm-f-nav" class="adm-input mt-1">${fontOpts(theme.fontNav || "Poppins")}</select></div>
+              <div><label class="font-semibold">Ukuran Font Dasar (px)</label><input id="adm-f-size" type="number" min="12" max="20" class="adm-input mt-1" value="${theme.fontSizeBase || 15}" /></div>
             </div>
             <label class="inline-flex items-center gap-2 text-xs font-semibold cursor-pointer">
               <input id="adm-t-anim" type="checkbox" ${theme.anim !== false ? "checked" : ""} />
@@ -1739,7 +1677,6 @@
             </div>
           </div>
         `;
-        return;
       }
     }
 
@@ -1749,17 +1686,6 @@
       saveData();
       admTab(activeAdmTab);
       toast("Daftar berhasil dikosongkan.");
-    }
-
-    function pushSecurityLog(status, detail, type = "info") {
-      db.securityLogs = Array.isArray(db.securityLogs) ? db.securityLogs : [];
-      db.securityLogs.unshift({
-        time: new Date().toLocaleString("id-ID"),
-        status,
-        detail,
-        type
-      });
-      if (db.securityLogs.length > 50) db.securityLogs.length = 50;
     }
 
     function resetSecurityLockAdm() {
@@ -1775,40 +1701,6 @@
       saveData();
       admTab("security");
       toast("Log keamanan dihapus.");
-    }
-
-    function admLogin() {
-      const user = document.getElementById("adm-user")?.value?.trim() || "";
-      const pass = document.getElementById("adm-pass")?.value || "";
-      const statusEl = document.getElementById("adm-login-status");
-      const auth = db?.adminAuth || DEFAULT_DATA.adminAuth;
-      db.securityState = db.securityState || { failedAttempts: 0, lockedUntil: 0 };
-
-      if (db.securityState.lockedUntil && Date.now() < db.securityState.lockedUntil) {
-        const sisa = Math.ceil((db.securityState.lockedUntil - Date.now()) / 1000);
-        if (statusEl) statusEl.textContent = `Terlalu banyak percobaan gagal. Coba lagi dalam ${sisa} detik.`;
-        return;
-      }
-
-      if (user === auth.username && pass === auth.password) {
-        db.securityState = { failedAttempts: 0, lockedUntil: 0 };
-        pushSecurityLog("LOGIN_OK", `Login admin berhasil (${user}).`);
-        saveData();
-        isAdminLoggedIn = true;
-        if (statusEl) statusEl.textContent = "";
-        openAdmin();
-        toast("Berhasil masuk ke Dashboard Admin.");
-      } else {
-        db.securityState.failedAttempts = (Number(db.securityState.failedAttempts) || 0) + 1;
-        if (db.securityState.failedAttempts >= 5) {
-          db.securityState.lockedUntil = Date.now() + 60 * 1000;
-          pushSecurityLog("LOCKED", `Akun dikunci 60 detik setelah 5x gagal login (${user || "kosong"}).`, "warn");
-        } else {
-          pushSecurityLog("LOGIN_FAIL", `Gagal login admin (${user || "kosong"}) ke-${db.securityState.failedAttempts}.`, "warn");
-        }
-        saveData();
-        if (statusEl) statusEl.textContent = "Username atau password tidak sesuai.";
-      }
     }
 
     async function handleAdmImageUpload(e, targetInputId, folder) {
@@ -1836,7 +1728,6 @@
       reader.readAsDataURL(file);
     }
 
-    // Helper upsert tabel konfigurasi/konten di Supabase (tabel: site_settings, key/value)
     async function saveSettingToSupabase(key, value) {
       const client = getSupabaseClient();
       if (!client) return { ok: false, reason: "no_client" };
@@ -1851,7 +1742,6 @@
       }
     }
 
-    // Pastikan URL gambar yang masih base64 ikut diunggah ke Supabase Storage sebelum simpan
     async function ensureCloudImageUrl(src, folder) {
       if (!src) return src;
       if (src.startsWith("http://") || src.startsWith("https://")) return src;
@@ -1880,10 +1770,14 @@
       db.site.email = document.getElementById("adm-site-email")?.value?.trim() || db.site.email;
       db.site.announcement = document.getElementById("adm-site-ann")?.value?.trim() || db.site.announcement;
       const logoVal = document.getElementById("adm-site-logo")?.value?.trim();
+      const faviconVal = document.getElementById("adm-site-favicon")?.value?.trim();
       if (logoVal) {
         const cloudLogo = await ensureCloudImageUrl(logoVal, "branding");
         db.site.logo = cloudLogo;
-        db.site.favicon = cloudLogo;
+        if (!faviconVal) db.site.favicon = cloudLogo;
+      }
+      if (faviconVal) {
+        db.site.favicon = await ensureCloudImageUrl(faviconVal, "branding");
       }
       saveData();
       const res = await saveSettingToSupabase("site", db.site);
@@ -1955,18 +1849,12 @@
       if (client) {
         try {
           const { data, error } = await client.from("news").insert([{
-            title: entry.title,
-            category: entry.category,
-            author: entry.author,
-            image_url: entry.image,
-            content: entry.content,
-            published_at: entry.date
+            title: entry.title, category: entry.category, author: entry.author,
+            image_url: entry.image, content: entry.content, published_at: entry.date
           }]).select().single();
           if (!error) {
             if (data?.id) entry.id = data.id;
             synced = true;
-          } else {
-            console.warn("Supabase news insert error:", error);
           }
         } catch (err) {
           console.warn("Supabase news insert error:", err);
@@ -1980,9 +1868,11 @@
 
     async function savePPDBAdm(e) {
       e.preventDefault();
+      db.ppdb.active = Boolean(document.getElementById("adm-ppdb-active")?.checked);
       db.ppdb.year = document.getElementById("adm-ppdb-year")?.value?.trim() || "";
       db.ppdb.registerUrl = document.getElementById("adm-ppdb-url")?.value?.trim() || "#";
       db.ppdb.schedule = document.getElementById("adm-ppdb-sched")?.value || "";
+      db.ppdb.closedMessage = document.getElementById("adm-ppdb-closed")?.value?.trim() || "Pendaftaran PPDB sedang ditutup.";
       db.ppdb.requirements = document.getElementById("adm-ppdb-req")?.value || "";
       db.ppdb.flow = document.getElementById("adm-ppdb-flow")?.value || "";
       const poster = document.getElementById("adm-ppdb-poster")?.value?.trim();
@@ -2012,15 +1902,11 @@
       if (client) {
         try {
           const { data, error } = await client.from("gallery").insert([{
-            category: entry.category,
-            caption: entry.caption,
-            image_url: entry.image
+            category: entry.category, caption: entry.caption, image_url: entry.image
           }]).select().single();
           if (!error) {
             if (data?.id) entry.id = data.id;
             synced = true;
-          } else {
-            console.warn("Supabase gallery insert error:", error);
           }
         } catch (err) {
           console.warn("Supabase gallery insert error:", err);
@@ -2049,17 +1935,11 @@
       if (client) {
         try {
           const { data, error } = await client.from("teachers").insert([{
-            name: entry.name,
-            role: entry.role,
-            address: entry.address,
-            photo_url: entry.photo,
-            sort_order: db.teachers.length
+            name: entry.name, role: entry.role, address: entry.address, photo_url: entry.photo, sort_order: db.teachers.length
           }]).select().single();
           if (!error) {
             if (data?.id) entry.id = data.id;
             synced = true;
-          } else {
-            console.warn("Supabase teachers insert error:", error);
           }
         } catch (err) {
           console.warn("Supabase teachers insert error:", err);
@@ -2116,11 +1996,7 @@
       db[key].splice(idx, 1);
       const client = getSupabaseClient();
       if (client && removed?.id && (key === "news" || key === "gallery" || key === "teachers")) {
-        try {
-          await client.from(key).delete().eq("id", removed.id);
-        } catch (err) {
-          console.warn(`Supabase ${key} delete error:`, err);
-        }
+        try { await client.from(key).delete().eq("id", removed.id); } catch (err) { console.warn(err); }
       } else if (key === "heroSlides") {
         await saveSettingToSupabase("heroSlides", db.heroSlides);
       }
@@ -2130,7 +2006,6 @@
       toast("Data berhasil dihapus.");
     }
 
-    // Membuka form edit inline di Dashboard Admin untuk item yang sudah diunggah
     function editItemAdm(key, idx) {
       const list = db[key];
       if (!Array.isArray(list) || !list[idx]) return;
@@ -2204,60 +2079,30 @@
       if (key === "heroSlides") {
         item.title = document.getElementById("ed-hero-title")?.value?.trim() || item.title;
         item.subtitle = document.getElementById("ed-hero-sub")?.value?.trim() || item.subtitle;
-        const rawImg = document.getElementById("ed-hero-img")?.value?.trim() || item.image;
-        item.image = await ensureCloudImageUrl(rawImg, "hero");
+        item.image = await ensureCloudImageUrl(document.getElementById("ed-hero-img")?.value?.trim() || item.image, "hero");
         await saveSettingToSupabase("heroSlides", db.heroSlides);
       } else if (key === "news") {
         item.title = document.getElementById("ed-news-title")?.value?.trim() || item.title;
         item.category = document.getElementById("ed-news-cat")?.value?.trim() || item.category;
-        const rawImg = document.getElementById("ed-news-img")?.value?.trim() || item.image;
-        item.image = await ensureCloudImageUrl(rawImg, "news");
+        item.image = await ensureCloudImageUrl(document.getElementById("ed-news-img")?.value?.trim() || item.image, "news");
         item.content = document.getElementById("ed-news-body")?.value?.trim() || item.content;
         if (client && item.id) {
-          try {
-            await client.from("news").update({
-              title: item.title,
-              category: item.category,
-              image_url: item.image,
-              content: item.content
-            }).eq("id", item.id);
-          } catch (err) {
-            console.warn("Supabase news update error:", err);
-          }
+          try { await client.from("news").update({ title: item.title, category: item.category, image_url: item.image, content: item.content }).eq("id", item.id); } catch (err) { console.warn(err); }
         }
       } else if (key === "gallery") {
         item.category = document.getElementById("ed-gal-cat")?.value?.trim() || item.category;
         item.caption = document.getElementById("ed-gal-cap")?.value?.trim() || item.caption;
-        const rawImg = document.getElementById("ed-gal-img")?.value?.trim() || item.image;
-        item.image = await ensureCloudImageUrl(rawImg, "gallery");
+        item.image = await ensureCloudImageUrl(document.getElementById("ed-gal-img")?.value?.trim() || item.image, "gallery");
         if (client && item.id) {
-          try {
-            await client.from("gallery").update({
-              category: item.category,
-              caption: item.caption,
-              image_url: item.image
-            }).eq("id", item.id);
-          } catch (err) {
-            console.warn("Supabase gallery update error:", err);
-          }
+          try { await client.from("gallery").update({ category: item.category, caption: item.caption, image_url: item.image }).eq("id", item.id); } catch (err) { console.warn(err); }
         }
       } else if (key === "teachers") {
         item.name = document.getElementById("ed-tea-name")?.value?.trim() || item.name;
         item.role = document.getElementById("ed-tea-role")?.value?.trim() || item.role;
         item.address = document.getElementById("ed-tea-address")?.value?.trim() || "";
-        const rawImg = document.getElementById("ed-tea-img")?.value?.trim() || item.photo;
-        item.photo = await ensureCloudImageUrl(rawImg, "teachers");
+        item.photo = await ensureCloudImageUrl(document.getElementById("ed-tea-img")?.value?.trim() || item.photo, "teachers");
         if (client && item.id) {
-          try {
-            await client.from("teachers").update({
-              name: item.name,
-              role: item.role,
-              address: item.address,
-              photo_url: item.photo
-            }).eq("id", item.id);
-          } catch (err) {
-            console.warn("Supabase teachers update error:", err);
-          }
+          try { await client.from("teachers").update({ name: item.name, role: item.role, address: item.address, photo_url: item.photo }).eq("id", item.id); } catch (err) { console.warn(err); }
         }
       }
 
@@ -2316,6 +2161,13 @@
       openLightbox(activeSlide?.image || svgPlaceholder("Banner Madrasah"), activeSlide?.title || "Banner Madrasah");
     }
 
+    function openHeadmasterModal() {
+      const modal = document.getElementById("hm-modal");
+      if (!modal) return;
+      modal.classList.remove("hidden");
+      modal.classList.add("flex");
+    }
+
     function closeHeadmasterModal() {
       const modal = document.getElementById("hm-modal");
       if (!modal) return;
@@ -2323,7 +2175,7 @@
       modal.classList.remove("flex");
     }
 
-      function openNewsModal(id) {
+    function openNewsModal(id) {
       const item = (db.news || []).find(n => String(n.id) === String(id));
       const modal = document.getElementById("news-modal");
       if (!item || !modal) return;
@@ -2352,7 +2204,19 @@
       if ((db.news || []).length) openNewsModal(db.news[0].id);
     }
 
+    function scrollPopularNews(delta) {
+      const box = document.getElementById("news-popular-list");
+      if (!box) return;
+      box.scrollBy({ top: delta, behavior: "smooth" });
+    }
+
     function handlePPDBRegisterClick(e) {
+      const isActive = db?.ppdb?.active !== false;
+      if (!isActive) {
+        e.preventDefault();
+        toast(db?.ppdb?.closedMessage || "Pendaftaran PPDB sedang ditutup.", true);
+        return false;
+      }
       const href = e?.currentTarget?.getAttribute("href");
       if (!href || href === "#") {
         e.preventDefault();
@@ -2422,12 +2286,7 @@
       const client = getSupabaseClient();
       if (client) {
         try {
-          await client.from("messages").insert([{
-            name: entry.name,
-            email: entry.email,
-            subject: entry.subject,
-            body: entry.body
-          }]);
+          await client.from("messages").insert([{ name: entry.name, email: entry.email, subject: entry.subject, body: entry.body }]);
         } catch (err) {
           console.warn("Supabase message insert error:", err);
         }
@@ -2435,12 +2294,6 @@
       saveData();
       e.target.reset();
       toast("Pesan Anda telah terkirim.");
-    }
-
-    function getSupabaseClient() {
-      const { url, anonKey } = db?.supabase || {};
-      if (!url || !anonKey || !window.supabase?.createClient) return null;
-      return window.supabase.createClient(url, anonKey);
     }
 
     async function uploadImageToSupabase(dataUrlOrFile, folder = "general") {
@@ -2478,31 +2331,19 @@
         ]);
         if (!newsRes.error && Array.isArray(newsRes.data) && newsRes.data.length) {
           db.news = newsRes.data.map(r => ({
-            id: r.id,
-            title: r.title,
-            category: r.category || "Berita",
-            date: r.published_at || (r.created_at || "").slice(0, 10),
-            views: r.views || 0,
-            author: r.author || "Admin Madrasah",
-            image: r.image_url || svgPlaceholder("Berita Madrasah"),
-            content: r.content || ""
+            id: r.id, title: r.title, category: r.category || "Berita",
+            date: r.published_at || (r.created_at || "").slice(0, 10), views: r.views || 0,
+            author: r.author || "Admin Madrasah", image: r.image_url || svgPlaceholder("Berita Madrasah"), content: r.content || ""
           }));
         }
         if (!galRes.error && Array.isArray(galRes.data) && galRes.data.length) {
           db.gallery = galRes.data.map(r => ({
-            id: r.id,
-            category: r.category || "KBM",
-            caption: r.caption || "",
-            image: r.image_url || svgPlaceholder("Galeri")
+            id: r.id, category: r.category || "KBM", caption: r.caption || "", image: r.image_url || svgPlaceholder("Galeri")
           }));
         }
         if (!teaRes.error && Array.isArray(teaRes.data) && teaRes.data.length) {
           db.teachers = teaRes.data.map(r => ({
-            id: r.id,
-            name: r.name,
-            role: r.role,
-            address: r.address || "",
-            photo: r.photo_url || svgPlaceholder("Foto Guru")
+            id: r.id, name: r.name, role: r.role, address: r.address || "", photo: r.photo_url || svgPlaceholder("Foto Guru")
           }));
         }
         if (!settingsRes.error && Array.isArray(settingsRes.data)) {
@@ -2520,11 +2361,7 @@
         const ppdbRes = await client.from("ppdb_registrations").select("*").order("id", { ascending: false }).limit(50);
         if (!ppdbRes.error && Array.isArray(ppdbRes.data)) {
           db.ppdbRegistrations = ppdbRes.data.map(r => ({
-            name: r.name,
-            school: r.school,
-            wa: r.wa,
-            note: r.note || "",
-            year: r.year || "",
+            name: r.name, school: r.school, wa: r.wa, note: r.note || "", year: r.year || "",
             date: r.created_at ? new Date(r.created_at).toLocaleString("id-ID") : ""
           }));
         }
@@ -2557,20 +2394,11 @@
       if (client) {
         try {
           const { error } = await client.from("ppdb_registrations").insert([{
-            name: entry.name,
-            school: entry.school,
-            wa: entry.wa,
-            note: entry.note,
-            year: entry.year
+            name: entry.name, school: entry.school, wa: entry.wa, note: entry.note, year: entry.year
           }]);
-          if (error) {
-            console.error("Supabase PPDB insert error:", error);
-            toast("Tersimpan lokal, tapi gagal ke Supabase: " + error.message, true);
-          } else {
-            synced = true;
-          }
+          if (!error) synced = true;
+          else toast("Tersimpan lokal, tapi gagal ke Supabase: " + error.message, true);
         } catch (err) {
-          console.error("Supabase PPDB network error:", err);
           toast("Tersimpan lokal, gagal menghubungi Supabase.", true);
         }
       } else {
@@ -2579,9 +2407,7 @@
       saveData();
       closePPDBModal();
       e.target.reset();
-      if (synced) {
-        toast("Pendaftaran PPDB berhasil dikirim & tersimpan di Supabase!");
-      }
+      if (synced) toast("Pendaftaran PPDB berhasil dikirim & tersimpan di Supabase!");
     }
 
     function renderAll() {
@@ -2602,6 +2428,7 @@
       setText("ftr-year", new Date().getFullYear());
       setText("ftr-total-visitors", db.stats?.totalVisits || 0);
       setText("ftr-today-visitors", db.stats?.todayVisits || 0);
+      setText("kesiswaan-desc", db.profile?.kesiswaan || "");
 
       // Kepala Madrasah
       const hm = db.headmaster || DEFAULT_DATA.headmaster;
@@ -2612,7 +2439,6 @@
       if (hmPhoto) {
         const hmSrc = hm.photo || svgPlaceholder("Kepala Madrasah");
         hmPhoto.src = hmSrc;
-        hmPhoto.classList.remove("cursor-zoom-in");
         hmPhoto.classList.add("cursor-pointer");
         hmPhoto.onclick = () => openLightbox(hmSrc, `${hm.name || "Kepala Madrasah"} — ${hm.role || ""}`);
       }
@@ -2630,7 +2456,6 @@
       const heroBg = document.getElementById("hero-bg-layer");
       if (heroBg && activeSlide.image) {
         heroBg.style.backgroundImage = `url("${activeSlide.image}")`;
-        heroBg.classList.remove("cursor-zoom-in");
         heroBg.classList.add("cursor-pointer");
         heroBg.title = "Klik untuk memperbesar banner";
         if (!heroBg.dataset.boundLightbox) {
@@ -2638,6 +2463,8 @@
           heroBg.addEventListener("click", () => openActiveHeroLightbox());
         }
       }
+
+      // News
       const popularList = document.getElementById("news-popular-list");
       const newsList = Array.isArray(db.news) ? db.news : [];
       const latestGrid = document.getElementById("news-latest-grid");
@@ -2650,77 +2477,68 @@
           const sideNews = newsList.filter((_, i) => i !== activeIdx).slice(0, 3);
           const heroImg = heroNews.image || svgPlaceholder("Berita Madrasah");
           const heroHtml = `
-            <article class="card-modern overflow-hidden flex flex-col">
-              <div class="relative h-64 sm:h-72 bg-slate-900 overflow-hidden group">
-                <img src="${heroImg}" alt="${heroNews.title || ""}" onclick="openNewsModal(${heroNews.id})" class="w-full h-full object-cover cursor-pointer transition-transform duration-500 group-hover:scale-105" />
-                <button type="button" data-lb-src="${encodeURIComponent(heroImg)}" data-lb-cap="${encodeURIComponent(heroNews.title || "")}" class="js-lb-btn absolute top-3 right-3 px-3 py-1.5 rounded-full bg-black/70 hover:bg-black text-white text-xs font-semibold cursor-pointer">🔍 Foto</button>
-              </div>
-              <div class="p-5 sm:p-6 flex-1 flex flex-col justify-between space-y-3">
-                <div class="space-y-2">
-                  <div class="flex items-center gap-2 text-[11px] font-bold uppercase tracking-wider" style="color: var(--accent);">
-                    <span>${heroNews.category || "Berita"}</span><span>•</span><span>${heroNews.date || ""}</span>
-                  </div>
-                  <h3 onclick="openNewsModal(${heroNews.id})" class="font-heading text-xl sm:text-2xl font-bold cursor-pointer hover:underline" style="color: var(--primary);">${heroNews.title || ""}</h3>
-                  <p class="text-xs sm:text-sm line-clamp-3" style="color: var(--muted);">${heroNews.content || ""}</p>
-                </div>
-                <div class="flex items-center justify-between pt-2 border-t border-emerald-900/10">
-                  <button type="button" onclick="openNewsModal(${heroNews.id})" class="text-xs font-bold" style="color: var(--primary);">Baca Selengkapnya →</button>
-                  <div class="flex items-center gap-1.5">
-                    <button type="button" onclick="newsHeroIdx=(newsHeroIdx-1+db.news.length)%db.news.length;renderAll();" class="w-7 h-7 rounded-full border text-xs font-bold">‹</button>
-                    <button type="button" onclick="newsHeroIdx=(newsHeroIdx+1)%db.news.length;renderAll();" class="w-7 h-7 rounded-full border text-xs font-bold">›</button>
-                  </div>
+            <article class="card-modern overflow-hidden relative h-[300px] sm:h-[360px] lg:h-[396px] bg-slate-900 group">
+              <img src="${heroImg}" alt="${heroNews.title || ""}" onclick="openNewsModal(${heroNews.id})" class="w-full h-full object-cover cursor-pointer transition-transform duration-500 group-hover:scale-105" />
+              <div class="absolute inset-0 bg-gradient-to-t from-black/85 via-black/25 to-transparent pointer-events-none"></div>
+              <button type="button" onclick="event.stopPropagation(); newsHeroIdx=(newsHeroIdx-1+db.news.length)%db.news.length;renderAll();" aria-label="Berita sebelumnya" class="absolute left-3 top-1/2 -translate-y-1/2 w-9 h-9 rounded-full bg-black/65 hover:bg-black text-white font-bold flex items-center justify-center cursor-pointer">←</button>
+              <button type="button" onclick="event.stopPropagation(); newsHeroIdx=(newsHeroIdx+1)%db.news.length;renderAll();" aria-label="Berita berikutnya" class="absolute right-3 top-1/2 -translate-y-1/2 w-9 h-9 rounded-full bg-black/65 hover:bg-black text-white font-bold flex items-center justify-center cursor-pointer">→</button>
+              <div class="absolute bottom-0 left-0 right-0 p-5 sm:p-6 text-white space-y-2">
+                <span class="inline-block px-2.5 py-0.5 rounded text-[10px] font-bold uppercase bg-red-600 text-white">${heroNews.category || "Berita"}</span>
+                <h3 onclick="openNewsModal(${heroNews.id})" class="font-heading text-lg sm:text-2xl font-bold leading-snug line-clamp-3 cursor-pointer hover:underline">${heroNews.title || ""}</h3>
+                <div class="flex items-center gap-1.5 pt-1">
+                  ${newsList.slice(0, 10).map((_, dotIdx) => `<button type="button" onclick="event.stopPropagation(); newsHeroIdx=${dotIdx}; renderAll();" class="h-1.5 rounded-full transition-all ${dotIdx === activeIdx ? "w-5 bg-red-500" : "w-1.5 bg-white/55"}"></button>`).join("")}
                 </div>
               </div>
             </article>
           `;
           const sideHtml = sideNews.length ? `
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 h-full">
               ${sideNews.map((n, i) => {
                 const nImg = n.image || svgPlaceholder("Berita");
                 return `
-                <article class="card-modern overflow-hidden flex ${i === 0 ? "sm:col-span-2 flex-row" : "flex-col"}">
-                  <div class="relative ${i === 0 ? "w-32 sm:w-44 shrink-0" : "h-36"} bg-slate-900 overflow-hidden">
-                    <img src="${nImg}" alt="${n.title || ""}" onclick="openNewsModal(${n.id})" class="w-full h-full object-cover cursor-pointer" />
-                  </div>
-                  <div class="p-3.5 flex-1 space-y-1.5 min-w-0">
-                    <div class="text-[10px] font-bold uppercase" style="color: var(--accent);">${n.category || "Berita"}</div>
-                    <h4 onclick="openNewsModal(${n.id})" class="font-bold text-xs sm:text-sm line-clamp-2 cursor-pointer hover:underline" style="color: var(--primary);">${n.title || ""}</h4>
-                    <div class="text-[10px]" style="color: var(--muted);">${n.date || ""}</div>
+                <article class="card-modern overflow-hidden relative bg-slate-900 ${i === 0 ? "sm:col-span-2 h-[186px] lg:h-[192px]" : "h-[186px] lg:h-[192px]"}">
+                  <img src="${nImg}" alt="${n.title || ""}" onclick="openNewsModal(${n.id})" class="w-full h-full object-cover cursor-pointer" />
+                  <div class="absolute inset-0 bg-gradient-to-t from-black/85 via-black/20 to-transparent pointer-events-none"></div>
+                  <div class="absolute bottom-0 left-0 right-0 p-3 text-white space-y-1">
+                    <span class="inline-block px-2 py-0.5 rounded text-[9px] font-bold uppercase bg-red-600 text-white">${n.category || "Berita"}</span>
+                    <h4 onclick="openNewsModal(${n.id})" class="font-bold text-xs sm:text-sm leading-tight line-clamp-2 cursor-pointer hover:underline">${n.title || ""}</h4>
                   </div>
                 </article>
               `;
               }).join("")}
             </div>
           ` : "";
-          latestGrid.innerHTML = `<div class="grid grid-cols-1 md:grid-cols-12 gap-6 items-start"><div class="md:col-span-7">${heroHtml}</div><div class="md:col-span-5">${sideHtml}</div></div>`;
-          if (!latestGrid.dataset.boundLb) {
-            latestGrid.dataset.boundLb = "1";
-            latestGrid.addEventListener("click", (ev) => {
-              const btn = ev.target.closest(".js-lb-btn");
-              if (!btn) return;
-              ev.stopPropagation();
-              openLightbox(decodeURIComponent(btn.dataset.lbSrc || ""), decodeURIComponent(btn.dataset.lbCap || ""));
-            });
-          }
+          latestGrid.innerHTML = `<div class="grid grid-cols-1 md:grid-cols-12 gap-4 items-stretch"><div class="md:col-span-7">${heroHtml}</div><div class="md:col-span-5">${sideHtml}</div></div>`;
         }
       }
       if (popularList) {
-        const sorted = [...newsList].sort((a, b) => (b.views || 0) - (a.views || 0)).slice(0, 5);
+        const sorted = [...newsList].sort((a, b) => (b.views || 0) - (a.views || 0));
         popularList.innerHTML = sorted.map(n => `
-          <button type="button" onclick="openNewsModal(${n.id})" class="block w-full text-left p-2.5 rounded-xl hover:bg-emerald-50 border border-emerald-900/10">
-            <div class="text-xs font-bold line-clamp-2" style="color: var(--primary);">${n.title}</div>
-            <div class="text-[10px] mt-1" style="color: var(--muted);">${n.views || 0}x dibaca</div>
+          <button type="button" onclick="openNewsModal(${n.id})" class="flex items-center gap-3 w-full text-left p-2 rounded-xl hover:bg-emerald-50 border border-emerald-900/10 transition">
+            <img src="${n.image || svgPlaceholder("Berita")}" alt="${n.title || ""}" class="w-14 h-14 rounded-lg object-cover shrink-0 border border-emerald-900/10" />
+            <div class="min-w-0 flex-1">
+              <div class="text-xs font-bold line-clamp-2 leading-snug" style="color: var(--primary);">${n.title}</div>
+              <div class="text-[10px] mt-1" style="color: var(--muted);">${n.views || 0}x dibaca</div>
+            </div>
           </button>
         `).join("");
       }
 
       // PPDB
       const ppdb = db.ppdb || DEFAULT_DATA.ppdb;
+      const ppdbActive = ppdb.active !== false;
       setText("home-ppdb-year", ppdb.year);
-      setText("home-ppdb-schedule", ppdb.schedule);
-      setText("ppdb-page-schedule", ppdb.schedule);
+      setText("home-ppdb-schedule", ppdbActive ? ppdb.schedule : (ppdb.closedMessage || "Pendaftaran PPDB sedang ditutup."));
+      setText("ppdb-page-schedule", ppdbActive ? ppdb.schedule : (ppdb.closedMessage || "Pendaftaran PPDB sedang ditutup."));
       setText("ppdb-page-req", ppdb.requirements);
       setText("ppdb-page-flow", ppdb.flow);
+      const badgeEl = document.getElementById("home-ppdb-status-badge");
+      if (badgeEl) {
+        badgeEl.textContent = ppdbActive ? "Aktif" : "Ditutup";
+        badgeEl.className = ppdbActive
+          ? "inline-block px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-emerald-400/20 text-emerald-100 border border-emerald-200/40"
+          : "inline-block px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-red-500/30 text-red-100 border border-red-200/40";
+      }
       const posterSrc = getActivePPDBPoster();
       ["home-ppdb-poster", "ppdb-page-poster"].forEach(id => {
         const el = document.getElementById(id);
@@ -2766,8 +2584,9 @@
         }
       }
 
-      // Teachers
+      // Teachers (Beranda Marquee & Halaman Profil Guru)
       const teachers = db.teachers || [];
+      setText("teachers-count", `Total ${teachers.length} guru & tenaga pendidik`);
       const tCard = (t, idx) => `
         <div class="card-modern p-4 w-56 shrink-0 text-center space-y-2">
           <img src="${t.photo || svgPlaceholder("Guru")}" alt="${t.name}" data-teacher-photo="${idx % Math.max(teachers.length, 1)}" title="Klik untuk memperbesar foto guru" class="w-24 h-28 mx-auto object-cover object-top rounded-xl border-2 cursor-pointer hover:scale-105 transition" style="border-color: var(--accent);" />
@@ -2776,7 +2595,31 @@
           ${t.address ? `<div class="text-[11px] leading-snug" style="color: var(--muted);">📍 ${t.address}</div>` : ""}
         </div>
       `;
-      // Programs (Beranda & Halaman Program)
+      const homeTeachers = document.getElementById("home-teachers-grid");
+      if (homeTeachers) {
+        const doubled = teachers.length ? [...teachers, ...teachers] : [];
+        homeTeachers.innerHTML = doubled.map((t, i) => tCard(t, i)).join("");
+      }
+      const pageTeachers = document.getElementById("teachers-grid");
+      if (pageTeachers) {
+        pageTeachers.innerHTML = teachers.map((t, i) => `
+          <div class="card-modern p-5 text-center space-y-2">
+            <img src="${t.photo || svgPlaceholder("Guru")}" alt="${t.name}" data-teacher-photo="${i}" class="w-28 h-32 mx-auto object-cover object-top rounded-2xl border-2 cursor-pointer" style="border-color: var(--accent);" />
+            <div class="font-bold text-base" style="color: var(--primary);">${t.name}</div>
+            <div class="text-xs" style="color: var(--muted);">${t.role}</div>
+            ${t.address ? `<div class="text-xs" style="color: var(--muted);">📍 ${t.address}</div>` : ""}
+          </div>
+        `).join("");
+      }
+      document.querySelectorAll("[data-teacher-photo]").forEach(img => {
+        img.onclick = () => {
+          const idx = Number(img.dataset.teacherPhoto || 0);
+          const t = teachers[idx];
+          if (t) openLightbox(t.photo || svgPlaceholder("Guru"), `${t.name} — ${t.role}`);
+        };
+      });
+
+      // Programs
       const programs = Array.isArray(db.programs) && db.programs.length ? db.programs : DEFAULT_DATA.programs;
       const programCard = (p) => `
         <div class="card-modern p-6 text-center space-y-3">
@@ -2790,7 +2633,7 @@
       const pagePrograms = document.getElementById("programs-page-grid");
       if (pagePrograms) pagePrograms.innerHTML = programs.map(programCard).join("");
 
-      // Features (Beranda)
+      // Features
       const features = Array.isArray(db.features) && db.features.length ? db.features : DEFAULT_DATA.features;
       const featuresGrid = document.getElementById("features-grid");
       if (featuresGrid) {
@@ -2833,6 +2676,7 @@
       btn.classList.toggle("hidden", window.scrollY < 350);
       btn.classList.toggle("flex", window.scrollY >= 350);
     });
+
     window.addEventListener("DOMContentLoaded", () => {
       const hideLoader = () => {
         const loader = document.getElementById("loading-screen");
@@ -2842,7 +2686,6 @@
           loader.style.setProperty("pointer-events", "none", "important");
         }
       };
-      // Fail-safe: pastikan loading screen selalu hilang cepat walau ada error JS
       setTimeout(hideLoader, 300);
       try {
         const gs = document.getElementById("global-search");
@@ -2852,21 +2695,13 @@
         applyTheme();
         syncBrandingAssets();
         renderAll();
-        syncBrandingAssets();
         updateClockWIB();
-        setTimeout(() => {
-          syncBrandingAssets();
-          updateClockWIB();
-          if (window.lucide) lucide.createIcons();
-        }, 120);
         syncFromSupabase(true);
       } catch (err) {
         console.error("Init error:", err);
         syncBrandingAssets();
       }
-      setInterval(() => {
-        try { updateClockWIB(); } catch (e) {}
-      }, 1000);
+      setInterval(() => { try { updateClockWIB(); } catch (e) {} }, 1000);
       setInterval(() => {
         try {
           if (Array.isArray(db.heroSlides) && db.heroSlides.length) {
@@ -2881,20 +2716,6 @@
       }, 6000);
       setTimeout(hideLoader, 150);
     });
-    window.addEventListener("load", () => {
-      const loader = document.getElementById("loading-screen");
-      if (loader) {
-        loader.classList.add("hide");
-        loader.style.display = "none";
-      }
-    });
-    setTimeout(() => {
-      const loader = document.getElementById("loading-screen");
-      if (loader) {
-        loader.classList.add("hide");
-        loader.style.display = "none";
-      }
-    }, 1200);
   </script>
 </body>
 </html>
