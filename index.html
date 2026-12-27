@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="id" class="scroll-smooth">
 <head>
@@ -14,6 +13,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Lato:wght@400;700&family=Montserrat:wght@500;600;700;800&family=Nunito:wght@400;600;700&family=Open+Sans:wght@400;600;700&family=Playfair+Display:wght@600;700&family=Poppins:wght@400;500;600;700;800&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet" />
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="https://cdn.jsdelivr.net/npm/appwrite@16.0.2"></script>
 
   <style>
     :root {
@@ -309,6 +309,22 @@
     </div>
     <p class="text-emerald-100/70 text-[11px] mt-3 tracking-wider">Menyiapkan portal madrasah...</p>
   </div>
+  <script>
+    (function () {
+      var kill = function () {
+        var el = document.getElementById("loading-screen");
+        if (!el) return;
+        el.style.setProperty("transition", "none", "important");
+        el.style.setProperty("opacity", "0", "important");
+        el.style.setProperty("visibility", "hidden", "important");
+        el.style.setProperty("display", "none", "important");
+        el.style.setProperty("pointer-events", "none", "important");
+      };
+      requestAnimationFrame(function () { requestAnimationFrame(kill); });
+      setTimeout(kill, 250);
+      window.addEventListener("load", kill);
+    })();
+  </script>
 
   <div id="toast-box" class="fixed top-5 right-5 z-[150] flex flex-col gap-2 pointer-events-none"></div>
 
@@ -879,7 +895,16 @@
 
     const DEFAULT_DATA = {
       adminAuth: { username: "admin", password: "password123" },
-      supabase: { url: "", anonKey: "" },
+      supabase: {
+        url: "https://wmjfzuwiecjadkgclrhl.supabase.co",
+        anonKey: "sb_publishable_AorUVlvnlJ9MKwpxsnrpEw_WzM5ot1d"
+      },
+      appwrite: {
+        endpoint: "https://sgp.cloud.appwrite.io/v1",
+        projectId: "6b2fe8af00230e2f0dca",
+        databaseId: "",
+        bucketId: ""
+      },
       site: {
         name: "MTs Terpadu Duri Darul Ulum",
         slogan: "Ilmu, Akhlak, Prestasi",
@@ -907,58 +932,129 @@
         { icon: "heart-handshake", title: "Berakhlak Mulia", desc: "Pembiasaan adab dan nilai-nilai Islami." },
         { icon: "trophy", title: "Berprestasi", desc: "Meraih capaian akademik & nonakademik." },
         { icon: "trees", title: "Lingkungan Nyaman", desc: "Suasana asri, bersih, dan kondusif." }
-      ],
-      headmaster: {
-        name: "Nama Kepala Madrasah, S.Pd.I / M.Pd.",
-        role: "Kepala MTs Terpadu Duri Darul Ulum",
-        photo: svgPlaceholder("Foto Kepala Madrasah"),
-        message: "Puji syukur ke hadirat Allah SWT atas segala limpahan rahmat dan karunia-Nya. Website resmi ini hadir sebagai media informasi dan komunikasi MTs Terpadu Duri Darul Ulum."
-      },
-      programs: [
-        { icon: "book-open", title: "Tahfidz Al-Qur'an", desc: "Program bimbingan hafalan Al-Qur'an secara terstruktur." },
-        { icon: "laptop", title: "Literasi Digital", desc: "Pemanfaatan teknologi informasi dalam pembelajaran modern." },
-        { icon: "award", title: "Prestasi Akademik & Nonakademik", desc: "Pembinaan olimpiade, seni, dan olahraga siswa." },
-        { icon: "users", title: "Ekstrakurikuler Lengkap", desc: "Pramuka, keagamaan, olahraga, dan pengembangan bakat." }
-      ],
-      profile: {
-        history: "Tambahkan sejarah resmi MTs Terpadu Duri Darul Ulum melalui Dashboard Admin.",
-        visimisi: "Visi: Unggul dalam iman, ilmu, dan amal.\nMisi: Menyelenggarakan pendidikan terpadu yang berkualitas.",
-        identity: "Nama: MTs Terpadu Duri Darul Ulum\nLokasi: Duri, Bengkalis, Riau",
-        facilities: "Ruang kelas nyaman, laboratorium komputer, perpustakaan, mushalla.",
-        kesiswaan: "Pembinaan karakter, OSIM, Pramuka, dan ekstrakurikuler siswa."
-      },
-      news: [
-        { id: 1, title: "Pembukaan Informasi Website Resmi Madrasah", category: "Pengumuman", date: "2026-12-26", views: 42, author: "Admin Madrasah", image: svgPlaceholder("Berita Madrasah"), content: "Website resmi MTs Terpadu Duri Darul Ulum kini hadir." },
-        { id: 2, title: "Informasi Penerimaan Peserta Didik Baru (PPDB)", category: "PPDB", date: "2026-12-25", views: 68, author: "Panitia PPDB", image: svgPlaceholder("Informasi PPDB"), content: "Informasi lengkap jadwal dan persyaratan PPDB tersedia di halaman PPDB." }
-      ],
-      ppdb: {
-        active: true,
-        closedMessage: "Mohon maaf, pendaftaran PPDB saat ini sudah ditutup atau kuota telah terpenuhi.",
-        waNumber: "",
-        year: "2027/2028",
-        schedule: "Tambahkan jadwal pendaftaran gelombang resmi melalui Dashboard Admin.",
-        requirements: "1. Fotokopi Akta Kelahiran\n2. Fotokopi Kartu Keluarga\n3. Rapor / SKL",
-        flow: "1. Daftar Online\n2. Verifikasi Berkas\n3. Seleksi & Daftar Ulang",
-        registerUrl: "#",
-        posters: [svgPlaceholder("Poster PPDB Utama", "#064e3b", "#d4af37")]
-      },
-      gallery: [
-        { category: "KBM", caption: "Kegiatan belajar mengajar", image: svgPlaceholder("KBM di Kelas") },
-        { category: "Pramuka", caption: "Kegiatan Pramuka", image: svgPlaceholder("Kegiatan Pramuka") },
-        { category: "Keagamaan", caption: "Kegiatan keagamaan", image: svgPlaceholder("Kegiatan Keagamaan") }
-      ],
-      teachers: [
-        { name: "Ustadz / Guru Mapel", role: "Guru Tahfidz & Al-Qur'an", photo: svgPlaceholder("Foto Guru", "#064e3b", "#0d9488") },
-        { name: "Guru TIK", role: "Informatika & Literasi Digital", photo: svgPlaceholder("Foto Guru", "#0f172a", "#059669") }
-      ],
-      messages: [],
-      ppdbRegistrations: [],
-      securityLogs: [],
-      securityState: { failedAttempts: 0, lockedUntil: 0 },
-      stats: { totalVisits: 0, todayVisits: 0, uniqueVisitors: 0, lastDate: "" }
-    };
+    function getSupabaseClient() {
+      const { url, anonKey } = db?.supabase || {};
+      if (!url || !anonKey || !window.supabase?.createClient) return null;
+      return window.supabase.createClient(url, anonKey);
+    }
 
-    const STORE_KEY = "mts_duri_darul_ulum_v1";
+    async function uploadImageToSupabase(dataUrlOrFile, folder = "general") {
+      const client = getSupabaseClient();
+      if (!client) return null;
+      try {
+        let blob = dataUrlOrFile;
+        let ext = "jpg";
+        if (typeof dataUrlOrFile === "string" && dataUrlOrFile.startsWith("data:")) {
+          const res = await fetch(dataUrlOrFile);
+          blob = await res.blob();
+          ext = (blob.type.split("/")[1] || "jpg").replace("jpeg", "jpg");
+        } else if (dataUrlOrFile instanceof File) {
+          ext = (dataUrlOrFile.name.split(".").pop() || "jpg").toLowerCase();
+        }
+        const path = `${folder}/${Date.now()}-${Math.random().toString(36).slice(2, 8)}.${ext}`;
+        const { error } = await client.storage.from("madrasah-media").upload(path, blob, { upsert: true });
+        if (error) return null;
+        const { data } = client.storage.from("madrasah-media").getPublicUrl(path);
+        return data?.publicUrl || null;
+      } catch (e) {
+        return null;
+      }
+    }
+
+    async function syncFromSupabase(silent = true) {
+      const client = getSupabaseClient();
+      if (!client) return false;
+      try {
+        const [newsRes, galRes, teaRes] = await Promise.all([
+          client.from("news").select("*").order("id", { ascending: false }).limit(20),
+          client.from("gallery").select("*").order("id", { ascending: false }).limit(30),
+          client.from("teachers").select("*").order("sort_order", { ascending: true }).limit(40)
+        ]);
+        if (!newsRes.error && Array.isArray(newsRes.data) && newsRes.data.length) {
+          db.news = newsRes.data.map(r => ({
+            id: r.id,
+            title: r.title,
+            category: r.category || "Berita",
+            date: r.published_at || (r.created_at || "").slice(0, 10),
+            views: r.views || 0,
+            author: r.author || "Admin Madrasah",
+            image: r.image_url || svgPlaceholder("Berita Madrasah"),
+            content: r.content || ""
+          }));
+        }
+        if (!galRes.error && Array.isArray(galRes.data) && galRes.data.length) {
+          db.gallery = galRes.data.map(r => ({
+            category: r.category || "KBM",
+            caption: r.caption || "",
+            image: r.image_url || svgPlaceholder("Galeri")
+          }));
+        }
+        if (!teaRes.error && Array.isArray(teaRes.data) && teaRes.data.length) {
+          db.teachers = teaRes.data.map(r => ({
+            name: r.name,
+            role: r.role,
+            photo: r.photo_url || svgPlaceholder("Foto Guru")
+          }));
+        }
+        saveData();
+        renderAll();
+        if (!silent) toast("Data berhasil disinkronkan dari Supabase!");
+        return true;
+      } catch (e) {
+        if (!silent) toast("Gagal sinkronisasi Supabase", true);
+        return false;
+      }
+    }
+
+    function saveData() {
+      const stripHeavyBase64 = (src) => {
+        if (typeof src === "string" && src.startsWith("data:") && src.length > 4000) {
+          return svgPlaceholder("Media Tersimpan di Cloud");
+        }
+        return src;
+      };
+      const buildCompactCopy = (source) => {
+        const copy = JSON.parse(JSON.stringify(source || {}));
+        if (copy.site) {
+          copy.site.logo = stripHeavyBase64(copy.site.logo);
+          copy.site.favicon = stripHeavyBase64(copy.site.favicon);
+        }
+        if (Array.isArray(copy.heroSlides)) {
+          copy.heroSlides = copy.heroSlides.map(s => ({ ...s, image: stripHeavyBase64(s.image) }));
+        }
+        if (copy.headmaster) {
+          copy.headmaster.photo = stripHeavyBase64(copy.headmaster.photo);
+        }
+        if (Array.isArray(copy.news)) {
+          copy.news = copy.news.slice(0, 15).map(n => ({ ...n, image: stripHeavyBase64(n.image) }));
+        }
+        if (Array.isArray(copy.gallery)) {
+          copy.gallery = copy.gallery.slice(0, 20).map(g => ({ ...g, image: stripHeavyBase64(g.image) }));
+        }
+        if (Array.isArray(copy.teachers)) {
+          copy.teachers = copy.teachers.map(t => ({ ...t, photo: stripHeavyBase64(t.photo) }));
+        }
+        if (copy.ppdb && Array.isArray(copy.ppdb.posters)) {
+          copy.ppdb.posters = copy.ppdb.posters.slice(0, 2).map(p => stripHeavyBase64(p));
+        }
+        if (Array.isArray(copy.securityLogs)) {
+          copy.securityLogs = copy.securityLogs.slice(0, 10);
+        }
+        return copy;
+      };
+      try {
+        if (!db.site) db.site = { ...DEFAULT_DATA.site };
+        if (!db.site.logo) db.site.logo = DEFAULT_DATA.site.logo;
+        localStorage.setItem(STORE_KEY, JSON.stringify(db));
+      } catch (e) {
+        try {
+          const compact = buildCompactCopy(db);
+          localStorage.setItem(STORE_KEY, JSON.stringify(compact));
+        } catch (e2) {
+          toast("Penyimpanan lokal penuh. Hapus beberapa galeri/poster lama.", true);
+        }
+      }
+    }
     let db = loadData();
     let slideIdx = 0;
     let posterIdx = 0;
@@ -966,846 +1062,638 @@
     let activeProfileTopic = null;
     let admLogged = false;
     let editingNewsId = null;
-    function loadData() {
-      try {
-        const s = localStorage.getItem(STORE_KEY);
-        if (s) {
-          const parsed = JSON.parse(s);
-          return {
-            ...DEFAULT_DATA,
-            ...parsed,
-            adminAuth: { ...DEFAULT_DATA.adminAuth, ...(parsed.adminAuth || {}) },
-            supabase: { ...DEFAULT_DATA.supabase, ...(parsed.supabase || {}) },
-            site: { ...DEFAULT_DATA.site, ...(parsed.site || {}) },
-            theme: { ...DEFAULT_DATA.theme, ...(parsed.theme || {}) },
-            headmaster: { ...DEFAULT_DATA.headmaster, ...(parsed.headmaster || {}) },
-            profile: { ...DEFAULT_DATA.profile, ...(parsed.profile || {}) },
-            ppdb: { ...DEFAULT_DATA.ppdb, ...(parsed.ppdb || {}) },
-            securityLogs: Array.isArray(parsed.securityLogs) ? parsed.securityLogs : [],
-            securityState: { ...DEFAULT_DATA.securityState, ...(parsed.securityState || {}) },
-            stats: { ...DEFAULT_DATA.stats, ...(parsed.stats || {}) }
-          };
-        }
-      } catch (e) {}
-      return JSON.parse(JSON.stringify(DEFAULT_DATA));
-    }
-    function saveData() {
-      try { localStorage.setItem(STORE_KEY, JSON.stringify(db)); }
-      catch (e) { toast("Penyimpanan lokal penuh. Hapus foto lama atau gunakan gambar ukuran lebih kecil.", true); }
-    }
-    function recordSecurityLog(status, username, detail) {
-      const now = new Date();
-      const timeWib = new Intl.DateTimeFormat("id-ID", {
-        timeZone: "Asia/Jakarta",
-        day: "2-digit", month: "short", year: "numeric",
-        hour: "2-digit", minute: "2-digit", second: "2-digit", hour12: false
-      }).format(now) + " WIB";
-      db.securityLogs = Array.isArray(db.securityLogs) ? db.securityLogs : [];
-      db.securityLogs.unshift({
-        status,
-        username: username || "-",
-        detail: detail || "",
-        device: navigator.userAgent || "Unknown",
-        time: timeWib
-      });
-      if (db.securityLogs.length > 100) db.securityLogs.length = 100;
-      saveData();
-    }
-    function toast(msg, err = false) {
+
+    function toast(msg, isErr = false) {
       const box = document.getElementById("toast-box");
-      const el = document.createElement("div");
-      el.className = "px-4 py-3 rounded-xl text-xs font-semibold text-white shadow-xl pointer-events-auto";
-      el.style.background = err ? "#b91c1c" : "#065f46";
-      el.textContent = msg;
-      box.appendChild(el);
-      setTimeout(() => el.remove(), 3200);
+      if (!box) return;
+      const d = document.createElement("div");
+      d.className = `px-4 py-2.5 rounded-xl text-xs font-bold shadow-lg border pointer-events-auto ${isErr ? "bg-red-600 text-white border-red-400" : "bg-emerald-900 text-white border-amber-400"}`;
+      d.textContent = msg;
+      box.appendChild(d);
+      setTimeout(() => { d.remove(); }, 3200);
     }
-    function readFile(input, cb, maxWidth = 1000, quality = 0.72) {
+
+    function getStorageUsageKB() {
+      try {
+        const s = localStorage.getItem(STORE_KEY) || "";
+        return Math.round((s.length * 2) / 1024);
+      } catch (e) { return 0; }
+    }
+
+    function readFile(input, cb, maxW = 800, quality = 0.72) {
       const file = input?.files?.[0];
       if (!file) return;
       const reader = new FileReader();
-      reader.onload = () => {
-        const raw = String(reader.result || "");
-        if (!file.type.startsWith("image/") || file.type === "image/svg+xml" || file.type === "image/x-icon") {
-          cb(raw);
-          return;
-        }
+      reader.onload = (ev) => {
         const img = new Image();
         img.onload = () => {
+          const scale = Math.min(1, maxW / (img.width || maxW));
           const canvas = document.createElement("canvas");
-          let w = img.width;
-          let h = img.height;
-          if (w > maxWidth) {
-            h = Math.round((h * maxWidth) / w);
-            w = maxWidth;
-          }
-          canvas.width = w;
-          canvas.height = h;
+          canvas.width = Math.max(1, Math.round((img.width || maxW) * scale));
+          canvas.height = Math.max(1, Math.round((img.height || maxW) * scale));
           const ctx = canvas.getContext("2d");
-          ctx.drawImage(img, 0, 0, w, h);
-          try {
-            const compressed = canvas.toDataURL("image/webp", quality);
-            cb(compressed.startsWith("data:image/webp") ? compressed : canvas.toDataURL("image/jpeg", quality));
-          } catch (e) {
-            cb(raw);
-          }
+          ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+          const mime = file.type === "image/png" && maxW <= 200 ? "image/png" : "image/jpeg";
+          cb(canvas.toDataURL(mime, quality));
         };
-        img.onerror = () => cb(raw);
-        img.src = raw;
+        img.onerror = () => cb(ev.target.result);
+        img.src = ev.target.result;
       };
       reader.readAsDataURL(file);
     }
-    function getActivePPDBPoster() {
-      const list = db.ppdb?.posters || [];
-      return list.length ? list[posterIdx % list.length] : svgPlaceholder("Poster PPDB");
-    }
-    function updateClockWIB() {
-      const now = new Date();
-      document.getElementById("live-date").textContent = new Intl.DateTimeFormat("id-ID", { timeZone: "Asia/Jakarta", weekday: "long", day: "numeric", month: "long", year: "numeric" }).format(now);
-      document.getElementById("live-clock").textContent = new Intl.DateTimeFormat("id-ID", { timeZone: "Asia/Jakarta", hour: "2-digit", minute: "2-digit", second: "2-digit", hour12: false }).format(now).replace(/\./g, ":");
-    }
-    function applyTheme(t = db.theme) {
-      const r = document.documentElement.style;
-      r.setProperty("--primary", t.primary); r.setProperty("--secondary", t.secondary); r.setProperty("--accent", t.accent);
-      r.setProperty("--bg", t.bg); r.setProperty("--surface", t.surface); r.setProperty("--text", t.text); r.setProperty("--muted", t.muted);
-      r.setProperty("--navbar-bg", t.navbarBg); r.setProperty("--btn-bg", t.btnBg); r.setProperty("--btn-text", t.btnText); r.setProperty("--footer-bg", t.footerBg);
-      const headingFont = `'${t.fontHeading || "Playfair Display"}', Georgia, serif`;
-      const bodyFont = `'${t.fontBody || "Poppins"}', system-ui, sans-serif`;
-      const navFont = `'${t.fontNav || "Poppins"}', system-ui, sans-serif`;
-      r.setProperty("--font-heading", headingFont); r.setProperty("--font-body", bodyFont); r.setProperty("--font-nav", navFont);
-      document.body.style.fontFamily = bodyFont;
-      document.querySelectorAll("h1, h2, h3, .font-heading").forEach(el => { el.style.fontFamily = headingFont; });
-      document.querySelectorAll("nav, .font-nav").forEach(el => { el.style.fontFamily = navFont; });
-      const wave = document.getElementById("hero-wave-path");
-      if (wave) wave.setAttribute("fill", t.bg);
-      document.body.classList.toggle("anim-on", t.anim !== false);
-    }
-    function recordVisitor() {
-      const today = new Intl.DateTimeFormat("en-CA", { timeZone: "Asia/Jakarta" }).format(new Date());
-      if (db.stats.lastDate !== today) { db.stats.todayVisits = 0; db.stats.lastDate = today; }
-      db.stats.totalVisits = (db.stats.totalVisits || 0) + 1;
-      db.stats.todayVisits = (db.stats.todayVisits || 0) + 1;
-      if (!sessionStorage.getItem("mts_unique_session")) {
-        db.stats.uniqueVisitors = (db.stats.uniqueVisitors || 0) + 1;
-        sessionStorage.setItem("mts_unique_session", "1");
-      }
-      saveData();
-    }
+
     function applyFavicon() {
       const fav = document.getElementById("site-favicon");
-      const href = db.site.favicon || db.site.logo;
-      if (fav && href) fav.href = href;
+      const fallback = svgPlaceholder("DU", "#064e3b", "#047857");
+      if (fav) fav.href = db?.site?.favicon || db?.site?.logo || fallback;
     }
 
-    function renderAll() {
-      document.getElementById("running-announcement").textContent = db.site.announcement;
-      document.getElementById("hdr-logo").src = db.site.logo;
+    function syncBrandingAssets() {
+      const fallback = svgPlaceholder("DU", "#064e3b", "#047857");
+      if (!db.site) db.site = { ...DEFAULT_DATA.site };
+      if (!db.site.logo || typeof db.site.logo !== "string" || !db.site.logo.trim()) {
+        db.site.logo = fallback;
+      }
+      const logoSrc = db.site.logo;
+      const hdrLogo = document.getElementById("hdr-logo");
+      if (hdrLogo) {
+        hdrLogo.onerror = () => { hdrLogo.onerror = null; hdrLogo.src = fallback; };
+        hdrLogo.src = logoSrc;
+      }
       const loaderLogo = document.getElementById("loader-logo");
-      if (loaderLogo && db.site.logo) loaderLogo.src = db.site.logo;
-      const ppdbHdrIcon = document.getElementById("hdr-ppdb-icon");
-      if (ppdbHdrIcon) ppdbHdrIcon.innerHTML = icon3dSvg("ppdb");
-      const adminHdrIcon = document.getElementById("hdr-admin-icon");
-      if (adminHdrIcon) adminHdrIcon.innerHTML = icon3dSvg("admin");
+      const loaderFallback = document.getElementById("loader-fallback");
+      if (loaderLogo) {
+        loaderLogo.onerror = () => {
+          loaderLogo.style.display = "none";
+          if (loaderFallback) loaderFallback.style.display = "flex";
+        };
+        loaderLogo.style.display = "block";
+        loaderLogo.src = logoSrc;
+        if (loaderFallback) loaderFallback.style.display = "none";
+      }
       applyFavicon();
-      document.getElementById("hdr-name").textContent = db.site.name;
-      document.getElementById("hdr-slogan").textContent = db.site.slogan;
-      document.getElementById("ftr-name").textContent = db.site.name;
-      document.getElementById("ftr-copy-name").textContent = db.site.name;
-      document.getElementById("ftr-address").textContent = db.site.address;
-      document.getElementById("ftr-phone").textContent = db.site.phone;
-      document.getElementById("ftr-year").textContent = new Date().getFullYear();
-      document.getElementById("ftr-total-visitors").textContent = db.stats.totalVisits || 0;
-      document.getElementById("ftr-today-visitors").textContent = db.stats.todayVisits || 0;
-
-      const slide = db.heroSlides[slideIdx % db.heroSlides.length];
-      document.getElementById("hero-bg-layer").style.backgroundImage = `url("${slide.image}")`;
-      document.getElementById("hero-title").textContent = slide.title;
-      document.getElementById("hero-subtitle").textContent = slide.subtitle;
-      document.getElementById("hero-indicators").innerHTML = db.heroSlides.map((_, i) =>
-        `<button onclick="slideIdx=${i}; renderAll();" class="h-2 rounded-full transition-all ${i === slideIdx % db.heroSlides.length ? 'w-7 bg-amber-400' : 'w-2 bg-white/50'}"></button>`
-      ).join("");
-
-      const palettes = [
-        { bg: "linear-gradient(135deg, #059669, #34d399)", cls: "icon-3d-emerald" },
-        { bg: "linear-gradient(135deg, #d97706, #fbbf24)", cls: "icon-3d-gold" },
-        { bg: "linear-gradient(135deg, #0284c7, #38bdf8)", cls: "icon-3d-sky" },
-        { bg: "linear-gradient(135deg, #0d9488, #a3e635)", cls: "icon-3d-teal" }
-      ];
-      document.getElementById("features-grid").innerHTML = db.features.map((f, idx) => {
-        const p = palettes[idx % palettes.length];
-        return `<div class="card-modern p-4 sm:p-5 text-center space-y-2"><div class="w-14 h-14 sm:w-16 sm:h-16 rounded-2xl mx-auto flex items-center justify-center bg-white border border-slate-200/80 shadow-md">${icon3dSvg(f.icon, "w-11 h-11 sm:w-12 sm:h-12")}</div><h3 class="font-bold text-xs sm:text-sm" style="color: var(--primary);">${f.title}</h3><p class="text-[11px] sm:text-xs" style="color: var(--muted);">${f.desc}</p></div>`;
-      }).join("");
-
-      document.getElementById("hm-photo").src = db.headmaster.photo;
-      document.getElementById("hm-name").textContent = db.headmaster.name;
-      document.getElementById("hm-role").textContent = db.headmaster.role;
-      document.getElementById("hm-message").textContent = db.headmaster.message;
-
-      const progHTML = db.programs.map((p, idx) => {
-        const pal = palettes[idx % palettes.length];
-        return `<div class="card-modern p-6 text-center space-y-3"><div class="w-16 h-16 rounded-2xl mx-auto flex items-center justify-center bg-white border border-slate-200/80 shadow-md">${icon3dSvg(p.icon, "w-12 h-12")}</div><h3 class="font-bold text-lg" style="color: var(--primary);">${p.title}</h3><p class="text-sm" style="color: var(--muted);">${p.desc}</p></div>`;
-      }).join("");
-      document.getElementById("programs-grid").innerHTML = progHTML;
-      document.getElementById("programs-page-grid").innerHTML = progHTML;
-
-      const latestBox = document.getElementById("news-latest-grid");
-      if (db.news.length > 0) {
-        const featured = db.news[0];
-        const others = db.news.slice(1);
-        const featuredHTML = `
-          <article class="md:col-span-7 card-modern overflow-hidden flex flex-col">
-            <img src="${featured.image}" class="w-full h-64 sm:h-72 object-cover" />
-            <div class="p-6 flex flex-col flex-1 space-y-2.5">
-              <div class="flex justify-between text-xs font-semibold"><span style="color: var(--secondary);">${featured.category}</span><span style="color: var(--muted);">${featured.date}</span></div>
-              <h3 class="font-bold text-xl leading-snug" style="color: var(--primary);">${featured.title}</h3>
-              <p class="text-sm line-clamp-3 flex-1" style="color: var(--muted);">${featured.content}</p>
-              <button onclick="openNewsDetail(${featured.id})" class="text-xs font-bold inline-flex items-center gap-1 pt-2" style="color: var(--primary);">Baca Selengkapnya <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i></button>
-            </div>
-          </article>`;
-        const othersHTML = others.length
-          ? `<div class="md:col-span-5 flex flex-col gap-4">${others.map(n => `
-              <article onclick="openNewsDetail(${n.id})" class="card-modern p-3 flex gap-3 cursor-pointer items-center">
-                <img src="${n.image}" class="w-24 h-20 object-cover rounded-xl shrink-0" />
-                <div class="min-w-0 flex-1 space-y-1">
-                  <div class="text-[10px] font-bold flex items-center justify-between gap-2"><span style="color: var(--secondary);">${n.category}</span><span style="color: var(--muted);">${n.date}</span></div>
-                  <h4 class="font-bold text-xs sm:text-sm leading-snug line-clamp-2" style="color: var(--primary);">${n.title}</h4>
-                  <span class="text-[11px] font-semibold inline-flex items-center gap-1" style="color: var(--primary);">Baca <i data-lucide="arrow-right" class="w-3 h-3"></i></span>
-                </div>
-              </article>`).join("")}</div>`
-          : "";
-        latestBox.innerHTML = featuredHTML + othersHTML;
-      } else {
-        latestBox.innerHTML = `<div class="md:col-span-12 card-modern p-8 text-center text-sm" style="color: var(--muted);">Belum ada berita yang dipublikasikan.</div>`;
-      }
-
-      const popular = [...db.news].sort((a, b) => (b.views || 0) - (a.views || 0));
-      document.getElementById("news-popular-list").innerHTML = popular.map((n, i) => `
-        <div onclick="openNewsDetail(${n.id})" class="flex items-start gap-3 cursor-pointer p-2 rounded-xl hover:bg-emerald-50/60 transition">
-          <span class="w-7 h-7 rounded-lg shrink-0 flex items-center justify-center font-bold text-xs text-white" style="background: var(--primary);">${i + 1}</span>
-          <div><div class="text-xs font-bold leading-snug" style="color: var(--primary);">${n.title}</div><div class="text-[11px]" style="color: var(--muted);">${n.views || 0} dibaca • ${n.date}</div></div>
-        </div>`).join("");
-
-      const poster = getActivePPDBPoster();
-      document.getElementById("home-ppdb-poster").src = poster;
-      document.getElementById("ppdb-page-poster").src = poster;
-      document.getElementById("home-ppdb-year").textContent = db.ppdb.year;
-      document.getElementById("home-ppdb-schedule").textContent = db.ppdb.schedule;
-      document.getElementById("home-ppdb-reg-btn").href = db.ppdb.registerUrl || "#";
-      document.getElementById("ppdb-page-schedule").textContent = db.ppdb.schedule;
-      document.getElementById("ppdb-page-req").textContent = db.ppdb.requirements;
-      document.getElementById("ppdb-page-flow").textContent = db.ppdb.flow;
-      document.getElementById("ppdb-page-btn").href = db.ppdb.registerUrl || "#";
-
-      const cats = ["Semua", ...new Set(db.gallery.map(g => g.category))];
-      document.getElementById("gallery-filters").innerHTML = cats.map(c => `<button onclick="galFilter='${c}'; renderAll();" class="px-4 py-1.5 rounded-full text-xs font-semibold transition ${galFilter === c ? 'btn-primary' : 'card-modern'}">${c}</button>`).join("");
-      const gList = galFilter === "Semua" ? db.gallery : db.gallery.filter(g => g.category === galFilter);
-      document.getElementById("gallery-masonry").innerHTML = gList.map(g => `<div class="masonry-item card-modern overflow-hidden cursor-pointer" onclick="openLightbox('${encodeURIComponent(g.image)}', decodeURIComponent('${encodeURIComponent(g.caption)}'))"><img src="${g.image}" class="w-full object-cover" /><div class="p-3 flex justify-between items-center text-xs"><span class="font-semibold" style="color: var(--primary);">${g.caption}</span><span class="font-bold" style="color: var(--accent);">${g.category}</span></div></div>`).join("");
-
-      document.getElementById("prof-history").textContent = db.profile.history;
-      document.getElementById("prof-visimisi").textContent = db.profile.visimisi;
-      document.getElementById("prof-identity").textContent = db.profile.identity;
-      document.getElementById("prof-facilities").textContent = db.profile.facilities;
-      if (activeProfileTopic) selectProfileTopic(activeProfileTopic);
-      document.getElementById("kesiswaan-desc").textContent = db.profile.kesiswaan;
-
-      document.getElementById("social-fb-name").textContent = db.site.fbName || db.site.name;
-      document.getElementById("social-fb-link").href = db.site.fbUrl || "#";
-      document.getElementById("social-ig-name").textContent = db.site.igName || db.site.igHandle || "@mtsdu_duri";
-      document.getElementById("social-ig-link").href = db.site.igUrl || (db.site.igHandle ? `https://instagram.com/${String(db.site.igHandle).replace(/^@/, "")}` : "#");
-      const rawPhone = (db.site.phone || "").trim();
-      const digitsPhone = rawPhone.replace(/\D/g, "");
-      const waPhone = digitsPhone.startsWith("0") ? "62" + digitsPhone.slice(1) : digitsPhone;
-      const phoneTextEl = document.getElementById("contact-phone-text");
-      const phoneLinkEl = document.getElementById("contact-phone-link");
-      if (phoneTextEl) phoneTextEl.textContent = rawPhone || "-";
-      if (phoneLinkEl) phoneLinkEl.href = waPhone ? `https://wa.me/${waPhone}` : (digitsPhone ? `tel:${digitsPhone}` : "#");
-      document.getElementById("map-address").textContent = db.site.address;
-      document.getElementById("map-external-btn").href = db.site.mapsPlaceUrl || `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(db.site.mapsQuery || db.site.address)}`;
-      document.getElementById("gmap-iframe").src = `https://maps.google.com/maps?q=${encodeURIComponent(db.site.mapsQuery || db.site.address)}&t=k&z=18&ie=UTF8&iwloc=&output=embed`;
-
-      const teachers = db.teachers || [];
-      const countEl = document.getElementById("teachers-count");
-      if (countEl) countEl.textContent = `Total ${teachers.length} guru & tenaga pendidik terdaftar.`;
-      const teachersGrid = document.getElementById("teachers-grid");
-      if (teachersGrid) {
-        teachersGrid.innerHTML = teachers.length
-          ? teachers.map(t => `<div class="card-modern overflow-hidden text-center"><img src="${t.photo}" alt="${t.name}" class="w-full h-56 object-cover object-top cursor-pointer" onclick="openLightbox('${encodeURIComponent(t.photo)}', decodeURIComponent('${encodeURIComponent(t.name + ' — ' + t.role)}'))" /><div class="p-4 space-y-1"><h3 class="font-bold text-base break-words" style="color: var(--primary);">${t.name}</h3><p class="text-xs font-medium" style="color: var(--muted);">${t.role}</p></div></div>`).join("")
-          : `<div class="col-span-full card-modern p-8 text-center text-sm" style="color: var(--muted);">Belum ada data profil guru. Tambahkan melalui Dashboard Admin.</div>`;
-      }
-      const homeTeachers = document.getElementById("home-teachers-grid");
-      if (homeTeachers) {
-        const marqueeItems = teachers.length ? [...teachers, ...teachers] : [];
-        homeTeachers.innerHTML = marqueeItems.length
-          ? marqueeItems.map(t => `<div class="card-modern overflow-hidden text-center w-56 sm:w-64 shrink-0"><img src="${t.photo}" alt="${t.name}" class="w-full h-48 sm:h-52 object-cover object-top cursor-pointer" onclick="openLightbox('${encodeURIComponent(t.photo)}', decodeURIComponent('${encodeURIComponent(t.name + ' — ' + t.role)}'))" /><div class="p-4 space-y-1"><h3 class="font-bold text-sm break-words" style="color: var(--primary);">${t.name}</h3><p class="text-xs font-medium" style="color: var(--muted);">${t.role}</p></div></div>`).join("")
-          : `<div class="card-modern p-6 text-center text-sm w-full" style="color: var(--muted);">Belum ada data profil guru.</div>`;
-      }
-
-      if (window.lucide) lucide.createIcons();
     }
 
-    function openHeadmasterModal() {
-      document.getElementById("hm-modal-photo").src = db.headmaster.photo;
-      document.getElementById("hm-modal-name").textContent = db.headmaster.name;
-      document.getElementById("hm-modal-role").textContent = db.headmaster.role;
-      document.getElementById("hm-modal-message").textContent = db.headmaster.message;
-      const m = document.getElementById("hm-modal");
-      m.classList.remove("hidden");
-      m.classList.add("flex");
-      if (window.lucide) lucide.createIcons();
-    }
-    function closeHeadmasterModal() {
-      const m = document.getElementById("hm-modal");
-      m.classList.add("hidden");
-      m.classList.remove("flex");
-    }
-
-    function selectProfileTopic(topic) {
-      activeProfileTopic = topic;
-      const map = {
-        history: { title: "Sejarah Madrasah", text: db.profile.history || "" },
-        visimisi: { title: "Visi & Misi", text: db.profile.visimisi || "" },
-        identity: { title: "Identitas Madrasah", text: db.profile.identity || "" },
-        facilities: { title: "Sarana & Prasarana", text: db.profile.facilities || "" }
-      };
-      ["history", "visimisi", "identity", "facilities"].forEach(k => {
-        const btn = document.getElementById("prof-tab-" + k);
-        if (!btn) return;
-        const isActive = k === topic;
-        btn.style.borderColor = isActive ? "var(--accent)" : "rgba(6, 78, 59, 0.12)";
-        btn.style.background = isActive ? "rgba(16, 185, 129, 0.08)" : "var(--surface)";
-      });
-      const panel = document.getElementById("prof-detail-panel");
-      if (!topic || !map[topic]) {
-        panel?.classList.add("hidden");
-        return;
-      }
-      document.getElementById("prof-detail-title").textContent = map[topic].title;
-      document.getElementById("prof-detail-body").textContent = map[topic].text;
-      panel?.classList.remove("hidden");
-    }
-
-    function showPage(page, sectionId = null) {
-      ["beranda", "profil", "guru", "program", "kesiswaan", "ppdb"].forEach(p => {
-        document.getElementById("page-" + p).classList.toggle("hidden", p !== page);
-      });
-      if (page === "profil") selectProfileTopic(null);
-      if (sectionId) {
-        requestAnimationFrame(() => {
-          const target = document.getElementById(sectionId);
-          if (target) { target.scrollIntoView({ behavior: "smooth", block: "start" }); return; }
-          window.scrollTo({ top: 0, behavior: "smooth" });
+    function updateClockWIB() {
+      const now = new Date();
+      const dateEl = document.getElementById("live-date");
+      const clockEl = document.getElementById("live-clock");
+      if (dateEl) {
+        dateEl.textContent = now.toLocaleDateString("id-ID", {
+          timeZone: "Asia/Jakarta",
+          weekday: "short", day: "2-digit", month: "short", year: "numeric"
         });
-        return;
       }
-      window.scrollTo({ top: 0, behavior: "smooth" });
+      if (clockEl) {
+        clockEl.textContent = now.toLocaleTimeString("id-ID", {
+          timeZone: "Asia/Jakarta",
+          hour: "2-digit", minute: "2-digit", second: "2-digit"
+        });
+      }
     }
-    function openLightbox(src, cap) { document.getElementById("lb-img").src = decodeURIComponent(src || ""); document.getElementById("lb-cap").textContent = decodeURIComponent(cap || ""); const el = document.getElementById("lightbox"); el.classList.remove("hidden"); el.classList.add("flex"); }
-    function closeLightbox() { const el = document.getElementById("lightbox"); el.classList.add("hidden"); el.classList.remove("flex"); }
-    function openNewsDetail(id) {
-      const n = db.news.find(x => x.id === id); if (!n) return;
-      n.views = (n.views || 0) + 1; saveData(); renderAll();
-      document.getElementById("nm-cat").textContent = n.category; document.getElementById("nm-title").textContent = n.title;
-      document.getElementById("nm-meta").textContent = `${n.author} • ${n.date} • ${n.views} dibaca`;
-      document.getElementById("nm-img").src = n.image; document.getElementById("nm-body").textContent = n.content;
-      const m = document.getElementById("news-modal"); m.classList.remove("hidden"); m.classList.add("flex");
-    }
-    function openAllNewsModal() { document.getElementById("berita").scrollIntoView({ behavior: "smooth" }); }
-    function handleGlobalSearch(q) {
-      const box = document.getElementById("search-results-box");
-      const list = document.getElementById("search-results-list");
-      const query = String(q || "").trim().toLowerCase();
-      if (!query) { box.classList.add("hidden"); return; }
-      const hits = db.news.filter(n => n.title.toLowerCase().includes(query) || n.content.toLowerCase().includes(query) || n.category.toLowerCase().includes(query));
-      list.innerHTML = hits.length
-        ? hits.map(n => `<button onclick="openNewsDetail(${n.id})" class="block w-full text-left p-2.5 rounded-xl hover:bg-emerald-50"><span class="font-bold text-emerald-900">${n.title}</span> <span class="text-xs text-gray-500">(${n.date})</span></button>`).join("")
-        : `<p class="text-gray-500">Tidak ada berita yang cocok dengan "${q}".</p>`;
-      box.classList.remove("hidden");
-    }
-    function submitContactMsg(e) {
-      e.preventDefault();
-      const name = document.getElementById("c-name").value.trim();
-      const email = document.getElementById("c-email").value.trim();
-      const subject = document.getElementById("c-subject").value.trim();
-      const body = document.getElementById("c-body").value.trim();
-      if (!name || !email || !subject || !body) { toast("Lengkapi semua kolom pesan.", true); return; }
-      db.messages.unshift({ name, email, subject, body, date: new Date().toISOString().slice(0, 10) });
+
+    function recordVisitor() {
+      const today = new Date().toLocaleDateString("en-CA", { timeZone: "Asia/Jakarta" });
+      db.stats = db.stats || { totalVisits: 0, todayVisits: 0, uniqueVisitors: 0, lastDate: "" };
+      if (db.stats.lastDate !== today) {
+        db.stats.todayVisits = 0;
+        db.stats.lastDate = today;
+      }
+      db.stats.totalVisits = (db.stats.totalVisits || 0) + 1;
+      db.stats.todayVisits = (db.stats.todayVisits || 0) + 1;
+      if (!sessionStorage.getItem("mts_uniq_seen")) {
+        sessionStorage.setItem("mts_uniq_seen", "1");
+        db.stats.uniqueVisitors = (db.stats.uniqueVisitors || 0) + 1;
+      }
       saveData();
-      e.target.reset();
-      toast("Pesan berhasil dikirim ke admin madrasah!");
     }
-    function handlePPDBRegisterClick(e) {
-      if (db.ppdb?.active === false) {
-        if (e) e.preventDefault();
-        toast(db.ppdb?.closedMessage || "Mohon maaf, pendaftaran PPDB saat ini sudah ditutup atau kuota telah terpenuhi.", true);
-        return false;
-      }
-      const url = (db.ppdb?.registerUrl || "").trim();
-      if (!url || url === "#") {
-        if (e) e.preventDefault();
-        openPPDBModal();
-        return false;
-      }
-      return true;
-    }
-    function openPPDBModal() {
-      const m = document.getElementById("ppdb-modal");
-      if (!m) return;
-      m.classList.remove("hidden");
-      m.classList.add("flex");
-      if (window.lucide) lucide.createIcons();
-    }
-    function closePPDBModal() {
-      const m = document.getElementById("ppdb-modal");
-      if (!m) return;
-      m.classList.add("hidden");
-      m.classList.remove("flex");
-    }
-    function submitPPDBRegistration(e) {
-      e.preventDefault();
-      const name = document.getElementById("ppdb-name")?.value.trim();
-      const school = document.getElementById("ppdb-school")?.value.trim();
-      const wa = document.getElementById("ppdb-wa")?.value.trim();
-      const note = document.getElementById("ppdb-note")?.value.trim() || "";
-      if (!name || !school || !wa) {
-        toast("Lengkapi nama, asal sekolah, dan nomor WhatsApp.", true);
-        return;
-      }
-      db.ppdbRegistrations = Array.isArray(db.ppdbRegistrations) ? db.ppdbRegistrations : [];
-      db.ppdbRegistrations.unshift({
-        name,
-        school,
-        wa,
-        note,
-        year: db.ppdb?.year || "",
-        date: new Date().toISOString().slice(0, 10)
+
+    function recordSecurityLog(status, username, detail) {
+      db.securityLogs = Array.isArray(db.securityLogs) ? db.securityLogs : [];
+      db.securityLogs.unshift({
+        status,
+        username: username || "admin",
+        detail: detail || "",
+        device: navigator.userAgent || "Browser",
+        time: new Date().toLocaleString("id-ID", { timeZone: "Asia/Jakarta" })
       });
+      if (db.securityLogs.length > 50) db.securityLogs = db.securityLogs.slice(0, 50);
       saveData();
-      e.target.reset();
-      closePPDBModal();
-      toast("Pendaftaran PPDB berhasil dikirim!");
     }
-    function openAdmin() {
-      const m = document.getElementById("admin-modal");
-      if (!m) return;
-      m.classList.remove("hidden");
-      m.classList.add("flex");
-      syncAdminView();
-    }
+
     function syncAdminView() {
       const loginBox = document.getElementById("adm-login");
-      const workspace = document.getElementById("adm-workspace");
+      const workBox = document.getElementById("adm-workspace");
       const logoutBtn = document.getElementById("adm-logout-btn");
       if (loginBox) loginBox.classList.toggle("hidden", admLogged);
-      if (workspace) workspace.classList.toggle("hidden", !admLogged);
+      if (workBox) workBox.classList.toggle("hidden", !admLogged);
       if (logoutBtn) logoutBtn.classList.toggle("hidden", !admLogged);
-      const statusEl = document.getElementById("adm-login-status");
-      if (statusEl && admLogged) statusEl.textContent = "";
       if (admLogged) admTab("dashboard");
       if (window.lucide) lucide.createIcons();
     }
-    function admLogin() {
-      const statusEl = document.getElementById("adm-login-status");
-      const now = Date.now();
-      const sec = db.securityState || { failedAttempts: 0, lockedUntil: 0 };
-      if (sec.lockedUntil && now < sec.lockedUntil) {
-        const sisaDetik = Math.ceil((sec.lockedUntil - now) / 1000);
-        const msg = `Terlalu banyak percobaan gagal. Coba lagi dalam ${sisaDetik} detik.`;
-        if (statusEl) statusEl.textContent = msg;
-        toast(msg, true);
-        return;
-      }
 
+    function openAdmin() {
+      const modal = document.getElementById("admin-modal");
+      if (!modal) return;
+      modal.classList.remove("hidden");
+      modal.classList.add("flex");
+      const st = document.getElementById("adm-login-status");
+      if (st) st.textContent = "";
+      syncAdminView();
+    }
+
+    function admLogin() {
       const u = (document.getElementById("adm-user")?.value || "").trim();
-      const p = (document.getElementById("adm-pass")?.value || "").trim();
-      if (!u || !p) {
-        const msg = "Isi username dan password terlebih dahulu.";
-        if (statusEl) statusEl.textContent = msg;
-        toast(msg, true);
+      const p = document.getElementById("adm-pass")?.value || "";
+      const st = document.getElementById("adm-login-status");
+      const now = Date.now();
+      if ((db.securityState?.lockedUntil || 0) > now) {
+        const sisa = Math.ceil((db.securityState.lockedUntil - now) / 1000);
+        if (st) st.textContent = `Terlalu banyak percobaan. Coba lagi ${sisa} detik.`;
         return;
       }
       if (u === db.adminAuth.username && p === db.adminAuth.password) {
         db.securityState = { failedAttempts: 0, lockedUntil: 0 };
-        recordSecurityLog("SUCCESS", u, "Login berhasil ke Dashboard Admin");
-        if (statusEl) statusEl.textContent = "";
         admLogged = true;
+        if (st) st.textContent = "";
+        recordSecurityLog("SUCCESS", u, "Login berhasil");
         syncAdminView();
-        toast("Berhasil masuk ke Dashboard Admin.");
+        toast("Selamat datang di Dashboard Admin!");
       } else {
-        const nextFail = (sec.failedAttempts || 0) + 1;
-        const lockMs = nextFail >= 5 ? 5 * 60 * 1000 : 0;
+        const fails = (db.securityState?.failedAttempts || 0) + 1;
         db.securityState = {
-          failedAttempts: nextFail,
-          lockedUntil: lockMs ? now + lockMs : 0
+          failedAttempts: fails,
+          lockedUntil: fails >= 5 ? now + 60000 : 0
         };
-        recordSecurityLog(
-          "FAILED",
-          u,
-          lockMs
-            ? `Percobaan gagal ke-${nextFail} (lockout 5 menit aktif)`
-            : `Percobaan login gagal ke-${nextFail}`
-        );
-        const msg = lockMs
-          ? "5x gagal login! Akses dikunci sementara selama 5 menit."
-          : `Username atau password salah (${nextFail}/5).`;
-        if (statusEl) statusEl.textContent = msg;
-        toast(msg, true);
+        recordSecurityLog("FAILED", u || "(kosong)", `Percobaan login gagal ke-${fails}`);
+        if (st) st.textContent = fails >= 5 ? "Akun dikunci 60 detik." : "Username atau password salah.";
       }
     }
+
     function admLogout() {
-      recordSecurityLog("LOGOUT", db.adminAuth.username, "Keluar dari sesi Dashboard Admin");
       admLogged = false;
+      recordSecurityLog("LOGOUT", db.adminAuth?.username || "admin", "Keluar dari dashboard");
       syncAdminView();
-      toast("Anda telah keluar.");
+      toast("Anda telah keluar dari Dashboard Admin.");
     }
+
     function toggleAdminPass() {
       const inp = document.getElementById("adm-pass");
-      const icon = document.getElementById("adm-pass-eye");
       if (!inp) return;
-      const isHidden = inp.type === "password";
-      inp.type = isHidden ? "text" : "password";
-      if (icon) icon.setAttribute("data-lucide", isHidden ? "eye-off" : "eye");
-      if (window.lucide) lucide.createIcons();
+      inp.type = inp.type === "password" ? "text" : "password";
     }
 
     function admTab(tab) {
-      const tabs = ["dashboard", "identity", "profile", "headmaster", "hero", "news", "ppdb", "gallery", "teachers", "theme", "integrations", "security", "messages", "ppdb_regs"];
-      document.querySelectorAll("#admin-modal .adm-nav").forEach((btn, idx) => {
-        const active = tabs[idx] === tab;
-        btn.classList.toggle("bg-emerald-900", active);
-        btn.classList.toggle("text-white", active);
-      });
-      const el = document.getElementById("adm-content");
-
+      const box = document.getElementById("adm-content");
+      if (!box) return;
       if (tab === "dashboard") {
-        el.innerHTML = `<h3 class="font-bold text-xl">Statistik Pengunjung</h3><div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-4"><div class="bg-white p-5 rounded-2xl border"><div class="text-xs text-gray-500">Total</div><div class="text-3xl font-bold text-emerald-800">${db.stats.totalVisits}</div></div><div class="bg-white p-5 rounded-2xl border"><div class="text-xs text-gray-500">Hari Ini</div><div class="text-3xl font-bold text-amber-600">${db.stats.todayVisits}</div></div><div class="bg-white p-5 rounded-2xl border"><div class="text-xs text-gray-500">Unik</div><div class="text-3xl font-bold text-emerald-700">${db.stats.uniqueVisitors}</div></div><div class="bg-white p-5 rounded-2xl border"><div class="text-xs text-gray-500">Pesan</div><div class="text-3xl font-bold text-slate-800">${db.messages.length}</div></div></div>`;
-      } else if (tab === "identity") {
-        const favPreview = db.site.favicon || db.site.logo;
-        el.innerHTML = `
-          <h3 class="font-bold text-xl">Identitas Madrasah</h3>
-          <div class="grid sm:grid-cols-2 gap-4 bg-white p-5 rounded-2xl border">
-            <div><label class="text-xs font-semibold">Nama</label><input id="ad-name" class="adm-input" value="${db.site.name}"></div>
-            <div><label class="text-xs font-semibold">Slogan</label><input id="ad-slogan" class="adm-input" value="${db.site.slogan}"></div>
-            <div class="sm:col-span-2"><label class="text-xs font-semibold">Pengumuman</label><input id="ad-ann" class="adm-input" value="${db.site.announcement}"></div>
-            <div class="p-4 rounded-xl border bg-slate-50 space-y-2">
-              <label class="text-xs font-semibold block">Logo Resmi Madrasah</label>
-              <div class="flex items-center gap-3">
-                <img id="ad-logo-prev" src="${db.site.logo}" class="w-12 h-12 rounded-xl object-contain bg-white border p-1" />
-                <input type="file" accept="image/*" onchange="readFile(this, src => { db.site.logo = src; document.getElementById('ad-logo-prev').src = src; if(!db.site.favicon){ document.getElementById('ad-fav-prev').src = src; } }, 400, 0.8)" class="adm-input" />
-              </div>
-            </div>
-            <div class="p-4 rounded-xl border bg-slate-50 space-y-2">
-              <div class="flex items-center justify-between">
-                <label class="text-xs font-semibold">Favicon Website</label>
-                <button type="button" onclick="db.site.favicon=''; applyFavicon(); document.getElementById('ad-fav-prev').src=db.site.logo; toast('Favicon direset ke logo resmi');" class="text-[11px] font-bold text-emerald-700 hover:underline">Reset</button>
-              </div>
-              <div class="flex items-center gap-3">
-                <img id="ad-fav-prev" src="${favPreview}" class="w-10 h-10 rounded-lg object-contain bg-white border p-1" />
-                <input type="file" accept="image/png,image/x-icon,image/svg+xml,image/webp,image/*" onchange="readFile(this, src => { db.site.favicon = src; document.getElementById('ad-fav-prev').src = src; applyFavicon(); toast('Favicon dimuat, klik Simpan.'); }, 128, 0.8)" class="adm-input" />
-              </div>
-            </div>
-          </div>
-          <button onclick="db.site.name=document.getElementById('ad-name').value.trim(); db.site.slogan=document.getElementById('ad-slogan').value.trim(); db.site.announcement=document.getElementById('ad-ann').value.trim(); applyFavicon(); saveData(); renderAll(); toast('Identitas & Favicon disimpan!');" class="btn-primary px-6 py-2.5 text-sm">Simpan</button>`;
-      } else if (tab === "profile") {
-        el.innerHTML = `
-          <h3 class="font-bold text-xl">Profil Madrasah</h3>
-          <div class="bg-white p-5 rounded-2xl border space-y-4">
-            <div><label class="text-xs font-semibold">Sejarah Madrasah</label><textarea id="ad-pr-history" rows="4" class="adm-input">${db.profile.history || ""}</textarea></div>
-            <div><label class="text-xs font-semibold">Visi & Misi</label><textarea id="ad-pr-visimisi" rows="4" class="adm-input">${db.profile.visimisi || ""}</textarea></div>
-            <div class="grid sm:grid-cols-2 gap-4">
-              <div><label class="text-xs font-semibold">Identitas Madrasah</label><textarea id="ad-pr-identity" rows="3" class="adm-input">${db.profile.identity || ""}</textarea></div>
-              <div><label class="text-xs font-semibold">Sarana & Prasarana</label><textarea id="ad-pr-facilities" rows="3" class="adm-input">${db.profile.facilities || ""}</textarea></div>
-            </div>
-            <div><label class="text-xs font-semibold">Kesiswaan</label><textarea id="ad-pr-kesiswaan" rows="3" class="adm-input">${db.profile.kesiswaan || ""}</textarea></div>
-            <button onclick="db.profile.history=document.getElementById('ad-pr-history').value.trim(); db.profile.visimisi=document.getElementById('ad-pr-visimisi').value.trim(); db.profile.identity=document.getElementById('ad-pr-identity').value.trim(); db.profile.facilities=document.getElementById('ad-pr-facilities').value.trim(); db.profile.kesiswaan=document.getElementById('ad-pr-kesiswaan').value.trim(); saveData(); renderAll(); toast('Profil Madrasah disimpan!');" class="btn-primary px-6 py-2.5 text-sm">Simpan</button>
-          </div>`;
-      } else if (tab === "headmaster") {
-        el.innerHTML = `
-          <h3 class="font-bold text-xl">Kepala Madrasah</h3>
-          <div class="bg-white p-5 rounded-2xl border space-y-4">
-            <div class="flex flex-col sm:flex-row items-center gap-4">
-              <img id="ad-hm-prev" src="${db.headmaster.photo}" class="w-24 h-28 object-cover rounded-xl border" />
-              <div class="space-y-2 flex-1 w-full">
-                <label class="text-xs font-semibold">Ganti Foto Kepala Madrasah</label>
-                <input type="file" accept="image/*" onchange="readFile(this, src => { db.headmaster.photo = src; document.getElementById('ad-hm-prev').src = src; }, 600, 0.72)" class="adm-input" />
-              </div>
-            </div>
-            <div class="grid sm:grid-cols-2 gap-4">
-              <div><label class="text-xs font-semibold">Nama & Gelar</label><input id="ad-hm-name" class="adm-input" value="${db.headmaster.name}"></div>
-              <div><label class="text-xs font-semibold">Jabatan</label><input id="ad-hm-role" class="adm-input" value="${db.headmaster.role}"></div>
-            </div>
-            <div><label class="text-xs font-semibold">Sambutan</label><textarea id="ad-hm-msg" rows="5" class="adm-input">${db.headmaster.message}</textarea></div>
-            <button onclick="db.headmaster.name=document.getElementById('ad-hm-name').value.trim(); db.headmaster.role=document.getElementById('ad-hm-role').value.trim(); db.headmaster.message=document.getElementById('ad-hm-msg').value.trim(); saveData(); renderAll(); toast('Sambutan Kepala Madrasah disimpan!');" class="btn-primary px-6 py-2.5 text-sm">Simpan</button>
-          </div>`;
-      } else if (tab === "hero") {
-        if (!db.heroSlides[1]) db.heroSlides.push({ title: "Ilmu, Akhlak, Prestasi", subtitle: "Lingkungan belajar nyaman, ramah anak, dan terintegrasi teknologi digital.", image: svgPlaceholder("Kegiatan Belajar Mengajar", "#053b2c", "#d4af37") });
-        el.innerHTML = `
-          <h3 class="font-bold text-xl">Banner (2 Slide) & Keunggulan</h3>
-          <div class="bg-white p-5 rounded-2xl border space-y-5">
-            ${[0, 1].map(i => `
-              <div class="p-4 rounded-xl border bg-slate-50 space-y-3">
-                <div class="text-xs font-bold uppercase text-emerald-800">Slide Banner ${i + 1}</div>
-                <div class="flex flex-col sm:flex-row gap-4 items-start">
-                  <img id="ad-h-prev-${i}" src="${db.heroSlides[i]?.image || ''}" class="w-full sm:w-44 h-24 object-cover rounded-xl border bg-white shrink-0" />
-                  <div class="grid sm:grid-cols-2 gap-3 flex-1 w-full">
-                    <div><label class="text-xs font-semibold">Judul Slide ${i + 1}</label><input id="ad-h-title-${i}" class="adm-input" value="${db.heroSlides[i]?.title || ''}"></div>
-                    <div><label class="text-xs font-semibold">Upload Foto Slide ${i + 1}</label><input type="file" accept="image/*" onchange="readFile(this, src => { db.heroSlides[${i}].image = src; document.getElementById('ad-h-prev-${i}').src = src; toast('Foto slide ${i + 1} dimuat, klik Simpan.'); }, 1200, 0.72)" class="adm-input" /></div>
-                    <div class="sm:col-span-2"><label class="text-xs font-semibold">Subjudul Slide ${i + 1}</label><input id="ad-h-sub-${i}" class="adm-input" value="${db.heroSlides[i]?.subtitle || ''}"></div>
-                  </div>
-                </div>
-              </div>
-            `).join("")}
-            <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-3 pt-2">
-              ${db.features.map((f, i) => `<div class="p-3 rounded-xl border bg-slate-50 space-y-2"><label class="text-[11px] font-bold">Keunggulan ${i+1}</label><input id="ad-f-t-${i}" class="adm-input" value="${f.title}"><input id="ad-f-d-${i}" class="adm-input" value="${f.desc}"></div>`).join("")}
-            </div>
-            <button onclick="[0,1].forEach(i=>{if(db.heroSlides[i]){db.heroSlides[i].title=document.getElementById('ad-h-title-'+i).value.trim(); db.heroSlides[i].subtitle=document.getElementById('ad-h-sub-'+i).value.trim();}}); db.features.forEach((f,i)=>{f.title=document.getElementById('ad-f-t-'+i).value.trim(); f.desc=document.getElementById('ad-f-d-'+i).value.trim();}); saveData(); renderAll(); toast('Banner 2 Slide & Keunggulan disimpan!');" class="btn-primary px-6 py-2.5 text-sm">Simpan</button>
-          </div>`;
-      } else if (tab === "news") {
-        const editing = editingNewsId ? db.news.find(n => n.id === editingNewsId) : null;
-        el.innerHTML = `
-          <h3 class="font-bold text-xl">Kelola Berita</h3>
-          <div class="bg-white p-5 rounded-2xl border space-y-3">
-            <div class="flex items-center justify-between">
-              <div class="text-xs font-bold uppercase text-emerald-800">${editing ? 'Edit Berita' : 'Tambah Berita Baru'}</div>
-              ${editing ? `<button type="button" onclick="editingNewsId=null; admTab('news');" class="text-xs font-semibold text-red-600 hover:underline">Batal Edit</button>` : ''}
-            </div>
-            <div class="grid sm:grid-cols-3 gap-3">
-              <input id="ad-n-title" class="adm-input sm:col-span-2" placeholder="Judul berita" value="${editing ? String(editing.title).replace(/"/g, '&quot;') : ''}">
-              <input id="ad-n-cat" class="adm-input" placeholder="Kategori (mis. Prestasi)" value="${editing ? String(editing.category).replace(/"/g, '&quot;') : ''}">
-            </div>
-            <textarea id="ad-n-body" rows="4" class="adm-input" placeholder="Isi berita...">${editing ? editing.content : ''}</textarea>
-            <div class="flex flex-wrap items-center gap-3">
-              <input id="ad-n-file" type="file" accept="image/*" class="adm-input max-w-xs" />
-              <button onclick="saveNewsFromAdmin()" class="btn-primary px-5 py-2 text-sm">${editing ? 'Simpan Perubahan' : 'Tambah & Simpan'}</button>
-            </div>
-          </div>
-          <div class="space-y-2">
-            ${db.news.map((n,i)=>`<div class="bg-white p-4 rounded-xl border flex items-center justify-between gap-3"><div class="text-sm font-bold">${n.title} <span class="text-xs font-normal text-gray-500">(${n.date})</span></div><div class="flex items-center gap-2 shrink-0"><button onclick="editingNewsId=${n.id}; admTab('news');" class="text-xs px-3 py-1.5 rounded-lg bg-emerald-700 text-white font-semibold">Edit</button><button onclick="if(editingNewsId===${n.id}) editingNewsId=null; db.news.splice(${i},1); saveData(); renderAll(); admTab('news'); toast('Berita dihapus');" class="text-xs px-3 py-1.5 rounded-lg bg-red-600 text-white font-semibold">Hapus</button></div></div>`).join("")}
-          </div>`;
-      } else if (tab === "ppdb") {
-        const isActive = db.ppdb?.active !== false;
-        el.innerHTML = `
-          <h3 class="font-bold text-xl">PPDB & Poster</h3>
-          <div class="bg-white p-5 rounded-2xl border space-y-4">
-            <div class="grid sm:grid-cols-2 gap-4">
-              <div>
-                <label class="text-xs font-semibold">Status Pendaftaran PPDB</label>
-                <select id="ad-p-active" class="adm-input">
-                  <option value="true" ${isActive ? 'selected' : ''}>Aktif (Dibuka)</option>
-                  <option value="false" ${!isActive ? 'selected' : ''}>Tidak Aktif (Ditutup / Kuota Penuh)</option>
-                </select>
-              </div>
-              <div>
-                <label class="text-xs font-semibold">Nomor WhatsApp Panitia PPDB</label>
-                <input id="ad-p-wa" class="adm-input" value="${db.ppdb.waNumber || ''}" placeholder="Contoh: 081234567890">
-              </div>
-            </div>
-            <div><label class="text-xs font-semibold">Pesan Notifikasi Jika Ditutup / Kuota Penuh</label><input id="ad-p-closed-msg" class="adm-input" value="${String(db.ppdb.closedMessage || 'Mohon maaf, pendaftaran PPDB saat ini sudah ditutup atau kuota telah terpenuhi.').replace(/"/g, '&quot;')}"></div>
-            <div class="grid sm:grid-cols-2 gap-4">
-              <div><label class="text-xs font-semibold">Tahun Ajaran</label><input id="ad-p-year" class="adm-input" value="${db.ppdb.year}"></div>
-              <div><label class="text-xs font-semibold">Link Pendaftaran</label><input id="ad-p-url" class="adm-input" value="${db.ppdb.registerUrl}"></div>
-            </div>
-            <div><label class="text-xs font-semibold">Jadwal</label><input id="ad-p-sch" class="adm-input" value="${db.ppdb.schedule}"></div>
-            <div><label class="text-xs font-semibold">Persyaratan</label><textarea id="ad-p-req" rows="3" class="adm-input">${db.ppdb.requirements}</textarea></div>
-            <div><label class="text-xs font-semibold">Alur</label><textarea id="ad-p-flow" rows="3" class="adm-input">${db.ppdb.flow}</textarea></div>
-            <div><label class="text-xs font-semibold">Upload Poster Baru</label><input type="file" accept="image/*" onchange="readFile(this, src => { db.ppdb.posters.unshift(src); posterIdx=0; saveData(); renderAll(); admTab('ppdb'); toast('Poster PPDB diunggah!'); }, 900, 0.7)" class="adm-input" /></div>
-            <button onclick="db.ppdb.active=document.getElementById('ad-p-active').value==='true'; db.ppdb.waNumber=document.getElementById('ad-p-wa').value.trim(); db.ppdb.closedMessage=document.getElementById('ad-p-closed-msg').value.trim(); db.ppdb.year=document.getElementById('ad-p-year').value.trim(); db.ppdb.registerUrl=document.getElementById('ad-p-url').value.trim(); db.ppdb.schedule=document.getElementById('ad-p-sch').value.trim(); db.ppdb.requirements=document.getElementById('ad-p-req').value.trim(); db.ppdb.flow=document.getElementById('ad-p-flow').value.trim(); saveData(); renderAll(); toast('Pengaturan PPDB disimpan!');" class="btn-primary px-6 py-2.5 text-sm">Simpan</button>
-          </div>`;
-      } else if (tab === "gallery") {
-        el.innerHTML = `
-          <h3 class="font-bold text-xl">Galeri Kegiatan</h3>
-          <div class="bg-white p-5 rounded-2xl border space-y-3">
-            <div class="grid sm:grid-cols-3 gap-3">
-              <select id="ad-g-cat" class="adm-input"><option>KBM</option><option>Pramuka</option><option>Keagamaan</option><option>Tahfidz</option><option>Prestasi</option><option>Ekstrakurikuler</option></select>
-              <input id="ad-g-cap" class="adm-input sm:col-span-2" placeholder="Keterangan kegiatan">
-            </div>
-            <div class="flex flex-wrap items-center gap-3">
-              <input id="ad-g-file" type="file" accept="image/*" class="adm-input max-w-xs" />
-              <button onclick="const c=document.getElementById('ad-g-cap').value.trim()||'Dokumentasi Kegiatan'; const cat=document.getElementById('ad-g-cat').value; const inp=document.getElementById('ad-g-file'); if(!inp.files?.[0]){toast('Pilih foto terlebih dahulu',true);return;} readFile(inp,src=>{db.gallery.unshift({category:cat,caption:c,image:src}); saveData(); renderAll(); admTab('gallery'); toast('Foto galeri disimpan!');}, 800, 0.7);" class="btn-primary px-5 py-2 text-sm">Upload & Simpan</button>
-            </div>
-          </div>
-          <div class="grid sm:grid-cols-3 gap-4">
-            ${db.gallery.map((g,i)=>`<div class="bg-white rounded-xl border overflow-hidden"><img src="${g.image}" class="w-full h-32 object-cover"><div class="p-3 space-y-2"><div class="text-xs font-bold">${g.caption} <span class="text-emerald-700">(${g.category})</span></div><div class="flex items-center gap-2"><label class="text-xs px-2.5 py-1 rounded bg-emerald-700 text-white cursor-pointer font-semibold">Upload<input type="file" accept="image/*" class="hidden" onchange="readFile(this,src=>{db.gallery[${i}].image=src;saveData();renderAll();admTab('gallery');toast('Foto kegiatan diperbarui!');}, 800, 0.7)" /></label><button onclick="db.gallery.splice(${i},1); saveData(); renderAll(); admTab('gallery'); toast('Foto dihapus');" class="text-xs px-2.5 py-1 rounded bg-red-600 text-white font-semibold">Hapus</button></div></div></div>`).join("")}
-          </div>`;
-      } else if (tab === "teachers") {
-        el.innerHTML = `
-          <h3 class="font-bold text-xl">Profil Guru & Tenaga Pendidik</h3>
-          <div class="bg-white p-5 rounded-2xl border space-y-3">
-            <div class="grid sm:grid-cols-3 gap-3">
-              <input id="ad-tc-name" class="adm-input" placeholder="Nama Guru & Gelar">
-              <input id="ad-tc-role" class="adm-input" placeholder="Jabatan / Mata Pelajaran">
-              <input id="ad-tc-file" type="file" accept="image/*" class="adm-input" />
-            </div>
-            <button onclick="const n=document.getElementById('ad-tc-name').value.trim(); const r=document.getElementById('ad-tc-role').value.trim()||'Tenaga Pendidik'; if(!n){toast('Nama guru wajib diisi',true);return;} const addT=(img)=>{db.teachers.unshift({name:n,role:r,photo:img||svgPlaceholder('Foto Guru')}); saveData(); renderAll(); admTab('teachers'); toast('Profil guru ditambahkan!');}; const inp=document.getElementById('ad-tc-file'); if(inp.files?.[0]) readFile(inp,addT,500,0.72); else addT('');" class="btn-primary px-5 py-2 text-sm">Tambah & Simpan</button>
-          </div>
-          <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
-            ${(db.teachers||[]).map((t,i)=>`<div class="bg-white rounded-xl border overflow-hidden"><img src="${t.photo}" class="w-full h-40 object-cover"><div class="p-3 space-y-2"><div class="text-sm font-bold">${t.name}</div><div class="text-xs text-gray-500">${t.role}</div><div class="flex items-center gap-2"><label class="text-xs px-2.5 py-1 rounded bg-emerald-700 text-white cursor-pointer font-semibold">Upload Foto<input type="file" accept="image/*" class="hidden" onchange="readFile(this,src=>{db.teachers[${i}].photo=src;saveData();renderAll();admTab('teachers');toast('Foto guru diperbarui!');}, 500, 0.72)" /></label><button onclick="db.teachers.splice(${i},1); saveData(); renderAll(); admTab('teachers'); toast('Profil guru dihapus');" class="text-xs px-2.5 py-1 rounded bg-red-600 text-white font-semibold">Hapus</button></div></div></div>`).join("")}
-          </div>`;
-      } else if (tab === "theme") {
-        el.innerHTML = `
-          <h3 class="font-bold text-xl">Tema & Font</h3>
-          <div class="bg-white p-5 rounded-2xl border space-y-4">
-            <div class="flex flex-wrap gap-2">
-              ${Object.entries(THEME_PRESETS).map(([k,p])=>`<button onclick="db.theme={...THEME_PRESETS['${k}'],fontHeading:db.theme.fontHeading,fontBody:db.theme.fontBody,fontNav:db.theme.fontNav,anim:db.theme.anim}; applyTheme(db.theme); admTab('theme'); toast('Preset ${p.name} diterapkan (Live Preview)');" class="px-3.5 py-2 rounded-xl border text-xs font-bold hover:bg-emerald-50">${p.name}</button>`).join("")}
-            </div>
-            <div class="grid sm:grid-cols-3 gap-4">
-              <div>
-                <label class="text-xs font-semibold">Warna Utama (HEX)</label>
-                <div class="flex items-center gap-2 mt-1">
-                  <input id="ad-t-pri" type="color" class="h-10 w-12 p-1 rounded-lg border cursor-pointer shrink-0" value="${db.theme.primary}" oninput="document.getElementById('ad-t-pri-hex').value=this.value.toUpperCase();">
-                  <input id="ad-t-pri-hex" type="text" maxlength="7" class="adm-input font-mono uppercase" value="${db.theme.primary}" placeholder="#064E3B" oninput="if(/^#[0-9A-Fa-f]{6}$/.test(this.value.trim())) document.getElementById('ad-t-pri').value=this.value.trim();">
-                </div>
-              </div>
-              <div>
-                <label class="text-xs font-semibold">Warna Sekunder (HEX)</label>
-                <div class="flex items-center gap-2 mt-1">
-                  <input id="ad-t-sec" type="color" class="h-10 w-12 p-1 rounded-lg border cursor-pointer shrink-0" value="${db.theme.secondary}" oninput="document.getElementById('ad-t-sec-hex').value=this.value.toUpperCase();">
-                  <input id="ad-t-sec-hex" type="text" maxlength="7" class="adm-input font-mono uppercase" value="${db.theme.secondary}" placeholder="#10B981" oninput="if(/^#[0-9A-Fa-f]{6}$/.test(this.value.trim())) document.getElementById('ad-t-sec').value=this.value.trim();">
-                </div>
-              </div>
-              <div>
-                <label class="text-xs font-semibold">Warna Aksen (HEX)</label>
-                <div class="flex items-center gap-2 mt-1">
-                  <input id="ad-t-acc" type="color" class="h-10 w-12 p-1 rounded-lg border cursor-pointer shrink-0" value="${db.theme.accent}" oninput="document.getElementById('ad-t-acc-hex').value=this.value.toUpperCase();">
-                  <input id="ad-t-acc-hex" type="text" maxlength="7" class="adm-input font-mono uppercase" value="${db.theme.accent}" placeholder="#D4AF37" oninput="if(/^#[0-9A-Fa-f]{6}$/.test(this.value.trim())) document.getElementById('ad-t-acc').value=this.value.trim();">
-                </div>
-              </div>
-              <div><label class="text-xs font-semibold">Font Judul</label><select id="ad-t-fh" class="adm-input">${FONT_OPTIONS.map(f=>`<option ${db.theme.fontHeading===f?'selected':''}>${f}</option>`).join("")}</select></div>
-              <div><label class="text-xs font-semibold">Font Isi</label><select id="ad-t-font" class="adm-input">${FONT_OPTIONS.map(f=>`<option ${db.theme.fontBody===f?'selected':''}>${f}</option>`).join("")}</select></div>
-              <div><label class="text-xs font-semibold">Font Navbar</label><select id="ad-t-fn" class="adm-input">${FONT_OPTIONS.map(f=>`<option ${db.theme.fontNav===f?'selected':''}>${f}</option>`).join("")}</select></div>
-            </div>
-            <div class="flex flex-wrap gap-3">
-              <button onclick="const normHex=(v,fb)=>{const s=String(v||'').trim();return /^#[0-9A-Fa-f]{6}$/.test(s)?s:fb;}; db.theme.primary=normHex(document.getElementById('ad-t-pri-hex').value,document.getElementById('ad-t-pri').value); db.theme.secondary=normHex(document.getElementById('ad-t-sec-hex').value,document.getElementById('ad-t-sec').value); db.theme.accent=normHex(document.getElementById('ad-t-acc-hex').value,document.getElementById('ad-t-acc').value); db.theme.fontHeading=document.getElementById('ad-t-fh').value; db.theme.fontBody=document.getElementById('ad-t-font').value; db.theme.fontNav=document.getElementById('ad-t-fn').value; applyTheme(db.theme); toast('Live preview diperbarui');" class="btn-gold px-5 py-2 text-sm">Live Preview</button>
-              <button onclick="const normHex=(v,fb)=>{const s=String(v||'').trim();return /^#[0-9A-Fa-f]{6}$/.test(s)?s:fb;}; db.theme.primary=normHex(document.getElementById('ad-t-pri-hex').value,document.getElementById('ad-t-pri').value); db.theme.secondary=normHex(document.getElementById('ad-t-sec-hex').value,document.getElementById('ad-t-sec').value); db.theme.accent=normHex(document.getElementById('ad-t-acc-hex').value,document.getElementById('ad-t-acc').value); db.theme.fontHeading=document.getElementById('ad-t-fh').value; db.theme.fontBody=document.getElementById('ad-t-font').value; db.theme.fontNav=document.getElementById('ad-t-fn').value; applyTheme(db.theme); saveData(); renderAll(); toast('Tema disimpan!');" class="btn-primary px-5 py-2 text-sm">Simpan Tema</button>
-              <button onclick="db.theme={...THEME_PRESETS.greenGold,fontHeading:'Playfair Display',fontBody:'Poppins',fontNav:'Poppins',anim:true}; saveData(); applyTheme(db.theme); admTab('theme'); toast('Tema direset');" class="px-4 py-2 rounded-xl border text-xs font-semibold">Reset</button>
-            </div>
-          </div>`;
+        box.innerHTML = `<div class="grid sm:grid-cols-3 gap-4"><div class="bg-white p-4 rounded-2xl border"><div class="text-xs text-slate-500">Total Kunjungan</div><div class="text-2xl font-bold text-emerald-900">${db.stats?.totalVisits || 0}</div></div><div class="bg-white p-4 rounded-2xl border"><div class="text-xs text-slate-500">Berita</div><div class="text-2xl font-bold text-emerald-900">${(db.news || []).length}</div></div><div class="bg-white p-4 rounded-2xl border"><div class="text-xs text-slate-500">Penyimpanan Lokal</div><div class="text-2xl font-bold text-emerald-900">${getStorageUsageKB()} KB</div></div></div>`;
       } else if (tab === "integrations") {
-        el.innerHTML = `
-          <h3 class="font-bold text-xl">Maps, Sosmed, Supabase & Akun Admin</h3>
-          <div class="bg-white p-5 rounded-2xl border space-y-4">
-            <div class="grid sm:grid-cols-2 gap-4">
-              <div><label class="text-xs font-semibold">Alamat</label><input id="ad-s-addr" class="adm-input" value="${db.site.address}"></div>
-              <div><label class="text-xs font-semibold">Kata Kunci / Koordinat Maps (MTs)</label><input id="ad-s-mapq" class="adm-input" value="${db.site.mapsQuery || ''}"></div>
-              <div><label class="text-xs font-semibold">Telepon / WA</label><input id="ad-s-phone" class="adm-input" value="${db.site.phone}"></div>
-              <div><label class="text-xs font-semibold">Nama Facebook</label><input id="ad-s-fb-name" class="adm-input" value="${db.site.fbName || db.site.name || ''}" placeholder="MTs Terpadu Duri Darul Ulum"></div>
-              <div><label class="text-xs font-semibold">URL Facebook</label><input id="ad-s-fb" class="adm-input" value="${db.site.fbUrl || ''}" placeholder="https://facebook.com/..."></div>
-              <div><label class="text-xs font-semibold">Nama Instagram</label><input id="ad-s-ig-name" class="adm-input" value="${db.site.igName || db.site.igHandle || ''}" placeholder="@mtsdu_duri"></div>
-              <div><label class="text-xs font-semibold">URL Instagram</label><input id="ad-s-ig-url" class="adm-input" value="${db.site.igUrl || ''}" placeholder="https://instagram.com/..."></div>
-              <div><label class="text-xs font-semibold">Supabase URL</label><input id="ad-sb-url" class="adm-input" value="${db.supabase?.url || ''}" placeholder="https://xxxx.supabase.co"></div>
-              <div><label class="text-xs font-semibold">Supabase Anon Key</label><input id="ad-sb-key" class="adm-input" value="${db.supabase?.anonKey || ''}" placeholder="eyJ..."></div>
-              <div><label class="text-xs font-semibold">Username Admin</label><input id="ad-adm-user" class="adm-input" value="${db.adminAuth.username}"></div>
-              <div><label class="text-xs font-semibold">Password Admin</label><input id="ad-adm-pass" type="password" class="adm-input" value="${db.adminAuth.password}"></div>
-            </div>
-            <div class="flex flex-wrap gap-3">
-              <button onclick="db.site.address=document.getElementById('ad-s-addr').value.trim(); db.site.mapsQuery=document.getElementById('ad-s-mapq').value.trim()||db.site.address; db.site.phone=document.getElementById('ad-s-phone').value.trim(); db.site.fbName=document.getElementById('ad-s-fb-name').value.trim()||db.site.name; db.site.fbUrl=document.getElementById('ad-s-fb').value.trim(); db.site.igName=document.getElementById('ad-s-ig-name').value.trim(); db.site.igHandle=db.site.igName; db.site.igUrl=document.getElementById('ad-s-ig-url').value.trim(); db.supabase={url:document.getElementById('ad-sb-url').value.trim(),anonKey:document.getElementById('ad-sb-key').value.trim()}; const u=document.getElementById('ad-adm-user').value.trim(); const p=document.getElementById('ad-adm-pass').value.trim(); if(u&&p){db.adminAuth.username=u;db.adminAuth.password=p;} saveData(); renderAll(); toast('Integrasi & akun admin disimpan!');" class="btn-primary px-6 py-2.5 text-sm">Simpan</button>
-              <button onclick="const csv='Metric,Value\\nTotal Visits,'+(db.stats.totalVisits||0)+'\\nToday Visits,'+(db.stats.todayVisits||0)+'\\nUnique Visitors,'+(db.stats.uniqueVisitors||0); const a=document.createElement('a'); a.href='data:text/csv;charset=utf-8,'+encodeURIComponent(csv); a.download='statistik-mtsdu.csv'; a.click(); toast('CSV statistik diunduh');" class="px-4 py-2 rounded-xl border text-xs font-bold hover:bg-emerald-50">Ekspor CSV Statistik</button>
-              <button onclick="const a=document.createElement('a'); a.href='data:application/json;charset=utf-8,'+encodeURIComponent(JSON.stringify(db)); a.download='backup-mtsdu.json'; a.click(); toast('Backup JSON diunduh');" class="px-4 py-2 rounded-xl border text-xs font-bold hover:bg-emerald-50">Backup JSON</button>
-            </div>
-          </div>`;
-      } else if (tab === "security") {
-        const logs = db.securityLogs || [];
-        const failedCount = logs.filter(l => l.status === "FAILED").length;
-        const successCount = logs.filter(l => l.status === "SUCCESS").length;
-        const now = Date.now();
-        const lockedUntil = db.securityState?.lockedUntil || 0;
-        const isLocked = lockedUntil > now;
-        const remainingSec = isLocked ? Math.ceil((lockedUntil - now) / 1000) : 0;
-        const isDefaultPass = db.adminAuth.password === "password123";
-        const hasSupabase = Boolean(db.supabase?.url && db.supabase?.anonKey);
-
-        el.innerHTML = `
-          <div class="flex flex-wrap items-center justify-between gap-3">
-            <h3 class="font-bold text-xl">Keamanan &amp; Audit Log</h3>
-            <div class="flex items-center gap-2">
-              ${isLocked ? `<button onclick="db.securityState={failedAttempts:0,lockedUntil:0}; saveData(); admTab('security'); toast('Lockout dibuka.');" class="px-3.5 py-2 rounded-xl bg-amber-500 text-slate-950 text-xs font-bold">Buka Lockout</button>` : ""}
-              <button onclick="db.securityLogs=[]; saveData(); admTab('security'); toast('Log keamanan dibersihkan.');" class="px-3.5 py-2 rounded-xl border text-xs font-bold hover:bg-red-50 text-red-700">Bersihkan Log</button>
-            </div>
-          </div>
-
-          <div class="grid sm:grid-cols-3 gap-4">
-            <div class="bg-white p-4 rounded-2xl border">
-              <div class="text-xs text-gray-500">Login Berhasil</div>
-              <div class="text-2xl font-bold text-emerald-700">${successCount}</div>
-            </div>
-            <div class="bg-white p-4 rounded-2xl border">
-              <div class="text-xs text-gray-500">Percobaan Gagal</div>
-              <div class="text-2xl font-bold text-red-600">${failedCount}</div>
-            </div>
-            <div class="bg-white p-4 rounded-2xl border">
-              <div class="text-xs text-gray-500">Status Lockout</div>
-              <div class="text-sm font-bold mt-1 ${isLocked ? "text-red-600" : "text-emerald-700"}">${isLocked ? `Terkunci (${remainingSec} dtk)` : "Aman / Tidak Terkunci"}</div>
-            </div>
-          </div>
-
-          <div class="bg-white p-5 rounded-2xl border space-y-2 text-xs">
-            <div class="font-bold text-sm text-slate-900 mb-1">Checklist Konfigurasi Keamanan</div>
-            <div class="${isDefaultPass ? "text-amber-700 font-semibold" : "text-emerald-700 font-semibold"}">
-              ${isDefaultPass ? "⚠️ Password admin masih bawaan (password123). Disarankan ganti di tab Maps, Sosmed & SB." : "✅ Password admin sudah diubah dari bawaan."}
-            </div>
-            <div class="${hasSupabase ? "text-emerald-700 font-semibold" : "text-slate-600"}">
-              ${hasSupabase ? "✅ Supabase terkonfigurasi. Pastikan Auth & RLS aktif di database." : "ℹ️ Mode lokal (localStorage). Auth & data sensitif belum tersinkron server."}
-            </div>
-          </div>
-
-          <div class="space-y-2">
-            ${logs.length ? logs.map(l => `
-              <div class="bg-white p-4 rounded-xl border flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs">
-                <div class="space-y-0.5">
-                  <div class="flex items-center gap-2">
-                    <span class="px-2 py-0.5 rounded-full font-bold ${l.status === "SUCCESS" ? "bg-emerald-100 text-emerald-800" : l.status === "FAILED" ? "bg-red-100 text-red-700" : "bg-slate-100 text-slate-700"}">${l.status}</span>
-                    <strong class="text-slate-900">${l.username}</strong>
-                    <span class="text-slate-600">— ${l.detail}</span>
-                  </div>
-                  <div class="text-[11px] text-slate-400 truncate max-w-2xl">${l.device}</div>
-                </div>
-                <span class="text-slate-500 shrink-0">${l.time}</span>
+        const sb = db.supabase || { url: "", anonKey: "" };
+        const aw = db.appwrite || {
+          endpoint: "https://sgp.cloud.appwrite.io/v1",
+          projectId: "6b2fe8af00230e2f0dca",
+          databaseId: "",
+          bucketId: ""
+        };
+        box.innerHTML = `
+          <div class="bg-white p-6 rounded-2xl border space-y-4 max-w-2xl">
+            <h3 class="font-bold text-lg text-emerald-950">Konfigurasi Appwrite (Disarankan)</h3>
+            <p class="text-xs text-slate-600">Gunakan Endpoint & Project ID (bukan Server API Key <code>standard_...</code>).</p>
+            <div class="space-y-3">
+              <div>
+                <label class="block text-xs font-semibold mb-1">Appwrite Endpoint</label>
+                <input id="aw-endpoint" class="adm-input" value="${(aw.endpoint || "").replace(/"/g, "&quot;")}" placeholder="https://sgp.cloud.appwrite.io/v1" />
               </div>
-            `).join("") : `<div class="bg-white p-6 rounded-xl border text-sm text-gray-500">Belum ada aktivitas login tercatat.</div>`}
-          </div>`;
-      } else if (tab === "messages") {
-        el.innerHTML = `
-          <h3 class="font-bold text-xl">Pesan Masuk (${db.messages.length})</h3>
-          <div class="space-y-3">
-            ${db.messages.length ? db.messages.map((m,i)=>`<div class="bg-white p-4 rounded-xl border space-y-1"><div class="flex justify-between text-xs text-gray-500"><strong>${m.name} (${m.email})</strong><span>${m.date}</span></div><div class="font-bold text-sm">${m.subject}</div><p class="text-sm text-gray-700">${m.body}</p><button onclick="db.messages.splice(${i},1); saveData(); admTab('messages'); toast('Pesan dihapus');" class="text-xs text-red-600 font-semibold pt-1">Hapus</button></div>`).join("") : `<div class="bg-white p-6 rounded-xl border text-sm text-gray-500">Belum ada pesan masuk.</div>`}
-          </div>`;
-      } else if (tab === "ppdb_regs") {
-        const regs = db.ppdbRegistrations || [];
-        el.innerHTML = `
-          <h3 class="font-bold text-xl">Pendaftar PPDB (${regs.length})</h3>
-          <div class="space-y-3">
-            ${regs.length ? regs.map((r,i)=>`<div class="bg-white p-4 rounded-xl border space-y-1"><div class="flex justify-between text-xs text-gray-500"><strong>${r.name}</strong><span>${r.date} • ${r.year || '-'}</span></div><div class="text-xs text-emerald-800 font-semibold">Asal Sekolah: ${r.school} • WA: ${r.wa}</div>${r.note ? `<p class="text-sm text-gray-700">${r.note}</p>` : ''}<button onclick="db.ppdbRegistrations.splice(${i},1); saveData(); admTab('ppdb_regs'); toast('Data pendaftar dihapus');" class="text-xs text-red-600 font-semibold pt-1">Hapus</button></div>`).join("") : `<div class="bg-white p-6 rounded-xl border text-sm text-gray-500">Belum ada pendaftar PPDB.</div>`}
+              <div>
+                <label class="block text-xs font-semibold mb-1">Appwrite Project ID</label>
+                <input id="aw-project" class="adm-input" value="${(aw.projectId || "").replace(/"/g, "&quot;")}" placeholder="6b2fe8af00230e2f0dca" />
+              </div>
+              <div class="grid sm:grid-cols-2 gap-3">
+                <div>
+                  <label class="block text-xs font-semibold mb-1">Database ID</label>
+                  <input id="aw-db" class="adm-input" value="${(aw.databaseId || "").replace(/"/g, "&quot;")}" placeholder="madrasah_db" />
+                </div>
+                <div>
+                  <label class="block text-xs font-semibold mb-1">Bucket ID</label>
+                  <input id="aw-bucket" class="adm-input" value="${(aw.bucketId || "").replace(/"/g, "&quot;")}" placeholder="madrasah-media" />
+                </div>
+              </div>
+              <div class="flex flex-wrap gap-2 pt-2">
+                <button type="button" onclick="saveAppwriteConfig()" class="btn-primary px-5 py-2.5 text-xs">Simpan Appwrite</button>
+                <button type="button" onclick="testAppwriteConnection()" class="px-5 py-2.5 text-xs font-bold rounded-full border border-emerald-900 text-emerald-900 hover:bg-emerald-50">Tes Koneksi Appwrite</button>
+              </div>
+              <p id="aw-status" class="text-xs font-medium text-slate-600"></p>
+            </div>
+          </div>
+
+          <div class="bg-white p-6 rounded-2xl border space-y-4 max-w-2xl">
+            <h3 class="font-bold text-lg text-emerald-950">Konfigurasi Supabase (Terpisah dari CBT)</h3>
+            <p class="text-xs text-slate-600">Masukkan Project URL dan Publishable/Anon Key dari proyek Supabase khusus web madrasah.</p>
+            <div class="space-y-3">
+              <div>
+                <label class="block text-xs font-semibold mb-1">Supabase Project URL</label>
+                <input id="sb-url" class="adm-input" value="${(sb.url || "").replace(/"/g, "&quot;")}" placeholder="https://xxxx.supabase.co" />
+              </div>
+              <div>
+                <label class="block text-xs font-semibold mb-1">Supabase Publishable / Anon Key</label>
+                <input id="sb-key" class="adm-input" value="${(sb.anonKey || "").replace(/"/g, "&quot;")}" placeholder="sb_publishable_... atau eyJ..." />
+              </div>
+              <div class="flex flex-wrap gap-2 pt-2">
+                <button type="button" onclick="saveSupabaseConfig()" class="btn-primary px-5 py-2.5 text-xs">Simpan Supabase</button>
+                <button type="button" onclick="testSupabaseConnection()" class="px-5 py-2.5 text-xs font-bold rounded-full border border-emerald-900 text-emerald-900 hover:bg-emerald-50">Tes Koneksi</button>
+                <button type="button" onclick="syncFromSupabase(false)" class="px-5 py-2.5 text-xs font-bold rounded-full border border-amber-600 text-amber-700 hover:bg-amber-50">Sinkronisasi Data</button>
+              </div>
+              <p id="sb-status" class="text-xs font-medium text-slate-600"></p>
+            </div>
           </div>`;
       }
     }
+    function saveAppwriteConfig() {
+      const endpoint = (document.getElementById("aw-endpoint")?.value || "").trim().replace(/\/+$/, "");
+      const projectId = (document.getElementById("aw-project")?.value || "").trim();
+      const databaseId = (document.getElementById("aw-db")?.value || "").trim();
+      const bucketId = (document.getElementById("aw-bucket")?.value || "").trim();
+      db.appwrite = { endpoint, projectId, databaseId, bucketId };
+      saveData();
+      const st = document.getElementById("aw-status");
+      if (st) st.textContent = "Konfigurasi Appwrite tersimpan di penyimpanan lokal.";
+      toast("Konfigurasi Appwrite disimpan!");
+    }
 
-    function saveNewsFromAdmin() {
-      const t = document.getElementById("ad-n-title").value.trim();
-      const c = document.getElementById("ad-n-cat").value.trim() || "Berita";
-      const b = document.getElementById("ad-n-body").value.trim();
-      if (!t || !b) { toast("Judul dan isi wajib diisi", true); return; }
-      const inp = document.getElementById("ad-n-file");
-      const commit = (img) => {
+    function getAppwriteClient() {
+      const aw = db?.appwrite || {};
+      if (!aw.endpoint || !aw.projectId || !window.Appwrite?.Client) return null;
+      return new window.Appwrite.Client()
+        .setEndpoint(aw.endpoint)
+        .setProject(aw.projectId);
+    }
+
+    async function testAppwriteConnection() {
+      saveAppwriteConfig();
+      const st = document.getElementById("aw-status");
+      const client = getAppwriteClient();
+      if (!client) {
+        if (st) st.textContent = "Endpoint/Project ID belum lengkap atau SDK Appwrite belum termuat.";
+        return;
+      }
+      try {
+        const aw = db.appwrite || {};
+        if (aw.databaseId && window.Appwrite?.Databases) {
+          const databases = new window.Appwrite.Databases(client);
+          await databases.listDocuments(aw.databaseId, "news");
+          if (st) st.textContent = "Koneksi Appwrite berhasil! Koleksi news dapat diakses.";
+          toast("Koneksi Appwrite berhasil!");
+        } else {
+          if (st) st.textContent = "Endpoint & Project ID siap. Isi Database ID (dan buat koleksi news) untuk tes baca data.";
+          toast("Konfigurasi Appwrite tersimpan!");
+        }
+      } catch (e) {
+        if (st) st.textContent = "Respon Appwrite: " + (e?.message || e);
+        toast("Cek Database ID / Permission / Platform Web App", true);
+      }
+    }
+
+    function saveSupabaseConfig() {
+      const url = (document.getElementById("sb-url")?.value || "").trim().replace(/\/+$/, "");
+      const anonKey = (document.getElementById("sb-key")?.value || "").trim();
+      db.supabase = { url, anonKey };
+      saveData();
+      const st = document.getElementById("sb-status");
+      if (st) st.textContent = "Konfigurasi Supabase tersimpan di penyimpanan lokal.";
+      toast("Konfigurasi Supabase disimpan!");
+    }
+
+    async function testSupabaseConnection() {
+      saveSupabaseConfig();
+      const st = document.getElementById("sb-status");
+      const { url, anonKey } = db.supabase || {};
+      if (!url || !anonKey) {
+        if (st) st.textContent = "URL dan Anon Key wajib diisi.";
+        toast("Lengkapi URL & Anon Key dulu", true);
+        return;
+      }
+      if (!window.supabase?.createClient) {
+        if (st) st.textContent = "SDK Supabase belum termuat.";
+        return;
+      }
+      try {
+        const client = window.supabase.createClient(url, anonKey);
+        const { error } = await client.from("news").select("id").limit(1);
+        if (error) {
+          if (st) st.textContent = "Koneksi gagal: " + error.message;
+          toast("Tes koneksi Supabase gagal", true);
+        } else {
+          if (st) st.textContent = "Koneksi berhasil! Tabel news dapat diakses.";
+          toast("Koneksi Supabase berhasil!");
+        }
+      } catch (e) {
+        if (st) st.textContent = "Error: " + (e?.message || e);
+      }
+    }
+
+    function getActivePPDBPoster() {
+      const posters = db.ppdb?.posters || [];
+      return posters[posterIdx % posters.length] || svgPlaceholder("Poster PPDB Utama", "#064e3b", "#d4af37");
+    }
+
+    function openLightbox(src, cap) {
+      const lb = document.getElementById("lightbox");
+      if (!lb) return;
+      document.getElementById("lb-img").src = src || "";
+      document.getElementById("lb-cap").textContent = cap || "";
+      lb.classList.remove("hidden");
+      lb.classList.add("flex");
+    }
+    function closeLightbox() {
+      const lb = document.getElementById("lightbox");
+      if (lb) { lb.classList.add("hidden"); lb.classList.remove("flex"); }
+    }
+    function closePPDBModal() {
+      const m = document.getElementById("ppdb-modal");
+      if (m) { m.classList.add("hidden"); m.classList.remove("flex"); }
+    }
+    function openHeadmasterModal() {
+      const m = document.getElementById("hm-modal");
+      if (!m) return;
+      document.getElementById("hm-modal-photo").src = db.headmaster.photo || "";
+      document.getElementById("hm-modal-name").textContent = db.headmaster.name || "";
+      document.getElementById("hm-modal-role").textContent = db.headmaster.role || "";
+      document.getElementById("hm-modal-message").textContent = db.headmaster.message || "";
+      m.classList.remove("hidden"); m.classList.add("flex");
+    }
+    function closeHeadmasterModal() {
+      const m = document.getElementById("hm-modal");
+      if (m) { m.classList.add("hidden"); m.classList.remove("flex"); }
+    }
+    function openAllNewsModal() {
+      const first = db.news?.[0];
+      if (!first) return;
+      document.getElementById("nm-cat").textContent = first.category || "Berita";
+      document.getElementById("nm-title").textContent = first.title || "";
+      document.getElementById("nm-meta").textContent = `${first.date || ""} • ${first.author || "Admin"}`;
+      document.getElementById("nm-img").src = first.image || "";
+      document.getElementById("nm-body").textContent = first.content || "";
+      document.getElementById("news-modal").classList.remove("hidden");
+      document.getElementById("news-modal").classList.add("flex");
+    }
+    function handlePPDBRegisterClick(e) {
+      if (db.ppdb?.active === false) {
+        e.preventDefault();
+        toast(db.ppdb.closedMessage || "Pendaftaran PPDB ditutup.", true);
+        return false;
+      }
+      if (!db.ppdb?.registerUrl || db.ppdb.registerUrl === "#") {
+        e.preventDefault();
+        document.getElementById("ppdb-modal").classList.remove("hidden");
+        document.getElementById("ppdb-modal").classList.add("flex");
+        return false;
+      }
+      return true;
+    }
+    function submitPPDBRegistration(e) {
+      e.preventDefault();
+      const payload = {
+        name: document.getElementById("ppdb-name").value.trim(),
+        school: document.getElementById("ppdb-school").value.trim(),
+        wa: document.getElementById("ppdb-wa").value.trim(),
+        note: document.getElementById("ppdb-note").value.trim(),
+        year: db.ppdb.year || "",
+        date: new Date().toLocaleDateString("id-ID")
+      };
+      db.ppdbRegistrations.unshift(payload);
+      saveData();
+      const client = getSupabaseClient();
+      if (client) {
+        client.from("ppdb_registrations").insert([{
+          name: payload.name, school: payload.school, wa: payload.wa, note: payload.note, year: payload.year
+        }]).then(() => {});
+      }
+      closePPDBModal();
+      e.target.reset();
+      toast("Pendaftaran PPDB terkirim!");
+    }
+    function submitContactMsg(e) {
+      e.preventDefault();
+      const payload = {
+        name: document.getElementById("c-name").value.trim(),
+        email: document.getElementById("c-email").value.trim(),
+        subject: document.getElementById("c-subject").value.trim(),
+        body: document.getElementById("c-body").value.trim(),
+        date: new Date().toLocaleDateString("id-ID")
+      };
+      db.messages.unshift(payload);
+      saveData();
+      const client = getSupabaseClient();
+      if (client) {
+        client.from("messages").insert([{
+          name: payload.name, email: payload.email, subject: payload.subject, body: payload.body
+        }]).then(() => {});
+      }
+      e.target.reset();
+      toast("Pesan berhasil dikirim!");
+    }
+    function selectProfileTopic(topic) {
+      activeProfileTopic = topic;
+      const panel = document.getElementById("prof-detail-panel");
+      if (!panel) return;
+      if (!topic) { panel.classList.add("hidden"); return; }
+      const map = {
+        history: ["Sejarah Madrasah", db.profile.history],
+        visimisi: ["Visi & Misi", db.profile.visimisi],
+        identity: ["Identitas Madrasah", db.profile.identity],
+        facilities: ["Sarana & Prasarana", db.profile.facilities]
+      };
+      const [title, body] = map[topic] || ["Profil", ""];
+      document.getElementById("prof-detail-title").textContent = title;
+      document.getElementById("prof-detail-body").textContent = body || "";
+      panel.classList.remove("hidden");
+    }
+    function handleGlobalSearch(q) {
+      const box = document.getElementById("search-results-box");
+      const list = document.getElementById("search-results-list");
+      const term = (q || "").trim().toLowerCase();
+      if (!term) { box.classList.add("hidden"); return; }
+      const hits = (db.news || []).filter(n => (n.title + " " + n.content).toLowerCase().includes(term));
+      list.innerHTML = hits.length
+        ? hits.map(n => `<button type="button" onclick="document.getElementById('nm-cat').textContent='${n.category}';document.getElementById('nm-title').textContent='${n.title.replace(/'/g,"\\'")}';document.getElementById('nm-meta').textContent='${n.date}';document.getElementById('nm-img').src='${n.image}';document.getElementById('nm-body').textContent='${n.content.replace(/'/g,"\\'")}';document.getElementById('news-modal').classList.remove('hidden');document.getElementById('news-modal').classList.add('flex');" class="block w-full text-left p-2 rounded-lg hover:bg-emerald-50 font-semibold text-emerald-900">${n.title}</button>`).join("")
+        : `<div class="text-gray-500">Tidak ada hasil ditemukan.</div>`;
+      box.classList.remove("hidden");
+    }
+
+    function renderAll() {
+      syncBrandingAssets();
+      const s = db.site || DEFAULT_DATA.site;
+      const setText = (id, v) => { const el = document.getElementById(id); if (el) el.textContent = v || ""; };
+      setText("running-announcement", s.announcement);
+      setText("hdr-name", s.name);
+      setText("hdr-slogan", s.slogan);
+      setText("ftr-name", s.name);
+      setText("ftr-copy-name", s.name);
+      setText("ftr-address", s.address);
+      setText("ftr-phone", s.phone);
+      setText("ftr-year", new Date().getFullYear());
+      setText("ftr-total-visitors", db.stats?.totalVisits || 0);
+      setText("ftr-today-visitors", db.stats?.todayVisits || 0);
+      setText("map-address", s.address);
+      setText("contact-phone-text", s.phone);
+      setText("social-fb-name", s.fbName || s.name);
+      setText("social-ig-name", s.igName || s.igHandle || "@mtsdu_duri");
+
+      const fbLink = document.getElementById("social-fb-link");
+      if (fbLink) fbLink.href = s.fbUrl || "https://facebook.com/";
+      const igLink = document.getElementById("social-ig-link");
+      if (igLink) igLink.href = s.igUrl || "https://instagram.com/";
+      const waDigits = (s.phone || "").replace(/\D/g, "");
+      const phoneLink = document.getElementById("contact-phone-link");
+      if (phoneLink) phoneLink.href = waDigits ? `https://wa.me/${waDigits}` : "#kontak";
+
+      const mapBtn = document.getElementById("map-external-btn");
+      if (mapBtn) mapBtn.href = s.mapsPlaceUrl || `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(s.mapsQuery || s.address)}`;
+      const iframe = document.getElementById("gmap-iframe");
+      if (iframe) iframe.src = `https://maps.google.com/maps?q=${encodeURIComponent(s.mapsQuery || s.address)}&output=embed`;
+
+      const ppdbIcon = document.getElementById("hdr-ppdb-icon");
+      if (ppdbIcon) ppdbIcon.innerHTML = icon3dSvg("ppdb");
+      const admIcon = document.getElementById("hdr-admin-icon");
+      if (admIcon) admIcon.innerHTML = icon3dSvg("admin");
+
+      const slides = db.heroSlides || DEFAULT_DATA.heroSlides;
+      const activeSlide = slides[slideIdx % slides.length] || slides[0];
+      const heroBg = document.getElementById("hero-bg-layer");
+      if (heroBg) heroBg.style.backgroundImage = `url("${activeSlide.image}")`;
+      setText("hero-title", activeSlide.title);
+      setText("hero-subtitle", activeSlide.subtitle);
+      const ind = document.getElementById("hero-indicators");
+      if (ind) {
+        ind.innerHTML = slides.map((_, i) => `<button type="button" onclick="slideIdx=${i};renderAll();" class="h-2 rounded-full transition-all ${i === (slideIdx % slides.length) ? 'w-7 bg-amber-300' : 'w-2.5 bg-white/50'}"></button>`).join("");
+      }
+
+      const featGrid = document.getElementById("features-grid");
+      if (featGrid) {
+        featGrid.innerHTML = (db.features || []).map(f => `
+          <div class="card-modern p-4 flex items-start gap-3">
+            <div class="shrink-0">${icon3dSvg(f.icon, "w-11 h-11")}</div>
+            <div><h3 class="font-bold text-xs sm:text-sm" style="color: var(--primary);">${f.title}</h3><p class="text-[11px] sm:text-xs mt-0.5" style="color: var(--muted);">${f.desc}</p></div>
+          </div>
+        `).join("");
+      }
+
+      const hm = db.headmaster || DEFAULT_DATA.headmaster;
+      const hmPhoto = document.getElementById("hm-photo");
+      if (hmPhoto) hmPhoto.src = hm.photo || "";
+      setText("hm-name", hm.name);
+      setText("hm-role", hm.role);
+      setText("hm-message", hm.message);
+
+      const progHtml = (db.programs || []).map(p => `
+        <div class="card-modern p-6 space-y-3">
+          <div>${icon3dSvg(p.icon, "w-12 h-12")}</div>
+          <h3 class="font-bold text-base" style="color: var(--primary);">${p.title}</h3>
+          <p class="text-xs sm:text-sm" style="color: var(--muted);">${p.desc}</p>
+        </div>
+      `).join("");
+      const progGrid = document.getElementById("programs-grid");
+      if (progGrid) progGrid.innerHTML = progHtml;
+      const progPage = document.getElementById("programs-page-grid");
+      if (progPage) progPage.innerHTML = progHtml;
+
+      const news = db.news || [];
+      const latest = document.getElementById("news-latest-grid");
+      if (latest) {
+        latest.innerHTML = news.slice(0, 3).map((n, i) => `
+          <article class="card-modern overflow-hidden ${i === 0 ? 'md:col-span-12' : 'md:col-span-6'}">
+            <img src="${n.image}" alt="${n.title}" class="w-full ${i === 0 ? 'h-64' : 'h-44'} object-cover" />
+            <div class="p-5 space-y-2">
+              <div class="text-[11px] font-bold uppercase text-emerald-700">${n.category} • ${n.date}</div>
+              <h3 class="font-bold text-base sm:text-lg" style="color: var(--primary);">${n.title}</h3>
+              <p class="text-xs sm:text-sm line-clamp-2" style="color: var(--muted);">${n.content}</p>
+            </div>
+          </article>
+        `).join("");
+      }
+      const pop = document.getElementById("news-popular-list");
+      if (pop) {
+        pop.innerHTML = [...news].sort((a, b) => (b.views || 0) - (a.views || 0)).slice(0, 4).map(n => `
+          <div class="border-b border-emerald-900/10 pb-2.5 last:border-b-0">
+            <div class="text-xs font-bold" style="color: var(--primary);">${n.title}</div>
+            <div class="text-[11px]" style="color: var(--muted);">${n.date} • ${n.views || 0} dibaca</div>
+          </div>
+        `).join("");
+      }
+
+      const posterSrc = getActivePPDBPoster();
+      const homePoster = document.getElementById("home-ppdb-poster");
+      if (homePoster) homePoster.src = posterSrc;
+      const pagePoster = document.getElementById("ppdb-page-poster");
+      if (pagePoster) pagePoster.src = posterSrc;
+      setText("home-ppdb-year", db.ppdb?.year || "");
+      setText("home-ppdb-schedule", db.ppdb?.schedule || "");
+      setText("ppdb-page-schedule", db.ppdb?.schedule || "");
+      setText("ppdb-page-req", db.ppdb?.requirements || "");
+      setText("ppdb-page-flow", db.ppdb?.flow || "");
+      setText("kesiswaan-desc", db.profile?.kesiswaan || "");
+
+      const cats = ["Semua", ...new Set((db.gallery || []).map(g => g.category))];
+      const gf = document.getElementById("gallery-filters");
+      if (gf) {
+        gf.innerHTML = cats.map(c => `<button type="button" onclick="galFilter='${c}';renderAll();" class="px-4 py-1.5 rounded-full text-xs font-bold border transition ${galFilter === c ? 'bg-emerald-900 text-white border-emerald-900' : 'bg-white text-emerald-900 border-emerald-900/20'}">${c}</button>`).join("");
+      }
+      const gm = document.getElementById("gallery-masonry");
+      if (gm) {
+        const items = (db.gallery || []).filter(g => galFilter === "Semua" || g.category === galFilter);
+        gm.innerHTML = items.map(g => `
+          <div class="masonry-item card-modern overflow-hidden cursor-pointer" onclick="openLightbox('${g.image}','${(g.caption || '').replace(/'/g,"\\'")}')">
+            <img src="${g.image}" alt="${g.caption}" class="w-full object-cover" />
+            <div class="p-3 text-xs font-semibold" style="color: var(--primary);">${g.caption}</div>
+          </div>
+        `).join("");
+      }
+
+      const teachers = db.teachers || [];
+      const tCard = t => `
+        <div class="card-modern overflow-hidden w-60 shrink-0">
+          <img src="${t.photo}" alt="${t.name}" class="w-full h-52 object-cover object-top" />
+          <div class="p-4"><div class="font-bold text-sm" style="color: var(--primary);">${t.name}</div><div class="text-xs" style="color: var(--muted);">${t.role}</div></div>
+      const commit = async (img) => {
+        let finalImg = img;
+        if (img && img.startsWith("data:")) {
+          const uploadedUrl = await uploadImageToSupabase(img, "news");
+          if (uploadedUrl) finalImg = uploadedUrl;
+        }
         if (editingNewsId) {
           const item = db.news.find(n => n.id === editingNewsId);
           if (item) {
             item.title = t;
             item.category = c;
             item.content = b;
-            if (img) item.image = img;
+            if (finalImg) item.image = finalImg;
           }
           editingNewsId = null;
           toast("Perubahan berita disimpan!");
         } else {
-          db.news.unshift({
+          const newItem = {
             id: Date.now(),
             title: t,
             category: c,
             date: new Date().toISOString().slice(0, 10),
             views: 0,
             author: "Admin Madrasah",
-            image: img || svgPlaceholder("Berita Madrasah"),
+            image: finalImg || svgPlaceholder("Berita Madrasah"),
             content: b
-          });
+          };
+          db.news.unshift(newItem);
+          const client = getSupabaseClient();
+          if (client) {
+            await client.from("news").insert([{
+              title: newItem.title,
+              category: newItem.category,
+              author: newItem.author,
+              image_url: newItem.image,
+              content: newItem.content,
+              published_at: newItem.date
+            }]);
+          }
           toast("Berita ditambahkan!");
         }
         saveData();
@@ -1826,22 +1714,26 @@
         const loader = document.getElementById("loading-screen");
         if (loader) {
           loader.classList.add("hide");
-          loader.style.display = "none";
+          loader.style.setProperty("display", "none", "important");
+          loader.style.setProperty("pointer-events", "none", "important");
         }
       };
       // Fail-safe: pastikan loading screen selalu hilang cepat walau ada error JS
-      setTimeout(hideLoader, 900);
+      setTimeout(hideLoader, 300);
       try {
         const gs = document.getElementById("global-search");
         if (gs) gs.value = "";
         document.getElementById("search-results-box")?.classList.add("hidden");
         recordVisitor();
         applyTheme();
-        applyFavicon();
+        syncBrandingAssets();
         renderAll();
+        syncBrandingAssets();
         updateClockWIB();
+        syncFromSupabase(true);
       } catch (err) {
         console.error("Init error:", err);
+        syncBrandingAssets();
       }
       setInterval(() => {
         try { updateClockWIB(); } catch (e) {}
@@ -1863,6 +1755,13 @@
         loader.style.display = "none";
       }
     });
+    setTimeout(() => {
+      const loader = document.getElementById("loading-screen");
+      if (loader) {
+        loader.classList.add("hide");
+        loader.style.display = "none";
+      }
+    }, 1200);
   </script>
 </body>
 </html>
